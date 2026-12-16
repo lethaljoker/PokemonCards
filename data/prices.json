@@ -1,9 +1,377 @@
 {
-  "updatedAt": "2026-12-16T01:28:39.383Z",
+  "updatedAt": "2026-12-16T17:13:32.768Z",
   "sources": {
-    "tcgplayer": "TCGplayer product details + per-SKU market prices, with lowest listings fallback",
+    "tcgplayer": "TCGplayer product details + per-SKU market prices (lowest listing fallback), matched printing",
     "collectr": "Collectr public card page (market price for the matched printing)"
   },
-  "note": "Collection is empty. Prices will fill in after cards are added and the Update card prices workflow runs.",
-  "cards": {}
+  "note": "Prices are Near Mint values for the printing shown on each price (1st Edition, Unlimited, Holofoil, etc.). Condition prices on TCGplayer use the same printing. Always check the source links before buying or selling.",
+  "cards": {
+    "lucario-3n9yd": {
+      "name": "Lucario",
+      "number": "006/015",
+      "tcgplayer": {
+        "productId": 730421,
+        "name": "Lucario",
+        "set": "McDonald's Promos 2026",
+        "url": "https://www.tcgplayer.com/product/730421",
+        "releaseDate": "2026-11-06T00:00:00Z",
+        "vintage": false,
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "market": 0.8,
+        "priceType": "market",
+        "conditions": {
+          "NM": {
+            "market": 0.8,
+            "low": 0.4,
+            "high": 1.99,
+            "listings": 25,
+            "source": "market"
+          },
+          "LP": {
+            "market": 0.72,
+            "low": 0.44,
+            "high": 1.25,
+            "listings": 25,
+            "source": "market"
+          },
+          "MP": {
+            "market": 0.9,
+            "low": 0.69,
+            "high": 1,
+            "listings": 3,
+            "source": "market"
+          },
+          "HP": {
+            "market": 0.25,
+            "low": 0.25,
+            "high": 0.25,
+            "listings": 1,
+            "source": "market"
+          },
+          "DMG": {
+            "market": 1.12,
+            "low": 0.25,
+            "high": 2,
+            "listings": 2,
+            "source": "market"
+          }
+        },
+        "printings": {
+          "Holofoil": {
+            "label": "Holofoil",
+            "edition": "",
+            "conditions": {
+              "NM": {
+                "market": 0.8,
+                "low": 0.4,
+                "high": 1.99,
+                "listings": 25,
+                "source": "market"
+              },
+              "LP": {
+                "market": 0.72,
+                "low": 0.44,
+                "high": 1.25,
+                "listings": 25,
+                "source": "market"
+              },
+              "MP": {
+                "market": 0.9,
+                "low": 0.69,
+                "high": 1,
+                "listings": 3,
+                "source": "market"
+              },
+              "HP": {
+                "market": 0.25,
+                "low": 0.25,
+                "high": 0.25,
+                "listings": 1,
+                "source": "market"
+              },
+              "DMG": {
+                "market": 1.12,
+                "low": 0.25,
+                "high": 2,
+                "listings": 2,
+                "source": "market"
+              }
+            }
+          }
+        },
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "730421",
+        "name": "Lucario",
+        "set": "McDonald's Promos 2026",
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "number": "006/015",
+        "url": "https://app.getcollectr.com/?query=Lucario%20006%2F015",
+        "market": 0.61,
+        "previous": 0.83,
+        "change": null,
+        "printings": {
+          "Holofoil": 0.61
+        },
+        "matched": {
+          "score": 197,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 4
+    },
+    "tyranitar-md6lk": {
+      "name": "Tyranitar",
+      "number": "008/015",
+      "tcgplayer": {
+        "productId": 730423,
+        "name": "Tyranitar",
+        "set": "McDonald's Promos 2026",
+        "url": "https://www.tcgplayer.com/product/730423",
+        "releaseDate": "2026-11-06T00:00:00Z",
+        "vintage": false,
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "market": 1.21,
+        "priceType": "market",
+        "conditions": {
+          "NM": {
+            "market": 1.21,
+            "low": 0.52,
+            "high": 2.84,
+            "listings": 25,
+            "source": "market"
+          },
+          "LP": {
+            "market": 1.03,
+            "low": 0.75,
+            "high": 1.35,
+            "listings": 25,
+            "source": "market"
+          },
+          "MP": {
+            "market": 0.63,
+            "low": 0.39,
+            "high": 1,
+            "listings": 6,
+            "source": "market"
+          },
+          "HP": {
+            "low": 0.5,
+            "listings": 1,
+            "source": "lowest"
+          },
+          "DMG": {
+            "market": 0.44,
+            "low": 0.2,
+            "high": 0.99,
+            "listings": 4,
+            "source": "market"
+          }
+        },
+        "printings": {
+          "Holofoil": {
+            "label": "Holofoil",
+            "edition": "",
+            "conditions": {
+              "NM": {
+                "market": 1.21,
+                "low": 0.52,
+                "high": 2.84,
+                "listings": 25,
+                "source": "market"
+              },
+              "LP": {
+                "market": 1.03,
+                "low": 0.75,
+                "high": 1.35,
+                "listings": 25,
+                "source": "market"
+              },
+              "MP": {
+                "market": 0.63,
+                "low": 0.39,
+                "high": 1,
+                "listings": 6,
+                "source": "market"
+              },
+              "HP": {
+                "low": 0.5,
+                "listings": 1,
+                "source": "lowest"
+              },
+              "DMG": {
+                "market": 0.44,
+                "low": 0.2,
+                "high": 0.99,
+                "listings": 4,
+                "source": "market"
+              }
+            }
+          }
+        },
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "730423",
+        "name": "Tyranitar",
+        "set": "McDonald's Promos 2026",
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "number": "008/015",
+        "url": "https://app.getcollectr.com/?query=Tyranitar%20008%2F015",
+        "market": 0.97,
+        "previous": 1.31,
+        "change": null,
+        "printings": {
+          "Holofoil": 0.97
+        },
+        "matched": {
+          "score": 197,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 2
+    },
+    "absol-jtmdm": {
+      "name": "Absol",
+      "number": "009/015",
+      "tcgplayer": {
+        "productId": 730424,
+        "name": "Absol",
+        "set": "McDonald's Promos 2026",
+        "url": "https://www.tcgplayer.com/product/730424",
+        "releaseDate": "2026-11-06T00:00:00Z",
+        "vintage": false,
+        "variant": "Normal",
+        "variantLabel": "Normal",
+        "edition": "",
+        "market": 0.85,
+        "priceType": "market",
+        "conditions": {
+          "NM": {
+            "market": 0.85,
+            "low": 0.2,
+            "high": 1.78,
+            "listings": 25,
+            "source": "market"
+          },
+          "LP": {
+            "market": 0.55,
+            "low": 0.3,
+            "high": 1,
+            "listings": 25,
+            "source": "market"
+          },
+          "MP": {
+            "market": 0.24,
+            "low": 0.03,
+            "high": 0.75,
+            "listings": 5,
+            "source": "market"
+          },
+          "HP": {
+            "source": "none"
+          },
+          "DMG": {
+            "market": 0.2,
+            "low": 0.2,
+            "high": 0.2,
+            "listings": 2,
+            "source": "market"
+          }
+        },
+        "printings": {
+          "Normal": {
+            "label": "Normal",
+            "edition": "",
+            "conditions": {
+              "NM": {
+                "market": 0.85,
+                "low": 0.2,
+                "high": 1.78,
+                "listings": 25,
+                "source": "market"
+              },
+              "LP": {
+                "market": 0.55,
+                "low": 0.3,
+                "high": 1,
+                "listings": 25,
+                "source": "market"
+              },
+              "MP": {
+                "market": 0.24,
+                "low": 0.03,
+                "high": 0.75,
+                "listings": 5,
+                "source": "market"
+              },
+              "HP": {
+                "source": "none"
+              },
+              "DMG": {
+                "market": 0.2,
+                "low": 0.2,
+                "high": 0.2,
+                "listings": 2,
+                "source": "market"
+              }
+            }
+          }
+        },
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "730424",
+        "name": "Absol",
+        "set": "McDonald's Promos 2026",
+        "variant": "Normal",
+        "variantLabel": "Normal",
+        "edition": "",
+        "number": "009/015",
+        "url": "https://app.getcollectr.com/?query=Absol%20009%2F015",
+        "market": 0.82,
+        "previous": 0.81,
+        "change": 0.01,
+        "printings": {
+          "Normal": 0.82
+        },
+        "matched": {
+          "score": 196,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 3
+    },
+    "pikachu-movie-promo-xijs4": {
+      "name": "Pikachu (Movie Promo)",
+      "number": "04/53",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 5
+    }
+  }
 }
