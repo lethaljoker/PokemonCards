@@ -1,3 +1,19 @@
 {
-  "cards": []
+  "cards": [
+    {
+      "id": "pikachu-ldbyp",
+      "name": "Pikachu",
+      "set": "",
+      "number": "004-015",
+      "rarity": "",
+      "condition": "NM",
+      "firstEdition": false,
+      "notes": "H M26EN",
+      "front": "images/cards/pikachu-ldbyp-front-mxpgro9i.jpg",
+      "thumb": "images/cards/pikachu-ldbyp-thumb-mxpgro9i.jpg",
+      "added": "2026-12-16T01:40:46.606Z",
+      "cardNo": 1,
+      "back": "images/cards/pikachu-ldbyp-back-mxpgrujj.jpg"
+    }
+  ]
 }
