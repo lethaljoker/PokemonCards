@@ -547,7 +547,7 @@ function numberWordUnits(words) {
 
 async function readNumber(worker, sparseWorker, src, box, opts = {}) {
   const live = !!opts.live;
-  const reads = live ? NUMBER_READS.slice(0, 2) : NUMBER_READS;
+  const reads = live ? NUMBER_READS.slice(0, opts.fast ? 1 : 2) : NUMBER_READS;
   for (const [areaIndex, [l, t, r, b]] of NUMBER_AREAS.entries()) {
     const found = [];
     let stripWidth = 1, stripHeight = 1;
@@ -608,6 +608,19 @@ function warmScanner() {
   return Promise.all([getOcrWorker(), getSparseWorker(), getPokemonNames()]).catch(() => { });
 }
 
+// Read only the card number (bottom corner), fast, for the live number-first
+// step. Jobs share the same queue so the phone is not overloaded.
+function scanCardNumber(canvas, opts = {}) {
+  const job = ocrChain.then(async () => {
+    const [worker, sparseWorker] = await Promise.all([getOcrWorker(), getSparseWorker()]);
+    const box = opts.live ? { x: 0, y: 0, w: canvas.width, h: canvas.height, found: true } : findCard(canvas);
+    const num = await readNumber(worker, sparseWorker, canvas, box, { live: !!opts.live, fast: !!opts.fast });
+    return { number: num.number, rarity: num.rarity, numberKind: num.kind || '' };
+  });
+  ocrChain = job.catch(() => { });
+  return job;
+}
+
 // Scan one card photo. Jobs run one at a time so a phone isn't overloaded.
 // opts.live is used by Point & scan: the frame is already cropped to the card
 // guide, so skip card detection and use fewer reads.
@@ -620,8 +633,10 @@ function scanCard(canvas, onStatus, opts = {}) {
     const result = { name: null, rawName: '', number: '', rarity: '', numberKind: '', firstEdition: false, cardFound: box.found };
     result.name = await readName(worker, names, canvas, box, { live });
     if (result.name) result.rawName = result.name.raw || '';
-    const num = await readNumber(worker, sparseWorker, canvas, box, { live });
-    result.number = num.number; result.rarity = num.rarity; result.numberKind = num.kind || '';
+    if (!opts.skipNumber) {
+      const num = await readNumber(worker, sparseWorker, canvas, box, { live, fast: !!opts.fastNumber });
+      result.number = num.number; result.rarity = num.rarity; result.numberKind = num.kind || '';
+    }
     result.stampScore = firstEditionScore(canvas, box);
     result.firstEdition = result.stampScore > 0.72;
     return result;

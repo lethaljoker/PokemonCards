@@ -284,6 +284,13 @@ function autoMatchSummary(match) {
   return [match.number, match.variant, match.set].filter(Boolean).join(' · ');
 }
 
+function autoMatchHint(match) {
+  let msg = `✨ Matched: ${autoMatchSummary(match) || match.name || 'card'}`;
+  if (!match.variant && match.variants && match.variants.length) msg += ' — pick a variant';
+  else if (match.confidence !== 'high') msg += ' — please check';
+  return msg;
+}
+
 // Scan a card photo and fill in what was found. With onlyBlank, fields
 // that already have something in them are left alone. After reading, run
 // Auto-match to set the number, variant, set and rarity.
@@ -319,7 +326,7 @@ async function applyScan(canvas, item, el, { onlyBlank = false, onChange } = {})
         if (!el.isConnected) return;
         if (match && match.matched) {
           applyAutoMatch(el, item, match, { onlyBlank });
-          notes.push(`✨ matched ${autoMatchSummary(match)}`);
+          notes.push(`✨ matched ${autoMatchSummary(match)}${!match.variant && match.variants && match.variants.length ? ' — pick a variant' : ''}`);
         } else if (match) {
           notes.push('⚠ Auto-match found no match — check number and variant');
         }
@@ -348,7 +355,7 @@ async function runQueueAutoMatch(item, el) {
     if (!el.isConnected) return;
     if (match && match.matched) {
       applyAutoMatch(el, item, match, { onlyBlank: false });
-      hint.textContent = `✨ Matched: ${autoMatchSummary(match)}${match.confidence !== 'high' ? ' — please check' : ''}`;
+      hint.textContent = autoMatchHint(match);
     } else {
       hint.textContent = (match && match.note) || '⚠ No catalog match — check the details';
     }
@@ -738,6 +745,7 @@ function manageItemEl(m) {
     numInp.value = v;
     m.edit.number = v;
     mark();
+    if (m.edit.name || m.edit.number) runManagedMatch(m);
   });
   el.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', async e => {
     const f = e.target.files[0];
@@ -784,7 +792,7 @@ async function runManagedMatch(m) {
     if (match && match.matched) {
       applyAutoMatch(m.el, m.edit, match, { onlyBlank: false });
       m.mark?.();
-      hint.textContent = `✨ Matched: ${autoMatchSummary(match)}${match.confidence !== 'high' ? ' — please check' : ''}`;
+      hint.textContent = autoMatchHint(match);
     } else {
       hint.textContent = (match && match.note) || '⚠ No catalog match — check the details';
     }
@@ -885,12 +893,14 @@ $('saveManage').addEventListener('click', async () => {
 });
 
 // ====================================================================
-// Point & scan: live camera, real-time reading and Auto-match
+// Point & scan: live camera, number-first reading and Auto-match
 // ====================================================================
 const liveScan = {
   stream: null, open: false, paused: false, busy: false, timer: null,
   result: null, match: null, variants: [], selectedVariant: '',
+  step: 'number', numberMisses: 0, numberStable: 0, lastNumberSig: '',
   lastSig: '', matchedSig: '', stable: 0, lastMatchAt: 0,
+  matching: false, numberPopTimer: null, focusTimer: null, statusTimer: null,
 };
 
 function liveStopStream() {
@@ -903,10 +913,17 @@ function liveStopStream() {
 }
 function liveReset() {
   clearTimeout(liveScan.timer); liveScan.timer = null;
-  liveScan.busy = false; liveScan.paused = false;
+  clearTimeout(liveScan.numberPopTimer); liveScan.numberPopTimer = null;
+  clearTimeout(liveScan.focusTimer); liveScan.focusTimer = null;
+  clearTimeout(liveScan.statusTimer); liveScan.statusTimer = null;
+  liveScan.busy = false; liveScan.paused = false; liveScan.matching = false;
   liveScan.result = null; liveScan.match = null;
   liveScan.variants = []; liveScan.selectedVariant = '';
+  liveScan.step = 'number'; liveScan.numberMisses = 0; liveScan.numberStable = 0; liveScan.lastNumberSig = '';
   liveScan.lastSig = ''; liveScan.matchedSig = ''; liveScan.stable = 0; liveScan.lastMatchAt = 0;
+  $('liveScanner').classList.remove('step-card');
+  $('liveNumberPop').hidden = true;
+  $('liveFocusRing').hidden = true;
 }
 function stopLiveScanner() {
   liveScan.open = false;
@@ -917,6 +934,18 @@ function stopLiveScanner() {
   document.body.style.overflow = '';
 }
 function liveSetStatus(msg) { $('liveStatus').textContent = msg; }
+function liveIdleStatus() {
+  if (liveScan.paused) return;
+  if (liveScan.step === 'number') {
+    liveSetStatus(liveScan.numberMisses >= 2
+      ? 'Reading card number… hold the number in the yellow box'
+      : 'Reading card number…');
+  } else {
+    liveSetStatus(liveScan.result && liveScan.result.number
+      ? 'Number found — hold the whole card inside the frame'
+      : 'Hold the whole card inside the frame');
+  }
+}
 
 function liveField(label, value, ok) {
   return `<div class="live-val${ok ? ' ok' : ''}"><span>${label}</span><b>${escapeHtml(value || '—')}</b></div>`;
@@ -925,15 +954,20 @@ function liveRender() {
   const r = liveScan.result || {};
   const m = liveScan.match || {};
   const name = (m.matched && m.name) || (r.name && r.name.name) || '';
-  const number = (m.matched && m.number) || normalizeCardNumber(r.number || '');
+  const number = normalizeCardNumber((m.matched && m.number) || r.number || '');
   const variant = liveScan.selectedVariant || (m.matched ? m.variant : '');
   const set = (m.matched && m.set) || '';
   const rarityCode = (m.matched && m.rarity) || r.rarity || '';
   const rarity = rarityCode ? (RARITY[rarityCode]?.label || rarityCode) : '';
   const first = m.matched ? !!m.firstEdition : !!r.firstEdition;
+  const stepCard = liveScan.step === 'card';
+  $('liveScanner').classList.toggle('step-card', stepCard);
+  $('liveGuide').textContent = stepCard
+    ? 'Hold the whole card inside the frame · tap to focus'
+    : 'Point at the card number first · tap to focus';
   $('liveValues').innerHTML = `<div class="live-grid">
     ${liveField('Name', name, !!(m.matched && name))}
-    ${liveField('Number', number, !!(m.matched && m.number))}
+    ${liveField('Number', number, !!number)}
     ${liveField('Variant', variant, !!(m.matched && m.variant))}
     ${liveField('Set', set, !!(m.matched && m.set))}
     ${liveField('Rarity', rarity, !!(m.matched && rarity))}
@@ -943,12 +977,26 @@ function liveRender() {
   if (choices.length) {
     $('liveVariantRow').hidden = false;
     const sel = $('liveVariant');
-    sel.innerHTML = choices.map(v => `<option value="${escapeHtml(v)}" ${v === variant ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('');
+    const opts = [];
+    if (!variant) opts.push('<option value="">Pick a variant…</option>');
+    opts.push(...choices.map(v => `<option value="${escapeHtml(v)}" ${v === variant ? 'selected' : ''}>${escapeHtml(v)}</option>`));
+    sel.innerHTML = opts.join('');
+    sel.value = variant || '';
   } else {
     $('liveVariantRow').hidden = true;
   }
   $('liveUse').disabled = !(name || number);
   $('liveRescan').hidden = !liveScan.paused;
+}
+
+function liveShowNumberPop(number) {
+  const pop = $('liveNumberPop');
+  if (!pop) return;
+  if (!number) { pop.hidden = true; return; }
+  $('liveNumberText').textContent = number;
+  pop.hidden = false;
+  clearTimeout(liveScan.numberPopTimer);
+  liveScan.numberPopTimer = setTimeout(() => { pop.hidden = true; }, 4500);
 }
 
 // Draw the part of the video inside the card frame into a canvas.
@@ -978,13 +1026,131 @@ function liveFrameCanvas(targetWidth) {
   return c;
 }
 
-async function liveHandleResult(r) {
+async function liveConfigureFocus(track, mode) {
+  if (!track || typeof track.applyConstraints !== 'function') return false;
+  try {
+    const caps = typeof track.getCapabilities === 'function' ? track.getCapabilities() : {};
+    const modes = caps && Array.isArray(caps.focusMode) ? caps.focusMode : [];
+    if (modes.length && !modes.includes(mode)) return false;
+    await track.applyConstraints({ advanced: [{ focusMode: mode }] });
+    return true;
+  } catch { return false; }
+}
+
+// Tap the camera preview to refocus. Android Chrome/WebView supports
+// single-shot refocus (focusMode); pointsOfInterest is used when supported.
+async function liveTapFocus(e) {
+  const track = liveScan.stream && liveScan.stream.getVideoTracks
+    ? liveScan.stream.getVideoTracks()[0]
+    : null;
+  if (!track) return;
+  const stage = $('liveStage'), ring = $('liveFocusRing');
+  const sr = stage.getBoundingClientRect();
+  const left = Math.max(18, Math.min(sr.width - 18, e.clientX - sr.left));
+  const top = Math.max(18, Math.min(sr.height - 18, e.clientY - sr.top));
+  ring.style.left = left + 'px';
+  ring.style.top = top + 'px';
+  ring.hidden = false;
+  clearTimeout(liveScan.statusTimer);
+  liveScan.statusTimer = setTimeout(() => { ring.hidden = true; }, 750);
+
+  const caps = typeof track.getCapabilities === 'function' ? track.getCapabilities() : {};
+  const modes = caps && Array.isArray(caps.focusMode) ? caps.focusMode : [];
+  const canSingle = !modes.length || modes.includes('single-shot');
+  const canContinuous = !modes.length || modes.includes('continuous');
+  if (!canSingle && !canContinuous) return;
+  if (!liveScan.paused) liveSetStatus('Focusing…');
+  try {
+    if (canSingle) {
+      const constraint = { focusMode: 'single-shot' };
+      if (caps && ('pointsOfInterest' in caps)) {
+        const vr = $('liveVideo').getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (e.clientX - vr.left) / vr.width));
+        const ny = Math.max(0, Math.min(1, (e.clientY - vr.top) / vr.height));
+        constraint.pointsOfInterest = [{ x: nx, y: ny }];
+      }
+      await track.applyConstraints({ advanced: [constraint] });
+      if (canContinuous) {
+        clearTimeout(liveScan.focusTimer);
+        liveScan.focusTimer = setTimeout(() => {
+          if (liveScan.stream && liveScan.stream.getVideoTracks
+            && liveScan.stream.getVideoTracks()[0] === track) {
+            track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => { });
+          }
+        }, 1200);
+      }
+    } else if (canContinuous) {
+      await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+    }
+  } catch {
+    if (canContinuous) {
+      try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch { /* ignore */ }
+    }
+  }
+  if (!liveScan.paused) {
+    clearTimeout(liveScan.statusTimer);
+    liveScan.statusTimer = setTimeout(() => {
+      ring.hidden = true;
+      liveIdleStatus();
+    }, 1000);
+  }
+}
+
+function liveHandleNumber(res) {
+  const prev = liveScan.result || {};
+  const number = normalizeCardNumber((res && res.number) || '');
+  if (!number) {
+    liveScan.numberMisses++;
+    if (liveScan.step === 'number' && liveScan.numberMisses >= 4) {
+      liveScan.step = 'card';
+      liveScan.numberMisses = 0;
+      liveRender();
+      liveSetStatus('Reading the whole card… hold it inside the frame');
+    } else if (!liveScan.paused) {
+      liveIdleStatus();
+    }
+    return;
+  }
+  const same = number === liveScan.lastNumberSig;
+  liveScan.numberStable = same ? liveScan.numberStable + 1 : 1;
+  liveScan.lastNumberSig = number;
+  liveScan.result = {
+    ...prev,
+    number,
+    rarity: (res && res.rarity) || prev.rarity || '',
+    name: prev.name || null,
+    rawName: prev.rawName || '',
+    firstEdition: !!prev.firstEdition,
+  };
+  if (!same) {
+    liveScan.match = null; liveScan.variants = []; liveScan.selectedVariant = '';
+    liveScan.lastSig = ''; liveScan.matchedSig = ''; liveScan.stable = 0; liveScan.lastMatchAt = 0;
+    liveShowNumberPop(number);
+  }
+  liveRender();
+  if (liveScan.numberStable < 2) {
+    liveSetStatus('Reading card number…');
+    return;
+  }
+  liveShowNumberPop(number);
+  liveScan.numberMisses = 0;
+  if (liveScan.step !== 'card') {
+    liveScan.step = 'card';
+    liveSetStatus(`Number ${number} — now frame the whole card`);
+    liveRender();
+  }
+  liveMaybeMatch();
+}
+
+function liveHandleResult(r) {
   const prev = liveScan.result || {};
   const name = r.name || prev.name || null;
   const rawName = (r.name && r.name.raw) || r.rawName || prev.rawName || '';
-  const number = normalizeCardNumber(r.number || prev.number || '');
+  let number = normalizeCardNumber(r.number || prev.number || '');
+  if (number && number !== prev.number) liveShowNumberPop(number);
   const rarity = r.rarity || prev.rarity || '';
   const firstEdition = !!r.firstEdition || !!prev.firstEdition;
+  if (number !== liveScan.lastNumberSig) liveScan.lastNumberSig = number;
   liveScan.result = { name, rawName, number, rarity, firstEdition };
 
   const nameText = name ? (name.name || '') : '';
@@ -992,37 +1158,62 @@ async function liveHandleResult(r) {
   if (sig === liveScan.lastSig) liveScan.stable++; else { liveScan.lastSig = sig; liveScan.stable = 1; }
   liveRender();
 
-  if (!nameText) return;
+  if (!nameText && !number) return;
+  if (nameText && !number && liveScan.stable < 2) return;
+  if (!nameText && !liveScan.numberStable) return;
+  liveMaybeMatch();
+}
+
+async function liveMaybeMatch() {
+  if (!liveScan.open || liveScan.paused || liveScan.matching) return;
+  const r = liveScan.result || {};
+  const name = r.name && r.name.name ? r.name.name : '';
+  const number = r.number || '';
+  if (!name && !number) return;
   if (!number && liveScan.stable < 2) return;
-  if (Date.now() - liveScan.lastMatchAt < 900) return;
-  if (sig === liveScan.matchedSig && Date.now() - liveScan.lastMatchAt < 6000) return;
+  const now = Date.now();
+  const sig = `${name}|${number}|${r.firstEdition ? '1' : '0'}`;
+  if (now - liveScan.lastMatchAt < 900) return;
+  if (sig === liveScan.matchedSig && now - liveScan.lastMatchAt < 6000) return;
 
   liveScan.matchedSig = sig;
-  liveScan.lastMatchAt = Date.now();
-  liveSetStatus('Matching with Collectr catalog…');
+  liveScan.lastMatchAt = now;
+  liveScan.matching = true;
+  liveSetStatus(number && name
+    ? `Matching ${name} ${number}…`
+    : (number ? `Matching card number ${number}…` : 'Matching with Collectr catalog…'));
   try {
-    const match = await autoMatchCard({ name: nameText, rawName, number, rarity, firstEdition });
-    if (!liveScan.open || liveScan.paused) return;
+    const match = await autoMatchCard({
+      name, rawName: r.rawName || '', number, rarity: r.rarity || '', firstEdition: !!r.firstEdition,
+    });
+    if (!liveScan.open || liveScan.paused || liveScan.matchedSig !== sig) return;
     liveScan.match = match;
     liveScan.variants = (match && match.variants) || [];
-    liveScan.selectedVariant = (match && match.variant) || liveScan.variants[0] || '';
+    // Never choose the first variant by default when Auto-match left it blank.
+    liveScan.selectedVariant = (match && match.matched && match.variant) ? match.variant : '';
     liveRender();
     if (match && match.matched) {
       liveScan.paused = true;
-      liveSetStatus(match.confidence === 'high' ? '✔ Matched — check the details, then tap Use this card' : 'Matched — please check the details');
+      if (!match.variant && match.variants && match.variants.length) {
+        liveSetStatus('✔ Matched — pick a variant, then tap Use this card');
+      } else {
+        liveSetStatus(match.confidence === 'high' ? '✔ Matched — check the details, then tap Use this card' : 'Matched — please check the details');
+      }
       liveRender();
     } else {
-      liveSetStatus('No match yet — keep the card inside the frame');
+      liveSetStatus((match && match.note) || 'No match yet — keep the card inside the frame');
     }
   } catch (e) {
     console.warn(e);
-    liveSetStatus('Could not reach the catalog — still reading');
+    if (liveScan.open) liveSetStatus('Could not reach the catalog — still reading');
+  } finally {
+    liveScan.matching = false;
   }
 }
 
 async function liveLoop() {
   if (!liveScan.open || liveScan.paused) return;
-  if (liveScan.busy) { liveScan.timer = setTimeout(liveLoop, 120); return; }
+  if (liveScan.busy) { liveScan.timer = setTimeout(liveLoop, 100); return; }
   const video = $('liveVideo');
   if (!video || video.readyState < 2 || !video.videoWidth) {
     liveScan.timer = setTimeout(liveLoop, 150);
@@ -1030,18 +1221,30 @@ async function liveLoop() {
   }
   liveScan.busy = true;
   try {
-    const canvas = liveFrameCanvas(720);
-    if (canvas) {
-      liveSetStatus('Reading card…');
-      const r = await scanCard(canvas, undefined, { live: true });
-      if (liveScan.open && !liveScan.paused) await liveHandleResult(r);
+    if (liveScan.step === 'number') {
+      const canvas = liveFrameCanvas(1100);
+      if (canvas) {
+        liveIdleStatus();
+        const num = await scanCardNumber(canvas, { live: true, fast: true });
+        if (liveScan.open && !liveScan.paused) liveHandleNumber(num);
+      }
+    } else {
+      const canvas = liveFrameCanvas(1100);
+      if (canvas) {
+        const hasNumber = !!(liveScan.result && liveScan.result.number);
+        const r = await scanCard(canvas, undefined, { live: true, skipNumber: hasNumber, fastNumber: !hasNumber });
+        if (liveScan.open && !liveScan.paused) {
+          if (r.number) liveHandleNumber({ number: r.number, rarity: r.rarity });
+          liveHandleResult(r);
+        }
+      }
     }
   } catch (e) {
     console.warn(e);
     if (liveScan.open) liveSetStatus('Still looking… hold the card inside the frame');
   }
   liveScan.busy = false;
-  if (liveScan.open && !liveScan.paused) liveScan.timer = setTimeout(liveLoop, 140);
+  if (liveScan.open && !liveScan.paused) liveScan.timer = setTimeout(liveLoop, liveScan.step === 'number' ? 80 : 140);
 }
 
 async function openLiveScanner() {
@@ -1069,13 +1272,15 @@ async function openLiveScanner() {
     });
     if (!liveScan.open) { stream.getTracks().forEach(t => t.stop()); return; }
     liveScan.stream = stream;
+    const track = stream.getVideoTracks && stream.getVideoTracks()[0];
+    liveConfigureFocus(track, 'continuous');
     const video = $('liveVideo');
     video.srcObject = stream;
     await video.play().catch(() => { });
     liveSetStatus('Loading card reader…');
     await warmScanner();
     if (!liveScan.open) return;
-    liveSetStatus('Hold the card inside the frame');
+    liveSetStatus('Reading card number…');
     liveLoop();
   } catch (e) {
     console.warn(e);
@@ -1099,10 +1304,14 @@ function useLiveCard() {
   if (!name && !number) return;
   const canvas = liveFrameCanvas(1300);
   if (!canvas) { alert('Could not capture the card. Please try again.'); return; }
-  const hint = m.matched
-    ? `✨ Matched: ${[number, variant, set].filter(Boolean).join(' · ')} — please check`
-    : '⚠ Auto-match found no match — please check the details';
-  const variants = liveScan.variants.length ? liveScan.variants : (m.variants || []);
+  let hint;
+  if (m.matched) {
+    hint = autoMatchHint(m);
+  } else {
+    hint = '⚠ Auto-match found no match — please check the details';
+  }
+  let variants = liveScan.variants.length ? liveScan.variants : (m.variants || []);
+  if (m.matched && !variant && variants.includes('')) variants = variants.filter(Boolean);
   stopLiveScanner();
   addToQueue(canvas, { name, rawName, number, variant, set, rarity, firstEdition }, { scanned: true, hint, variants });
   $('queueBox').scrollIntoView({ behavior: 'smooth' });
@@ -1111,11 +1320,10 @@ function useLiveCard() {
 $('liveClose').addEventListener('click', stopLiveScanner);
 $('liveUse').addEventListener('click', useLiveCard);
 $('livePhotoBtn').addEventListener('click', () => { stopLiveScanner(); takePhotoScan(); });
+$('liveStage').addEventListener('click', liveTapFocus);
 $('liveRescan').addEventListener('click', () => {
-  liveScan.paused = false;
-  liveScan.result = null; liveScan.match = null; liveScan.variants = []; liveScan.selectedVariant = '';
-  liveScan.lastSig = ''; liveScan.matchedSig = ''; liveScan.stable = 0; liveScan.lastMatchAt = 0;
-  liveSetStatus('Hold the card inside the frame');
+  liveReset();
+  liveSetStatus('Reading card number…');
   liveRender();
   if (!liveScan.busy) liveLoop();
 });
@@ -1134,6 +1342,89 @@ document.addEventListener('keydown', e => {
 });
 
 // ====================================================================
+// Android app update (download and open the installer in the app)
+// ====================================================================
+let appUpdateInfo = null;
+let appUpdateBusy = false;
+
+function appVersionText(info) {
+  const name = info.versionName ? ` ${info.versionName}` : '';
+  return `Installed version${name} (build ${info.versionCode || '?'}).`;
+}
+
+async function checkAppUpdate(silent) {
+  const api = window.PkcAppUpdater;
+  if (!api || !api.supported) return;
+  const st = $('appUpdateStatus');
+  if (!silent) setStatus(st, 'Checking for update…');
+  try {
+    const res = await api.checkForUpdate();
+    appUpdateInfo = res;
+    $('appVersionLine').textContent = appVersionText(res);
+    if (res.available) {
+      const latest = res.latestVersionName || ('build ' + res.latestVersionCode);
+      $('installAppUpdate').hidden = false;
+      $('installAppUpdate').textContent = `⬇️ Update to ${res.latestVersionName || 'new version'}`;
+      $('appUpdateBanner').hidden = false;
+      $('appUpdateBannerText').textContent = `App update ready: version ${latest}`;
+      setStatus(st, `Update ready: version ${latest} (you have ${res.versionName || res.versionCode}).`, 'ok');
+    } else {
+      $('installAppUpdate').hidden = true;
+      $('appUpdateBanner').hidden = true;
+      if (!silent) setStatus(st, 'You have the latest version.', 'ok');
+      else setStatus(st, '');
+    }
+  } catch (e) {
+    if (!silent) setStatus(st, '⚠ ' + (e.message || 'Could not check for updates.'), 'err');
+  }
+}
+
+async function startAppUpdate() {
+  const api = window.PkcAppUpdater;
+  if (!api || !api.supported || appUpdateBusy) return;
+  const st = $('appUpdateStatus');
+  const checkBtn = $('checkAppUpdate'), installBtn = $('installAppUpdate'), bannerBtn = $('appUpdateBannerBtn');
+  if (!appUpdateInfo || !appUpdateInfo.available) {
+    await checkAppUpdate(false);
+    if (!appUpdateInfo || !appUpdateInfo.available) return;
+  }
+  appUpdateBusy = true;
+  [checkBtn, installBtn, bannerBtn].forEach(b => { if (b) b.disabled = true; });
+  try {
+    setStatus(st, 'Downloading update… 0%');
+    await api.download(appUpdateInfo, pct => setStatus(st, `Downloading update… ${Math.round(pct)}%`));
+    setStatus(st, 'Downloaded. Opening the installer…');
+    const res = await api.install();
+    if (res && res.needsPermission) {
+      setStatus(st, 'Allow installs from this app in Settings, then come back and tap Update app again.', 'ok');
+    } else {
+      setStatus(st, 'Installer opened. Tap Install (or Update) to finish.', 'ok');
+    }
+  } catch (e) {
+    setStatus(st, '⚠ ' + (e.message || 'Could not update the app.'), 'err');
+  } finally {
+    appUpdateBusy = false;
+    [checkBtn, installBtn, bannerBtn].forEach(b => { if (b) b.disabled = false; });
+  }
+}
+
+function initAppUpdater() {
+  const api = window.PkcAppUpdater;
+  if (!isNativeApp() || !api || !api.supported) return;
+  $('appUpdateBox').hidden = false;
+  $('checkAppUpdate').addEventListener('click', () => checkAppUpdate(false));
+  $('installAppUpdate').addEventListener('click', startAppUpdate);
+  $('appUpdateBannerBtn').addEventListener('click', startAppUpdate);
+  (async () => {
+    try {
+      const info = await api.getInfo();
+      $('appVersionLine').textContent = appVersionText(info);
+    } catch { /* ignore */ }
+    await checkAppUpdate(true);
+  })();
+}
+
+// ====================================================================
 // Tabs & startup
 // ====================================================================
 function showTab(name) {
@@ -1149,3 +1440,4 @@ window.addEventListener('beforeunload', e => {
 
 fillSettingsForm();
 if (!getSettings().token) showTab('settings');
+initAppUpdater();

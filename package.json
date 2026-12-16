@@ -1,7 +1,7 @@
 {
   "name": "pokemon-cards-scanner",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Android scanner app and price updater for the Pok\u00e9mon card collection site",
   "scripts": {
     "build:web": "node scripts/copy-web.mjs",

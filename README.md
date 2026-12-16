@@ -14,16 +14,16 @@ A phone-friendly website for browsing my Pokémon card collection, with card val
 - **Prices from TCGplayer and Collectr** on every card: market price, TCGplayer lowest listings by condition, links to both sites, and collection value totals. Sort the gallery by value.
 - **Card condition** (Near Mint, Lightly Played, Moderately Played, Heavily Played, Damaged) is saved with each card and shown in the gallery and viewer.
 - **Add cards from a phone or PC:**
-  - **🎯 Point & scan** → opens the live rear camera with a card frame. The scanner reads the card in real time as you hold it in the frame. **Auto-match** looks up the card in the bundled Collectr/TCGdex catalog and Collectr's public search, then fills in the **number**, **variant** (Holofoil, Reverse Holofoil, 1st Edition Holofoil, …), **set**, **rarity symbol** and **1st Edition** automatically. It freezes on a match and offers **Use this card**.
+  - **🎯 Point & scan** → opens the live rear camera with a card frame. It reads the **card number first** from the bottom corners, pops the number on screen quickly, then reads the whole card. **Auto-match** uses that number to fill in the **number**, **variant** (Holofoil, Reverse Holofoil, 1st Edition Holofoil, …), **set**, **rarity symbol** and **1st Edition** automatically. Tap the camera preview to refocus. From the name alone, Auto-match only picks a number or variant when the match is unique; otherwise it asks you to enter the number or pick a variant. It freezes on a match and offers **Use this card**.
   - **📷 Take a photo** → photo fallback when live camera is not available.
-  - **Card numbers** always use a slash where it belongs: `051/111`, `TG01/TG30`, `B/RGB`. Letters (`SH5`), single numbers (`5`), and letters with numbers (`SWSH262`) all work. Typing spaces or dashes (`51 111`, `4-102`) becomes a slash; a single number like `5` gets its set total from Auto-match (`5/127`). Typing a number also runs Auto-match.
+  - **Card numbers** always use a slash where it belongs: `051/111`, `TG01/TG30`, `B/RGB`. Letters (`SH5`), single numbers (`5`), and letters with numbers (`SWSH262`) all work. Typing spaces or dashes (`51 111`, `4-102`) becomes a slash; a single number like `5` gets its set total from Auto-match (`5/127`). Typing a number runs Auto-match and the number leads the match, even if the name is wrong or blank.
   - **✨ Auto-match** can be run again after editing the name, number, set or variant. The variant dropdown lists the printings that exist for that card and set.
   - **📷 Back** → take a photo of the card back.
   - Pick the **condition** and save.
   - You can also upload **binder page photos** and cut them into separate cards, or choose photos from your gallery.
 - **Edit cards**: rename, change set/variant/number/condition, add/replace front or back photos, delete cards, scan missing details or run **✨ Auto-match**.
 - **Installable web app (PWA)**: on Android Chrome open the site → menu → **Add to Home screen**.
-- **Android app** (`apk/PokemonCardsScanner.apk`): same pages bundled with native camera access.
+- **Android app** (`apk/PokemonCardsScanner.apk`): same pages bundled with native camera access and **in-app updates** (Settings → App update → Check for update).
 
 ## One-time setup
 1. **Turn on the website:** repo **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`, Save.
@@ -36,16 +36,17 @@ A phone-friendly website for browsing my Pokémon card collection, with card val
    The token is stored only on that device. Anyone can view the site; only someone with the token can change it.
 
 ## Android app
-1. Download [`apk/PokemonCardsScanner.apk`](apk/PokemonCardsScanner.apk) on the phone (or from `https://lethaljoker.github.io/PokemonCards/apk/PokemonCardsScanner.apk` after Pages is on).
+1. Download [`apk/PokemonCardsScanner.apk`](apk/PokemonCardsScanner.apk) on the phone (or from `https://lethaljoker.github.io/PokemonCards/apk/PokemonCardsScanner.apk` after Pages is on) **once**.
 2. Open the file and allow **Install unknown apps** for the browser when Android asks.
 3. Open the app → **Settings** → paste the GitHub token → **Save & test**.
-4. **Add cards** tab:
-   - **🎯 Point & scan** → hold the card inside the frame. Wait for the live read and **Auto-match**; check the name, number, variant, set, symbol and 1st Edition, then tap **Use this card**.
+4. Future updates happen inside the app: **Settings → App update → Check for update → Update app**. The app downloads `apk/PokemonCardsScanner.apk` from this repo, checks `apk/version.json`, and opens Android's installer. Allow **Install unknown apps** for the app once if Android asks. The first build with this updater is version `1.1.0` (build 2), so install that APK once; after that, updates are in-app.
+5. **Add cards** tab:
+   - **🎯 Point & scan** → hold the card inside the frame. The card number pops up first, then the whole card is read and **Auto-match** fills the details. Tap the preview to refocus. Check the name, number, variant, set, symbol and 1st Edition, then tap **Use this card**.
    - **📷 Take a photo** → photo fallback if you prefer not to use the live camera.
    - **📷 Back** → take a photo of the card back.
    - Choose the **condition**.
    - **💾 Save to my site**. New cards show up in the gallery.
-   - The app needs internet to scan (it downloads the text reader), load photos and save to GitHub. The camera, back photo and condition flow works the same in the website.
+   - The app needs internet to scan (it downloads the text reader), load photos, check updates and save to GitHub.
 
 ### Rebuild the APK
 The app is a [Capacitor](https://capacitorjs.com/) wrapper around the website in this repo.
@@ -55,6 +56,11 @@ npm run sync:android # copy website files into the app
 npm run apk          # builds android/app/build/outputs/apk/debug/app-debug.apk
 ```
 Needs JDK 21 and Android SDK platform 36. You can also run the **Build Android APK** workflow on GitHub and download the artifact.
+
+When you publish a new app build for in-app updates:
+1. Raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
+2. Copy the built APK to `apk/PokemonCardsScanner.apk`.
+3. Update `apk/version.json` with the same `versionCode`, `versionName`, `size` (bytes) and `sha256` of the APK. The app uses these values to check the update and verify the download.
 
 ## How prices work
 - `scripts/update-prices.mjs` looks up every card by name and number:

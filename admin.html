@@ -24,6 +24,11 @@
     </nav>
   </header>
 
+  <div class="app-update-banner" id="appUpdateBanner" hidden>
+    <span id="appUpdateBannerText">A new app update is ready.</span>
+    <button class="btn small primary" id="appUpdateBannerBtn" type="button">Update app</button>
+  </div>
+
   <main>
     <!-- ================= ADD ================= -->
     <section class="panel active" id="panel-add">
@@ -34,7 +39,7 @@
 
       <div class="box scan-box">
         <h2>1. Point &amp; scan</h2>
-        <p class="help">Open the scanner and hold the card inside the frame. It reads the card in real time. <b>Auto-match</b> then fills in the card number (with a slash where it belongs), variant, set and rarity automatically. Check the result, add the <b>back</b> photo and pick the <b>condition</b>.</p>
+        <p class="help">Open the scanner and hold the card inside the frame. It reads the <b>card number first</b> and shows it quickly, then reads the whole card. <b>Auto-match</b> uses the number to fill in the number (with a slash where it belongs), variant, set and rarity. It only picks a number or variant from the name alone when there is one clear match. Tap the camera to refocus. Check the result, add the <b>back</b> photo and pick the <b>condition</b>.</p>
         <div class="btn-row">
           <button class="btn primary big" id="scanFrontBtn" type="button">🎯 Point &amp; scan</button>
           <button class="btn big" id="scanPhotoBtn" type="button">📷 Take a photo</button>
@@ -136,6 +141,17 @@
           <li>Generate, copy the token and paste it above.</li>
         </ol>
       </div>
+
+      <div class="box" id="appUpdateBox" hidden>
+        <h2>App update</h2>
+        <p class="help">Update the app right on your phone. You do not need to download a new APK file.</p>
+        <p class="help" id="appVersionLine"></p>
+        <div class="btn-row">
+          <button class="btn" id="checkAppUpdate" type="button">Check for update</button>
+          <button class="btn primary" id="installAppUpdate" type="button" hidden>Update app</button>
+        </div>
+        <p class="status" id="appUpdateStatus"></p>
+      </div>
     </section>
   </main>
 
@@ -151,8 +167,12 @@
     </div>
     <div class="live-stage" id="liveStage">
       <video id="liveVideo" playsinline muted autoplay></video>
-      <div class="live-frame" id="liveFrame" aria-hidden="true"></div>
-      <div class="live-guide" id="liveGuide">Fill the frame with the card</div>
+      <div class="live-frame" id="liveFrame" aria-hidden="true">
+        <div class="live-number-zone" id="liveNumberZone"><span>Card number</span></div>
+      </div>
+      <div class="live-number-pop" id="liveNumberPop" hidden><span>Card No.</span><b id="liveNumberText"></b></div>
+      <div class="live-focus-ring" id="liveFocusRing" hidden></div>
+      <div class="live-guide" id="liveGuide">Point at the card number first</div>
     </div>
     <div class="live-panel">
       <div class="live-values" id="liveValues"></div>
