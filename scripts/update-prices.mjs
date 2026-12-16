@@ -132,6 +132,18 @@ function tcgVariantScore(variant, card, { vintage = false, setName = '' } = {}) 
   if (/\bholo\b/i.test(notes)) score += /holo/i.test(v) ? 6 : 0;
   else if (/holofoil/i.test(v) && /rare|promo/i.test(card.rarity || '')) score += 4;
   else if (/^normal$/i.test(v) && !/rare/i.test(card.rarity || '')) score += 4;
+  // Saved variant (set by Auto-match) is the strongest hint.
+  const wantVariant = String(card.variant || '').toLowerCase();
+  if (wantVariant) {
+    const lv = v.toLowerCase();
+    if (wantVariant === lv) score += 45;
+    else if (/reverse/.test(wantVariant)) score += /reverse/.test(lv) ? 25 : -25;
+    else if (/1st edition/.test(wantVariant)) score += /1st edition/.test(lv) ? 25 : -20;
+    else if (/non-holo/.test(wantVariant)) score += /holo/.test(lv) ? -20 : 12;
+    else if (/holo/.test(wantVariant)) score += /holo/.test(lv) ? 15 : -10;
+    else if (/normal/.test(wantVariant)) score += /normal/.test(lv) ? 12 : -5;
+    else if (/unlimited/.test(wantVariant)) score += /unlimited/.test(lv) ? 12 : -5;
+  }
   return score;
 }
 
@@ -600,7 +612,18 @@ function pickCollectr(products, card, tcgSet) {
     else if (/normal|unlimited/i.test(variant)) vScore += 3;
     if (/reverse/i.test(notes) && /reverse/i.test(variant)) vScore += 8;
     if (/shadowless/i.test(notes)) vScore += /shadowless/i.test(String(p.catalog_group || '')) ? 35 : -15;
-    const setBonus = tcgSet && setMatches(p.catalog_group, tcgSet) ? 18 : 0;
+    // Saved variant (set by Auto-match) helps pick the right printing.
+    const wantVariant = String(card.variant || '').toLowerCase();
+    if (wantVariant) {
+      const lv = variant.toLowerCase();
+      if (wantVariant === lv) vScore += 35;
+      else {
+        if (/reverse/.test(wantVariant) !== /reverse/.test(lv)) vScore -= 12;
+        if (/1st edition/.test(wantVariant) !== /1st edition/.test(lv)) vScore -= 15;
+        if (/holo/.test(wantVariant) !== /holo/.test(lv)) vScore -= 8;
+      }
+    }
+    const setBonus = (tcgSet && setMatches(p.catalog_group, tcgSet)) || (card.set && setMatches(p.catalog_group, card.set)) ? 18 : 0;
     const score = ns * 100 + sim * 60 + (market ? 5 : 0) + vScore + setBonus - setPenalty(p.catalog_group, card);
     candidates.push({ p, score, sim, numScore: ns, market });
   }

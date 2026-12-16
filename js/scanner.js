@@ -358,126 +358,270 @@ function linesBySize(data) {
     .sort((a, b) => b.size - a.size);
 }
 
-async function readName(worker, names, src, box) {
+async function readName(worker, names, src, box, opts = {}) {
   const attempts = [
     // [left, top, right, bottom, clean up background?]
     [0.03, 0.025, 0.75, 0.13, false],  // top-left, where the name is printed
     [0.03, 0.025, 0.75, 0.13, true],
-    [0.00, 0.00, 1.00, 0.18, true],    // wider, in case the card wasn't found exactly
   ];
+  if (!opts.live) attempts.push([0.00, 0.00, 1.00, 0.18, true]); // wider, in case the card wasn't found exactly
   let unsure = '';
   for (const [i, [l, t, r, b, clean]] of attempts.entries()) {
     const sure = i < 2 && box.found; // a guess from the whole photo needs checking
-    const region = cardRegion(src, box, l, t, r, b, 1400, clean ? 'grayscale(1)' : 'grayscale(1) contrast(1.5)');
+    const region = cardRegion(src, box, l, t, r, b, opts.live ? 1100 : 1400, clean ? 'grayscale(1)' : 'grayscale(1) contrast(1.5)');
     const { data } = await worker.recognize(clean ? binarize(region, 30, 15) : region);
     const lines = linesBySize(data);
+    const rawLine = lines[0]
+      ? lines[0].text.replace(/[^A-Za-z0-9' .:&-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48)
+      : '';
     // The biggest text is almost always the name, so be more forgiving there.
     if (lines[0]) {
       const g = guessName(lines[0].text, names, 0.6);
-      if (g) return { name: g, sure };
+      if (g) return { name: g, sure, raw: rawLine };
     }
     const g = guessName(data.text, names);
-    if (g) return { name: g, sure };
+    if (g) return { name: g, sure, raw: rawLine };
     if (!unsure && lines[0]) unsure = lines[0].text.replace(/[^A-Za-z' .-]/g, '').replace(/\s+/g, ' ').trim();
   }
-  return unsure.length >= 3 ? { name: unsure, sure: false } : null;
+  return unsure.length >= 3 ? { name: unsure, sure: false, raw: '' } : null;
 }
 
-// Set number like 51/111, in the bottom-right (older cards) or bottom-left (newer cards).
-// Card counts of real sets — used to pick the right reading when OCR mistakes the "/" for a 1.
+// Set number like 51/111, 001/128, TG01/TG30, B/RGB, SH5, SWSH262 or 5.
+// Card counts of real sets — used to pick the right reading when OCR mistakes
+// the "/" for a 1 in a run of digits.
 const SET_SIZES = new Set([102, 64, 62, 130, 82, 132, 111, 75, 105, 110, 165, 147, 144, 109, 100, 97, 95, 101, 92,
   108, 113, 106, 115, 114, 98, 123, 99, 146, 103, 90, 96, 116, 122, 124, 135, 149, 153, 156, 160, 162, 163, 145, 119,
   83, 112, 121, 159, 167, 172, 175, 182, 185, 189, 191, 192, 193, 195, 196, 198, 202, 203, 204, 207, 214, 236, 264,
-  73, 78, 68, 72, 94, 70, 71, 25, 30, 32, 10, 11, 12, 16, 17, 18, 20, 22, 24, 36, 40, 53]);
-const DIGITISH = { O: '0', o: '0', D: '0', Q: '0', I: '1', l: '1', '|': '1', i: '1', ']': '1', '[': '1', S: '5', s: '5', B: '8', Z: '2', z: '2', '§': '6', b: '6', G: '6', g: '9', q: '9' };
+  73, 78, 68, 72, 94, 70, 71, 25, 30, 32, 10, 11, 12, 16, 17, 18, 20, 22, 24, 36, 40, 53, 127, 128, 129, 131, 134,
+  164, 166, 171, 197, 200, 201, 208, 217, 221, 224, 225, 226, 227, 228, 230, 239, 244, 252, 258, 266, 271, 279, 284]);
+const DIGITISH = { O: '0', o: '0', D: '0', Q: '0', I: '1', L: '1', l: '1', '|': '1', i: '1', ']': '1', '[': '1', S: '5', s: '5', B: '8', Z: '2', z: '2', '§': '6', b: '6', G: '6', g: '9', q: '9' };
 
-// Find "a/b" in one OCR word. Returns { a, b, end } where end is the index of the last digit of b.
-function parseNumber(text) {
-  const chars = [...text];
-  const fixed = chars.map(c => (c === '/' || /\d/.test(c)) ? c : (DIGITISH[c] || (c === '\\' ? '/' : '#'))).join('');
-  const options = [];
-  const consider = (a, b, end, why) => {
-    const A = parseInt(a, 10), B = parseInt(b, 10);
-    if (!A || !SET_SIZES.has(B) || A > B + 60 || a.length > 3 || b.length > 3) return;
-    options.push({ a: A, b: B, bs: b, end, score: why === 'slash' ? 1 : 0 });
+function mapDigitish(part) {
+  return [...String(part || '').toUpperCase()].map(c => DIGITISH[c] !== undefined ? DIGITISH[c] : c).join('');
+}
+function cleanOcrNumberSide(part) {
+  let p = [...String(part || '').toUpperCase()].filter(c => /[A-Z0-9]/.test(c)).join('');
+  if (!p) return '';
+  if (/^\d+$/.test(p)) return p;
+  // Letter prefixes used by real cards (TG01, GG07, SH5, B1, G6, SWSH262) stay letters.
+  if (/^(?:GG|TG|SH|SV|SVP|SWSH|XY|DP|SM|BW|RC|EX|LV|PR|H|B|N|G|R)\d{1,4}$/.test(p)) return p;
+  const hasDigit = /[0-9]/.test(p);
+  const allNumericish = [...p].every(c => /[0-9]/.test(c) || DIGITISH[c] !== undefined);
+  if (!allNumericish) return p;
+  if (p.length === 1) return p; // single letter like B, G, R in B/RGB
+  // All digit-like characters: fix swaps like O5l -> 051, lll -> 111.
+  return mapDigitish(p);
+}
+
+// Parse OCR text into possible card numbers. Supports:
+// - 51/111, 001/128, TG01/TG30, B/RGB, SH5, SWSH262, 5, 001
+// Returns an array of { number, kind, end, score }.
+function parseNumberCandidates(text, opts = {}) {
+  const raw = String(text || '').trim();
+  if (!raw) return [];
+  const cleaned = raw.toUpperCase()
+    .replace(/[’'"`.,:;()]/g, '')
+    .replace(/[\\|¦⁄]/g, '/')
+    .replace(/\s*\/\s*/g, '/')
+    .replace(/[^A-Z0-9/]/g, '');
+  if (!cleaned) return [];
+  const out = [];
+  const add = (number, kind, end, score) => {
+    if (!number) return;
+    if (!out.some(x => x.number === number)) out.push({ number, kind, end, score });
   };
-  // A real slash: digits / digits (maybe followed by a misread rarity symbol).
-  const re = /(\d{1,3})\/(\d{1,4})/g;
+
+  // 1. A real slash (digits or letters on each side).
+  const slashRe = /([A-Z0-9]{1,5})\/([A-Z0-9]{1,5})/g;
   let m;
-  while ((m = re.exec(fixed))) {
-    const a = m[1], digits = m[2];
-    for (let len = Math.min(3, digits.length); len >= 1; len--)
-      consider(a, digits.slice(0, len), m.index + a.length + len, 'slash');
+  while ((m = slashRe.exec(cleaned))) {
+    let a = cleanOcrNumberSide(m[1]);
+    let b = cleanOcrNumberSide(m[2]);
+    if (!a || !b) continue;
+    if (/^\d+$/.test(a)) {
+      // The rarity symbol or stray text can stick to the second number.
+      const dm = b.match(/^\d{1,4}/);
+      if (dm) b = dm[0];
+      const A = parseInt(a, 10), B = parseInt(b, 10);
+      if (!A || B < 5 || B > 400 || A > B + 60) continue;
+    } else if (/^[A-Z]+$/.test(a) && /^[A-Z]+$/.test(b)) {
+      if (a.length > 4 || b.length > 5) continue;
+    } else {
+      if (a.length > 5 || b.length > 5) continue;
+    }
+    const number = a + '/' + b;
+    const kind = /[A-Z]/.test(number) ? 'letter' : 'slash';
+    add(number, kind, m.index + m[1].length + 1 + m[2].length, kind === 'letter' ? 96 : 92);
   }
-  // No slash: a "1" in the middle of a run of digits may really be the slash.
-  const runs = /\d{3,8}/g;
-  while ((m = runs.exec(fixed))) {
-    const run = m[0];
+  if (out.length) return out.sort((x, y) => y.score - x.score);
+
+  const word = cleaned.replace(/\//g, '');
+  if (!word) return out;
+
+  // 2. Letter + number without a slash: SH5, SWSH262, TG01, GG07, RC1, B1.
+  const letterMix = word.match(/^([A-Z]{1,5})([0-9OISBZ]{1,4})$/);
+  if (letterMix && /[0-9]/.test(word)) {
+    const prefix = letterMix[1];
+    const tail = mapDigitish(letterMix[2]);
+    if (/^\d+$/.test(tail)) {
+      add(prefix + tail, 'letter', cleaned.length, 86);
+      return out;
+    }
+  }
+
+  // 3. Numeric-looking text (fix common OCR letter/number swaps).
+  const hasDigit = /[0-9]/.test(word);
+  const allNumericish = [...word].every(c => /[0-9]/.test(c) || DIGITISH[c] !== undefined);
+  if (!allNumericish || !hasDigit) return out;
+  const fixed = mapDigitish(word);
+
+  // A missing slash: "051111" or "51111" → "051/111" or "51/111".
+  // Only consider splits where the second part is a real set size.
+  const runs = fixed.match(/\d{3,8}/g) || [];
+  for (const run of runs) {
     for (let i = 1; i < run.length - 1; i++) {
       if (run[i] !== '1') continue;
       const a = run.slice(0, i), rest = run.slice(i + 1);
-      for (let len = Math.min(3, rest.length); len >= 1; len--)
-        consider(a, rest.slice(0, len), m.index + i + len, 'one');
+      for (let len = Math.min(3, rest.length); len >= 1; len--) {
+        const b = rest.slice(0, len);
+        const B = parseInt(b, 10);
+        if (!SET_SIZES.has(B)) continue;
+        const A = parseInt(a, 10);
+        if (!A || A > B + 60) continue;
+        add(a + '/' + b, 'slash', cleaned.length - (run.length - i - len), 72);
+      }
     }
   }
-  if (!options.length) return null;
-  options.sort((x, y) => y.score - x.score || y.bs.length - x.bs.length);
-  return options[0];
+  if (out.length) return out.sort((x, y) => y.score - x.score || y.number.length - x.number.length);
+
+  // 4. Single number: 5, 6, 23, 001. Ignore years like 2026.
+  if (/^\d{1,3}$/.test(fixed) && !/^0+$/.test(fixed)) {
+    const n = parseInt(fixed, 10);
+    if (n >= 1 && n <= 400) add(fixed, 'single', cleaned.length, 58);
+  }
+  return out;
+}
+
+// Compatibility helper: best number from one OCR word.
+function parseNumber(text) {
+  const list = parseNumberCandidates(text);
+  return list.length ? list[0] : null;
 }
 
 // Where the set number can be: bottom-right (older cards) or bottom-left (newer cards).
 const NUMBER_AREAS = [[0.50, 0.88, 1.00, 0.995], [0.00, 0.88, 0.50, 0.995]];
-// Four slightly different ways of reading the same strip: [zoom, clean-up radius,
-// clean-up strength, sparse-text reader?]. Picked by testing on real card photos.
+// Slightly different ways of reading the same strip: [zoom, clean-up radius,
+// clean-up strength, sparse-text reader?]. Static photo scans use all four;
+// live scans use the first two to stay fast and repeat while you frame the card.
 const NUMBER_READS = [[3.5, 12, 18, true], [2.5, 20, 25, false], [3.5, 12, 25, false], [2.5, 12, 18, true]];
 
-async function readNumber(worker, sparseWorker, src, box) {
-  for (const [l, t, r, b] of NUMBER_AREAS) {
+// Join nearby OCR words: "051 / 111" → "051/111", "SH 5" → "SH5".
+function numberWordUnits(words) {
+  const units = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const text = String(w.text || '').trim();
+    if (text) units.push({ text, bbox: w.bbox });
+    const next = words[i + 1];
+    if (!next) continue;
+    const nt = String(next.text || '').trim();
+    if (!nt) continue;
+    const h = Math.max(1, w.bbox.y1 - w.bbox.y0);
+    const overlap = Math.min(w.bbox.y1, next.bbox.y1) - Math.max(w.bbox.y0, next.bbox.y0);
+    if (overlap < h * 0.45) continue;
+    const gap = next.bbox.x0 - w.bbox.x1;
+    if (gap > h * 2.2 || gap < -h) continue;
+    const joined = text + nt;
+    const usable = /^(?:[A-Za-z0-9]{1,5}\/?[A-Za-z0-9]{1,5})$/.test(joined) ||
+      (/^[A-Za-z]{1,4}$/.test(text) && /^\d{1,4}$/.test(nt)) ||
+      (/^\d{1,4}$/.test(text) && /^[A-Za-z]{1,4}$/.test(nt));
+    if (usable) {
+      units.push({
+        text: joined,
+        bbox: { x0: w.bbox.x0, y0: Math.min(w.bbox.y0, next.bbox.y0), x1: next.bbox.x1, y1: Math.max(w.bbox.y1, next.bbox.y1) },
+      });
+    }
+  }
+  return units;
+}
+
+async function readNumber(worker, sparseWorker, src, box, opts = {}) {
+  const live = !!opts.live;
+  const reads = live ? NUMBER_READS.slice(0, 2) : NUMBER_READS;
+  for (const [areaIndex, [l, t, r, b]] of NUMBER_AREAS.entries()) {
     const found = [];
-    for (const [zoom, radius, strength, sparse] of NUMBER_READS) {
+    let stripWidth = 1, stripHeight = 1;
+    for (const [zoom, radius, strength, sparse] of reads) {
       // Zoom is relative to a card ~800 px wide, whatever the photo size.
       const strip = cardRegion(src, box, l, t, r, b, 800 * (r - l) * zoom, 'grayscale(1)');
+      stripWidth = strip.width; stripHeight = strip.height;
       const { data } = await (sparse ? sparseWorker : worker).recognize(binarize(strip, Math.round(radius * zoom), strength));
+      const units = numberWordUnits(data.words || []);
       const seen = new Set();
-      for (const word of data.words || []) {
-        const n = parseNumber(word.text);
-        if (!n) continue;
-        const number = `${n.a}/${n.bs}`;
-        if (seen.has(number)) continue;
-        seen.add(number);
-        found.push({ number, word, strip, end: n.end });
+      for (const unit of units) {
+        const h = unit.bbox.y1 - unit.bbox.y0;
+        if (h < 3) continue;
+        const cx = (unit.bbox.x0 + unit.bbox.x1) / 2;
+        const cands = parseNumberCandidates(unit.text);
+        for (const c of cands) {
+          if (seen.has(c.number)) continue;
+          // A single number belongs at the outer edge of the strip.
+          if (c.kind === 'single') {
+            if (areaIndex === 0 && cx < strip.width * 0.30) continue;
+            if (areaIndex === 1 && cx > strip.width * 0.70) continue;
+            if (h < 5) continue;
+          }
+          seen.add(c.number);
+          found.push({ ...c, word: { bbox: unit.bbox }, strip });
+        }
       }
     }
-    // Only trust a number that at least two of the readings agree on.
+    // A pattern number (with slash or letters) needs two readings to agree;
+    // a single number needs three so random copyright digits don't win.
     const votes = {};
     for (const f of found) (votes[f.number] ||= []).push(f);
-    const best = Object.values(votes).filter(v => v.length >= 2).sort((a, b) => b.length - a.length)[0];
+    const ranked = Object.entries(votes).map(([number, list]) => {
+      const pattern = list.some(x => x.kind !== 'single');
+      const need = live ? 1 : (pattern ? 2 : 3);
+      const score = list.length * 10 + (pattern ? 15 : 0) + Math.max(...list.map(x => x.score || 0)) * 0.05;
+      return { number, list, pattern, pass: list.length >= need, score, kind: pattern ? list.find(x => x.kind !== 'single').kind : 'single' };
+    }).sort((a, b) => b.score - a.score || (b.pattern ? 1 : 0) - (a.pattern ? 1 : 0));
+    const best = ranked.find(x => x.pass);
     if (!best) continue;
 
     // The rarity symbol sits just right of the number's last digit.
     const rarityVotes = {};
-    for (const f of best) {
+    for (const f of best.list) {
       try {
         const rr = classifyRarity(f.strip, f.word.bbox);
         if (rr) rarityVotes[rr] = (rarityVotes[rr] || 0) + 1;
       } catch (e) { console.warn(e); }
     }
     const rarity = Object.keys(rarityVotes).sort((a, b) => rarityVotes[b] - rarityVotes[a])[0] || '';
-    return { number: best[0].number, rarity };
+    return { number: best.number, rarity, kind: best.kind || '' };
   }
-  return { number: '', rarity: '' };
+  return { number: '', rarity: '', kind: '' };
+}
+
+// Warm up the text reader and card name list before opening the live camera.
+function warmScanner() {
+  return Promise.all([getOcrWorker(), getSparseWorker(), getPokemonNames()]).catch(() => { });
 }
 
 // Scan one card photo. Jobs run one at a time so a phone isn't overloaded.
-function scanCard(canvas, onStatus) {
+// opts.live is used by Point & scan: the frame is already cropped to the card
+// guide, so skip card detection and use fewer reads.
+function scanCard(canvas, onStatus, opts = {}) {
+  const live = !!opts.live;
   const job = ocrChain.then(async () => {
-    onStatus?.('🔍 Scanning card…');
+    onStatus?.(live ? 'Reading card…' : '🔍 Scanning card…');
     const [worker, sparseWorker, names] = await Promise.all([getOcrWorker(), getSparseWorker(), getPokemonNames()]);
-    const box = findCard(canvas);
-    const result = { name: null, number: '', rarity: '', firstEdition: false, cardFound: box.found };
-    result.name = await readName(worker, names, canvas, box);
-    const num = await readNumber(worker, sparseWorker, canvas, box);
-    result.number = num.number; result.rarity = num.rarity;
+    const box = live ? { x: 0, y: 0, w: canvas.width, h: canvas.height, found: true } : findCard(canvas);
+    const result = { name: null, rawName: '', number: '', rarity: '', numberKind: '', firstEdition: false, cardFound: box.found };
+    result.name = await readName(worker, names, canvas, box, { live });
+    if (result.name) result.rawName = result.name.raw || '';
+    const num = await readNumber(worker, sparseWorker, canvas, box, { live });
+    result.number = num.number; result.rarity = num.rarity; result.numberKind = num.kind || '';
     result.stampScore = firstEditionScore(canvas, box);
     result.firstEdition = result.stampScore > 0.72;
     return result;

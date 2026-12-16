@@ -14,11 +14,14 @@ A phone-friendly website for browsing my Pokémon card collection, with card val
 - **Prices from TCGplayer and Collectr** on every card: market price, TCGplayer lowest listings by condition, links to both sites, and collection value totals. Sort the gallery by value.
 - **Card condition** (Near Mint, Lightly Played, Moderately Played, Heavily Played, Damaged) is saved with each card and shown in the gallery and viewer.
 - **Add cards from a phone or PC:**
-  - **📷 Scan front of card** → the scanner reads the **name**, **set number** (`51/111`), **rarity symbol** (● ◆ ★) and **1st Edition** stamp.
+  - **🎯 Point & scan** → opens the live rear camera with a card frame. The scanner reads the card in real time as you hold it in the frame. **Auto-match** looks up the card in the bundled Collectr/TCGdex catalog and Collectr's public search, then fills in the **number**, **variant** (Holofoil, Reverse Holofoil, 1st Edition Holofoil, …), **set**, **rarity symbol** and **1st Edition** automatically. It freezes on a match and offers **Use this card**.
+  - **📷 Take a photo** → photo fallback when live camera is not available.
+  - **Card numbers** always use a slash where it belongs: `051/111`, `TG01/TG30`, `B/RGB`. Letters (`SH5`), single numbers (`5`), and letters with numbers (`SWSH262`) all work. Typing spaces or dashes (`51 111`, `4-102`) becomes a slash; a single number like `5` gets its set total from Auto-match (`5/127`). Typing a number also runs Auto-match.
+  - **✨ Auto-match** can be run again after editing the name, number, set or variant. The variant dropdown lists the printings that exist for that card and set.
   - **📷 Back** → take a photo of the card back.
   - Pick the **condition** and save.
   - You can also upload **binder page photos** and cut them into separate cards, or choose photos from your gallery.
-- **Edit cards**: rename, change condition, add/replace front or back photos, delete cards, scan missing details.
+- **Edit cards**: rename, change set/variant/number/condition, add/replace front or back photos, delete cards, scan missing details or run **✨ Auto-match**.
 - **Installable web app (PWA)**: on Android Chrome open the site → menu → **Add to Home screen**.
 - **Android app** (`apk/PokemonCardsScanner.apk`): same pages bundled with native camera access.
 
@@ -37,7 +40,8 @@ A phone-friendly website for browsing my Pokémon card collection, with card val
 2. Open the file and allow **Install unknown apps** for the browser when Android asks.
 3. Open the app → **Settings** → paste the GitHub token → **Save & test**.
 4. **Add cards** tab:
-   - **📷 Scan front of card** → take a photo. Wait for the scanner; check/fix the name, number, symbol and 1st Edition.
+   - **🎯 Point & scan** → hold the card inside the frame. Wait for the live read and **Auto-match**; check the name, number, variant, set, symbol and 1st Edition, then tap **Use this card**.
+   - **📷 Take a photo** → photo fallback if you prefer not to use the live camera.
    - **📷 Back** → take a photo of the card back.
    - Choose the **condition**.
    - **💾 Save to my site**. New cards show up in the gallery.
@@ -55,7 +59,7 @@ Needs JDK 21 and Android SDK platform 36. You can also run the **Build Android A
 ## How prices work
 - `scripts/update-prices.mjs` looks up every card by name and number:
   - **TCGplayer** product details list every printing (1st Edition, Unlimited, Holofoil, Reverse Holofoil, …) and condition SKU. The script gets TCGplayer's market price for each SKU and falls back to the lowest live listing for that exact printing and condition when no market price exists.
-  - **Collectr** public card page: Near Mint market price for each printing. The script picks the 1st Edition, Unlimited or other printing that matches the card.
+  - **Collectr** public card page: Near Mint market price for each printing. The script picks the 1st Edition, Unlimited or other printing that matches the card, using the saved **variant**, **set** and 1st Edition flag first.
 - Each price shows the printing it is for (for example `Unlimited Holofoil` or `1st Edition Holofoil`). Other printings' Near Mint prices are listed under the matched price. If a card is marked 1st Edition but only a non-1st price was found (or the other way round), the price card shows a warning.
 - Old vintage sets where TCGplayer calls the standard printing `Holofoil` (for example Base Set) are labelled `Unlimited Holofoil`.
 - Results are saved in `data/prices.json`, keyed by each card's id. The website and app only read that file, so no server or API keys are needed.
@@ -63,10 +67,11 @@ Needs JDK 21 and Android SDK platform 36. You can also run the **Build Android A
 - Condition prices for other conditions use the same matched printing; if TCGplayer has no price for that condition, the app shows an estimate marked `estimate`. Always check the source links before buying or selling.
 
 ## How it's stored
-- `data/cards.json` — the list of cards (name, set, number, rarity, condition, firstEdition, notes, image paths, card number).
+- `data/cards.json` — the list of cards (name, set, number, variant, rarity, condition, firstEdition, notes, image paths, card number).
+- `data/catalog.json` — compact Auto-match catalog built from Collectr's Pokémon set list (`https://app.getcollectr.com/sets/category/3`) and TCGdex English card lists. Rebuild it with `npm run catalog` when new sets come out.
 - `data/prices.json` — latest TCGplayer/Collectr prices per card (generated by the price workflow).
 - `images/cards/` — photos (resized to 1400px, plus a small thumbnail for the grid).
-- `scripts/` — price updater and web-copy script for the Android app.
+- `scripts/` — price updater, catalog builder (`build-catalog.mjs`) and web-copy script for the Android app.
 - `android/` — Android app project (Capacitor).
 - `apk/` — installable debug APK.
 

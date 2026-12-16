@@ -230,7 +230,8 @@ function imagePath(id, kind) {
 // ====================================================================
 // Card scanning (the reading itself lives in scanner.js)
 // ====================================================================
-const SCAN_FIELDS = ['name', 'number', 'rarity', 'firstEdition'];
+const SCAN_FIELDS = ['name', 'number', 'rarity', 'firstEdition', 'variant', 'set'];
+const VARIANT_OPTIONS = ['Normal', 'Holofoil', 'Reverse Holofoil', 'Non-Holo', '1st Edition Holofoil', '1st Edition Normal', 'Unlimited Holofoil', 'Unlimited Normal', 'Shadowless Holofoil'];
 
 function setField(el, item, field, value) {
   item[field] = value;
@@ -239,8 +240,53 @@ function setField(el, item, field, value) {
   if (inp.type === 'checkbox') inp.checked = !!value; else inp.value = value;
 }
 
+function variantOptionsHtml(selected = '', extras = []) {
+  const list = [...new Set([selected, ...(extras || []), ...VARIANT_OPTIONS].filter(Boolean))];
+  return `<option value="">Variant?</option>` + list.map(v =>
+    `<option value="${escapeHtml(v)}" ${v === selected ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('');
+}
+
+function setVariantChoices(el, item, variants, selected) {
+  const sel = el.querySelector('[data-f=variant]');
+  if (!sel) return;
+  const value = selected || item.variant || '';
+  const list = [...new Set([...(variants || []), value, item.variant, ...VARIANT_OPTIONS].filter(Boolean))];
+  sel.innerHTML = variantOptionsHtml(value, list);
+  item.variant = value;
+  sel.value = value;
+}
+
+// Copy an Auto-match result into a card's fields and show its variant choices.
+function applyAutoMatch(el, item, match, { onlyBlank = false } = {}) {
+  const setIf = (field, value) => {
+    if (value == null || value === '') return false;
+    if (onlyBlank && item[field]) return false;
+    setField(el, item, field, value);
+    return true;
+  };
+  const variant = (!onlyBlank || !item.variant) ? (match.variant || item.variant || '') : item.variant;
+  setVariantChoices(el, item, match.variants || [], variant);
+  if (match.name) setIf('name', match.name);
+  if (match.number) setIf('number', normalizeCardNumber(match.number));
+  if (match.set) setIf('set', match.set);
+  if (match.rarity) setIf('rarity', match.rarity);
+  if (match.matched) {
+    if (onlyBlank) {
+      if (match.firstEdition) setIf('firstEdition', true);
+    } else {
+      setField(el, item, 'firstEdition', !!match.firstEdition);
+    }
+  }
+  return [match.number, match.variant, match.set].filter(Boolean).join(' · ');
+}
+
+function autoMatchSummary(match) {
+  return [match.number, match.variant, match.set].filter(Boolean).join(' · ');
+}
+
 // Scan a card photo and fill in what was found. With onlyBlank, fields
-// that already have something in them are left alone.
+// that already have something in them are left alone. After reading, run
+// Auto-match to set the number, variant, set and rarity.
 async function applyScan(canvas, item, el, { onlyBlank = false, onChange } = {}) {
   const hint = el.querySelector('.ocr-hint');
   try {
@@ -253,18 +299,62 @@ async function applyScan(canvas, item, el, { onlyBlank = false, onChange } = {})
       setField(el, item, field, value);
       return true;
     };
+    item.rawName = (r.name && r.name.raw) || r.rawName || '';
     if (r.name && fill('name', r.name.name)) notes.push(r.name.sure ? '✔ name' : '⚠ name — please check');
     else if (!item.name) notes.push('✖ name not read — please type it');
-    if (fill('number', r.number)) notes.push('✔ number');
+    const num = normalizeCardNumber(r.number);
+    if (fill('number', num)) notes.push('✔ number');
     else if (!item.number) notes.push('✖ number not read');
     if (fill('rarity', r.rarity)) notes.push('✔ symbol');
     else if (!item.rarity) notes.push('✖ symbol not read — pick it');
     if (r.firstEdition && fill('firstEdition', true)) notes.push('✔ 1st Edition stamp');
+    hint.textContent = notes.join(' · ') + (notes.some(n => n.startsWith('✔')) ? ' — matching…' : '');
+
+    if (item.name || item.number) {
+      try {
+        const match = await autoMatchCard({
+          name: item.name, rawName: item.rawName, number: item.number,
+          set: item.set, variant: item.variant, rarity: item.rarity, firstEdition: item.firstEdition,
+        });
+        if (!el.isConnected) return;
+        if (match && match.matched) {
+          applyAutoMatch(el, item, match, { onlyBlank });
+          notes.push(`✨ matched ${autoMatchSummary(match)}`);
+        } else if (match) {
+          notes.push('⚠ Auto-match found no match — check number and variant');
+        }
+      } catch (e) {
+        notes.push('⚠ Auto-match offline — check number and variant');
+        console.warn(e);
+      }
+    }
     hint.textContent = notes.join(' · ') + (notes.some(n => n.startsWith('✔')) ? ' — please double-check' : '');
     onChange?.();
   } catch (e) {
     hint.textContent = 'Scanner unavailable — please type the details';
     console.error(e);
+  }
+}
+
+async function runQueueAutoMatch(item, el) {
+  const hint = el.querySelector('.ocr-hint');
+  if (!item.name && !item.number) { hint.textContent = 'Enter a card name or number first.'; return; }
+  hint.textContent = '✨ Matching with the Collectr catalog…';
+  try {
+    const match = await autoMatchCard({
+      name: item.name, rawName: item.rawName, number: item.number,
+      set: item.set, variant: item.variant, rarity: item.rarity, firstEdition: item.firstEdition,
+    });
+    if (!el.isConnected) return;
+    if (match && match.matched) {
+      applyAutoMatch(el, item, match, { onlyBlank: false });
+      hint.textContent = `✨ Matched: ${autoMatchSummary(match)}${match.confidence !== 'high' ? ' — please check' : ''}`;
+    } else {
+      hint.textContent = (match && match.note) || '⚠ No catalog match — check the details';
+    }
+  } catch (e) {
+    hint.textContent = '⚠ Auto-match failed — check your connection and the details';
+    console.warn(e);
   }
 }
 
@@ -334,7 +424,7 @@ function setGrid(cols, rows) {
   drawSplit();
 }
 
-$('scanFrontBtn').addEventListener('click', async () => {
+async function takePhotoScan() {
   try {
     const file = await pickImageFile({ cameraOnly: true });
     if (!file) return;
@@ -343,7 +433,9 @@ $('scanFrontBtn').addEventListener('click', async () => {
   } catch (e) {
     if (!/cancel/i.test(String(e.message || e))) alert(e.message || String(e));
   }
-});
+}
+$('scanFrontBtn').addEventListener('click', () => openLiveScanner());
+$('scanPhotoBtn').addEventListener('click', takePhotoScan);
 
 $('binderFile').addEventListener('change', async e => {
   const file = e.target.files[0];
@@ -404,7 +496,7 @@ function itemFieldsHtml(item) {
     <input data-f="name" placeholder="Card name (e.g. Pikachu)" value="${escapeHtml(item.name)}" autocapitalize="words">
     <div class="ocr-hint"></div>
     <div class="row2">
-      <input data-f="number" placeholder="No. (e.g. 51/111)" value="${escapeHtml(item.number)}" inputmode="numeric">
+      <input data-f="number" placeholder="No. (e.g. 051/111, SH5, B/RGB)" value="${escapeHtml(item.number)}" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false">
       <select data-f="rarity" aria-label="Rarity symbol">
         ${opt('', 'Symbol?')}${opt('common', '● Common')}${opt('uncommon', '◆ Uncommon')}${opt('rare', '★ Rare')}${opt('promo', '★ Promo')}
       </select>
@@ -415,8 +507,13 @@ function itemFieldsHtml(item) {
       </select>
       <label class="check small-check"><input type="checkbox" data-f="firstEdition" ${item.firstEdition ? 'checked' : ''}> 1st Edition</label>
     </div>
-    <input data-f="set" placeholder="Set (optional)" value="${escapeHtml(item.set)}">
-    <input data-f="notes" placeholder="Notes (optional, e.g. Holofoil)" value="${escapeHtml(item.notes)}">`;
+    <div class="row2">
+      <input data-f="set" placeholder="Set (auto-filled)" value="${escapeHtml(item.set)}">
+      <select data-f="variant" aria-label="Card variant">
+        ${variantOptionsHtml(item.variant || '')}
+      </select>
+    </div>
+    <input data-f="notes" placeholder="Notes (optional, e.g. Shadowless)" value="${escapeHtml(item.notes)}">`;
 }
 
 function thumbsHtml(frontSrc, backSrc) {
@@ -441,8 +538,19 @@ function setBackThumb(el, src) {
   old.replaceWith(tmp.firstElementChild);
 }
 
-function addToQueue(canvas) {
-  const item = { front: canvas, back: null, name: '', set: '', number: '', rarity: '', firstEdition: false, notes: '', condition: 'NM' };
+function addToQueue(canvas, initial = {}, opts = {}) {
+  const item = {
+    front: canvas, back: null,
+    name: initial.name || '',
+    rawName: initial.rawName || '',
+    set: initial.set || '',
+    number: normalizeCardNumber(initial.number || ''),
+    rarity: initial.rarity || '',
+    firstEdition: !!initial.firstEdition,
+    variant: initial.variant || '',
+    notes: initial.notes || '',
+    condition: initial.condition || 'NM',
+  };
   queue.push(item);
   const el = document.createElement('div');
   el.className = 'qi';
@@ -452,14 +560,30 @@ function addToQueue(canvas) {
       ${itemFieldsHtml(item)}
       <div class="btn-row">
         <button class="btn small primary" data-a="back">📷 Back</button>
+        <button class="btn small" data-a="match">✨ Auto-match</button>
         <button class="btn small" data-a="ocr">🔍 Scan again</button>
         <button class="btn small" data-a="rotate" aria-label="Rotate photo">⟳</button>
         <button class="btn small danger" data-a="remove">Remove</button>
       </div>
     </div>`;
   bindFields(el, item);
+  if (initial.variants || initial.variant) setVariantChoices(el, item, initial.variants || [], initial.variant || item.variant);
+
+  const numInp = el.querySelector('[data-f=number]');
+  numInp.addEventListener('change', () => {
+    const v = normalizeCardNumber(numInp.value);
+    numInp.value = v;
+    item.number = v;
+    if (item.name || item.number) runQueueAutoMatch(item, el);
+  });
+  el.querySelector('[data-a=match]').addEventListener('click', () => {
+    numInp.value = normalizeCardNumber(numInp.value);
+    item.number = numInp.value;
+    runQueueAutoMatch(item, el);
+  });
   el.querySelector('[data-a=ocr]').addEventListener('click', () => {
     SCAN_FIELDS.forEach(f => setField(el, item, f, f === 'firstEdition' ? false : ''));
+    setVariantChoices(el, item, [], '');
     applyScan(item.front, item, el);
   });
   el.querySelector('[data-a=rotate]').addEventListener('click', () => {
@@ -483,7 +607,11 @@ function addToQueue(canvas) {
   });
   $('queue').appendChild(el);
   updateQueueBox();
-  if ($('autoOcr').checked) applyScan(item.front, item, el, { onlyBlank: true });
+  if (opts.scanned) {
+    el.querySelector('.ocr-hint').textContent = opts.hint || (item.variant ? `✨ Matched: ${[item.number, item.variant, item.set].filter(Boolean).join(' · ')} — please check` : 'Scanned — please check the details');
+  } else if ($('autoOcr').checked) {
+    applyScan(item.front, item, el, { onlyBlank: true });
+  }
 }
 
 function updateQueueBox() {
@@ -518,7 +646,8 @@ $('saveQueue').addEventListener('click', async () => {
         id,
         name: item.name.trim(),
         set: item.set.trim(),
-        number: item.number.trim(),
+        number: normalizeCardNumber(item.number.trim()),
+        variant: (item.variant || '').trim(),
         rarity: item.rarity,
         condition: item.condition || 'NM',
         firstEdition: !!item.firstEdition,
@@ -573,7 +702,7 @@ async function loadManage() {
   }
 }
 
-const EDIT_FIELDS = ['name', 'set', 'number', 'rarity', 'condition', 'firstEdition', 'notes'];
+const EDIT_FIELDS = ['name', 'set', 'number', 'variant', 'rarity', 'condition', 'firstEdition', 'notes'];
 
 function isDirty(m) {
   return m.deleted || m.newFront || m.newBack || m.removeBack ||
@@ -594,6 +723,7 @@ function manageItemEl(m) {
         <label class="btn small file-btn">Back photo<input type="file" accept="image/*" data-side="back"></label>
         <button class="btn small" data-a="noback" ${m.card.back ? '' : 'hidden'}>Remove back</button>
         <button class="btn small" data-a="scan">🔍 Scan</button>
+        <button class="btn small" data-a="match">✨ Auto-match</button>
         <button class="btn small danger" data-a="delete">Delete</button>
       </div>
     </div>`;
@@ -601,6 +731,14 @@ function manageItemEl(m) {
   m.mark = mark;
   bindFields(el, m.edit, mark);
   el.querySelector('[data-a=scan]').addEventListener('click', () => scanManaged(m, false));
+  el.querySelector('[data-a=match]').addEventListener('click', () => runManagedMatch(m));
+  const numInp = el.querySelector('[data-f=number]');
+  if (numInp) numInp.addEventListener('change', () => {
+    const v = normalizeCardNumber(numInp.value);
+    numInp.value = v;
+    m.edit.number = v;
+    mark();
+  });
   el.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', async e => {
     const f = e.target.files[0];
     e.target.value = '';
@@ -631,6 +769,29 @@ function manageItemEl(m) {
     mark();
   });
   return el;
+}
+
+async function runManagedMatch(m) {
+  const hint = m.el.querySelector('.ocr-hint');
+  if (!m.edit.name && !m.edit.number) { hint.textContent = 'Enter a card name or number first.'; return; }
+  hint.textContent = '✨ Matching with the Collectr catalog…';
+  try {
+    const match = await autoMatchCard({
+      name: m.edit.name, rawName: m.edit.rawName, number: m.edit.number,
+      set: m.edit.set, variant: m.edit.variant, rarity: m.edit.rarity, firstEdition: m.edit.firstEdition,
+    });
+    if (!m.el.isConnected) return;
+    if (match && match.matched) {
+      applyAutoMatch(m.el, m.edit, match, { onlyBlank: false });
+      m.mark?.();
+      hint.textContent = `✨ Matched: ${autoMatchSummary(match)}${match.confidence !== 'high' ? ' — please check' : ''}`;
+    } else {
+      hint.textContent = (match && match.note) || '⚠ No catalog match — check the details';
+    }
+  } catch (e) {
+    hint.textContent = '⚠ Auto-match failed — check your connection and the details';
+    console.warn(e);
+  }
 }
 
 // Scan a saved card; only blank details are filled in.
@@ -691,7 +852,8 @@ $('saveManage').addEventListener('click', async () => {
         cards.splice(i, 1);
         continue;
       }
-      for (const f of ['name', 'set', 'number', 'notes']) c[f] = (m.edit[f] || '').trim();
+      for (const f of ['name', 'set', 'number', 'variant', 'notes']) c[f] = (m.edit[f] || '').trim();
+      c.number = normalizeCardNumber(c.number);
       c.rarity = m.edit.rarity || '';
       c.condition = m.edit.condition || 'NM';
       c.firstEdition = !!m.edit.firstEdition;
@@ -720,6 +882,255 @@ $('saveManage').addEventListener('click', async () => {
   } finally {
     btn.disabled = false;
   }
+});
+
+// ====================================================================
+// Point & scan: live camera, real-time reading and Auto-match
+// ====================================================================
+const liveScan = {
+  stream: null, open: false, paused: false, busy: false, timer: null,
+  result: null, match: null, variants: [], selectedVariant: '',
+  lastSig: '', matchedSig: '', stable: 0, lastMatchAt: 0,
+};
+
+function liveStopStream() {
+  if (liveScan.stream) {
+    liveScan.stream.getTracks().forEach(t => t.stop());
+    liveScan.stream = null;
+  }
+  const v = $('liveVideo');
+  if (v) { try { v.pause(); } catch { /* ignore */ } v.srcObject = null; }
+}
+function liveReset() {
+  clearTimeout(liveScan.timer); liveScan.timer = null;
+  liveScan.busy = false; liveScan.paused = false;
+  liveScan.result = null; liveScan.match = null;
+  liveScan.variants = []; liveScan.selectedVariant = '';
+  liveScan.lastSig = ''; liveScan.matchedSig = ''; liveScan.stable = 0; liveScan.lastMatchAt = 0;
+}
+function stopLiveScanner() {
+  liveScan.open = false;
+  liveReset();
+  liveStopStream();
+  $('liveScanner').hidden = true;
+  document.body.classList.remove('live-open');
+  document.body.style.overflow = '';
+}
+function liveSetStatus(msg) { $('liveStatus').textContent = msg; }
+
+function liveField(label, value, ok) {
+  return `<div class="live-val${ok ? ' ok' : ''}"><span>${label}</span><b>${escapeHtml(value || '—')}</b></div>`;
+}
+function liveRender() {
+  const r = liveScan.result || {};
+  const m = liveScan.match || {};
+  const name = (m.matched && m.name) || (r.name && r.name.name) || '';
+  const number = (m.matched && m.number) || normalizeCardNumber(r.number || '');
+  const variant = liveScan.selectedVariant || (m.matched ? m.variant : '');
+  const set = (m.matched && m.set) || '';
+  const rarityCode = (m.matched && m.rarity) || r.rarity || '';
+  const rarity = rarityCode ? (RARITY[rarityCode]?.label || rarityCode) : '';
+  const first = m.matched ? !!m.firstEdition : !!r.firstEdition;
+  $('liveValues').innerHTML = `<div class="live-grid">
+    ${liveField('Name', name, !!(m.matched && name))}
+    ${liveField('Number', number, !!(m.matched && m.number))}
+    ${liveField('Variant', variant, !!(m.matched && m.variant))}
+    ${liveField('Set', set, !!(m.matched && m.set))}
+    ${liveField('Rarity', rarity, !!(m.matched && rarity))}
+    ${liveField('1st Edition', first ? 'Yes' : 'No', !!m.matched)}
+  </div>`;
+  const choices = [...new Set([...(liveScan.variants || []), ...(m.variants || []), variant].filter(Boolean))];
+  if (choices.length) {
+    $('liveVariantRow').hidden = false;
+    const sel = $('liveVariant');
+    sel.innerHTML = choices.map(v => `<option value="${escapeHtml(v)}" ${v === variant ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('');
+  } else {
+    $('liveVariantRow').hidden = true;
+  }
+  $('liveUse').disabled = !(name || number);
+  $('liveRescan').hidden = !liveScan.paused;
+}
+
+// Draw the part of the video inside the card frame into a canvas.
+function liveFrameCanvas(targetWidth) {
+  const video = $('liveVideo'), frame = $('liveFrame');
+  if (!video || !frame || !video.videoWidth || !video.videoHeight) return null;
+  const vr = video.getBoundingClientRect(), gr = frame.getBoundingClientRect();
+  if (!vr.width || !vr.height || !gr.width || !gr.height) return null;
+  const vw = video.videoWidth, vh = video.videoHeight;
+  const scale = Math.max(vr.width / vw, vr.height / vh); // video uses object-fit: cover
+  const viewW = vr.width / scale, viewH = vr.height / scale;
+  const offX = (vw - viewW) / 2, offY = (vh - viewH) / 2;
+  let sx = offX + (gr.left - vr.left) / scale;
+  let sy = offY + (gr.top - vr.top) / scale;
+  let sw = gr.width / scale, sh = gr.height / scale;
+  sx = Math.max(0, Math.min(vw - 1, sx));
+  sy = Math.max(0, Math.min(vh - 1, sy));
+  sw = Math.max(1, Math.min(sw, vw - sx));
+  sh = Math.max(1, Math.min(sh, vh - sy));
+  const outW = Math.max(200, Math.round(targetWidth || 760));
+  const outH = Math.max(1, Math.round(outW * sh / sw));
+  const c = document.createElement('canvas');
+  c.width = outW; c.height = outH;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(video, sx, sy, sw, sh, 0, 0, outW, outH);
+  return c;
+}
+
+async function liveHandleResult(r) {
+  const prev = liveScan.result || {};
+  const name = r.name || prev.name || null;
+  const rawName = (r.name && r.name.raw) || r.rawName || prev.rawName || '';
+  const number = normalizeCardNumber(r.number || prev.number || '');
+  const rarity = r.rarity || prev.rarity || '';
+  const firstEdition = !!r.firstEdition || !!prev.firstEdition;
+  liveScan.result = { name, rawName, number, rarity, firstEdition };
+
+  const nameText = name ? (name.name || '') : '';
+  const sig = `${nameText}|${number}|${firstEdition ? '1' : '0'}`;
+  if (sig === liveScan.lastSig) liveScan.stable++; else { liveScan.lastSig = sig; liveScan.stable = 1; }
+  liveRender();
+
+  if (!nameText) return;
+  if (!number && liveScan.stable < 2) return;
+  if (Date.now() - liveScan.lastMatchAt < 900) return;
+  if (sig === liveScan.matchedSig && Date.now() - liveScan.lastMatchAt < 6000) return;
+
+  liveScan.matchedSig = sig;
+  liveScan.lastMatchAt = Date.now();
+  liveSetStatus('Matching with Collectr catalog…');
+  try {
+    const match = await autoMatchCard({ name: nameText, rawName, number, rarity, firstEdition });
+    if (!liveScan.open || liveScan.paused) return;
+    liveScan.match = match;
+    liveScan.variants = (match && match.variants) || [];
+    liveScan.selectedVariant = (match && match.variant) || liveScan.variants[0] || '';
+    liveRender();
+    if (match && match.matched) {
+      liveScan.paused = true;
+      liveSetStatus(match.confidence === 'high' ? '✔ Matched — check the details, then tap Use this card' : 'Matched — please check the details');
+      liveRender();
+    } else {
+      liveSetStatus('No match yet — keep the card inside the frame');
+    }
+  } catch (e) {
+    console.warn(e);
+    liveSetStatus('Could not reach the catalog — still reading');
+  }
+}
+
+async function liveLoop() {
+  if (!liveScan.open || liveScan.paused) return;
+  if (liveScan.busy) { liveScan.timer = setTimeout(liveLoop, 120); return; }
+  const video = $('liveVideo');
+  if (!video || video.readyState < 2 || !video.videoWidth) {
+    liveScan.timer = setTimeout(liveLoop, 150);
+    return;
+  }
+  liveScan.busy = true;
+  try {
+    const canvas = liveFrameCanvas(720);
+    if (canvas) {
+      liveSetStatus('Reading card…');
+      const r = await scanCard(canvas, undefined, { live: true });
+      if (liveScan.open && !liveScan.paused) await liveHandleResult(r);
+    }
+  } catch (e) {
+    console.warn(e);
+    if (liveScan.open) liveSetStatus('Still looking… hold the card inside the frame');
+  }
+  liveScan.busy = false;
+  if (liveScan.open && !liveScan.paused) liveScan.timer = setTimeout(liveLoop, 140);
+}
+
+async function openLiveScanner() {
+  if (liveScan.open) return;
+  liveReset();
+  liveStopStream();
+  liveScan.open = true;
+  $('liveScanner').hidden = false;
+  document.body.classList.add('live-open');
+  document.body.style.overflow = 'hidden';
+  liveSetStatus('Starting camera…');
+  liveRender();
+  // Start loading the reader and catalog while the camera opens.
+  warmScanner();
+  if (typeof loadCatalog === 'function') loadCatalog().catch(() => { });
+
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+    liveSetStatus('Live camera is not available here. Tap “Photo instead” or upload a photo.');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+    });
+    if (!liveScan.open) { stream.getTracks().forEach(t => t.stop()); return; }
+    liveScan.stream = stream;
+    const video = $('liveVideo');
+    video.srcObject = stream;
+    await video.play().catch(() => { });
+    liveSetStatus('Loading card reader…');
+    await warmScanner();
+    if (!liveScan.open) return;
+    liveSetStatus('Hold the card inside the frame');
+    liveLoop();
+  } catch (e) {
+    console.warn(e);
+    if (/NotAllowed|Permission|Security/i.test(e.name || '')) {
+      liveSetStatus('Camera permission was blocked. Allow camera access, or tap “Photo instead”.');
+    } else {
+      liveSetStatus('Could not open the live camera. Tap “Photo instead”.');
+    }
+  }
+}
+
+function useLiveCard() {
+  const r = liveScan.result || {}, m = liveScan.match || {};
+  const name = (m.matched && m.name) || (r.name && r.name.name) || '';
+  const rawName = (r.name && r.name.raw) || r.rawName || '';
+  const number = (m.matched && m.number) || normalizeCardNumber(r.number || '');
+  const variant = liveScan.selectedVariant || (m.matched ? m.variant : '');
+  const set = (m.matched && m.set) || '';
+  const rarity = (m.matched && m.rarity) || r.rarity || '';
+  const firstEdition = m.matched ? !!m.firstEdition : !!r.firstEdition;
+  if (!name && !number) return;
+  const canvas = liveFrameCanvas(1300);
+  if (!canvas) { alert('Could not capture the card. Please try again.'); return; }
+  const hint = m.matched
+    ? `✨ Matched: ${[number, variant, set].filter(Boolean).join(' · ')} — please check`
+    : '⚠ Auto-match found no match — please check the details';
+  const variants = liveScan.variants.length ? liveScan.variants : (m.variants || []);
+  stopLiveScanner();
+  addToQueue(canvas, { name, rawName, number, variant, set, rarity, firstEdition }, { scanned: true, hint, variants });
+  $('queueBox').scrollIntoView({ behavior: 'smooth' });
+}
+
+$('liveClose').addEventListener('click', stopLiveScanner);
+$('liveUse').addEventListener('click', useLiveCard);
+$('livePhotoBtn').addEventListener('click', () => { stopLiveScanner(); takePhotoScan(); });
+$('liveRescan').addEventListener('click', () => {
+  liveScan.paused = false;
+  liveScan.result = null; liveScan.match = null; liveScan.variants = []; liveScan.selectedVariant = '';
+  liveScan.lastSig = ''; liveScan.matchedSig = ''; liveScan.stable = 0; liveScan.lastMatchAt = 0;
+  liveSetStatus('Hold the card inside the frame');
+  liveRender();
+  if (!liveScan.busy) liveLoop();
+});
+$('liveVariant').addEventListener('change', e => {
+  liveScan.selectedVariant = e.target.value;
+  if (liveScan.match) {
+    liveScan.match.variant = e.target.value;
+    liveScan.match.firstEdition = /1st edition/i.test(e.target.value)
+      ? true
+      : (/unlimited|shadowless/i.test(e.target.value) ? false : liveScan.match.firstEdition);
+  }
+  liveRender();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && liveScan.open) stopLiveScanner();
 });
 
 // ====================================================================
