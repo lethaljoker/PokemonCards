@@ -1,0 +1,14 @@
+{
+  "appId": "com.lethaljoker.pokemoncards",
+  "appName": "Pokemon Cards Scanner",
+  "webDir": "www",
+  "backgroundColor": "#f4f5fb",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "Camera": {
+      "androidPermission": true
+    }
+  }
+}

@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#e3350d">
   <meta name="robots" content="noindex">
   <title>Add & Manage Cards</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,18 +32,24 @@
         <p class="help">Go to <b>Settings</b> and paste your GitHub token so this page can save cards to your site.</p>
       </div>
 
-      <div class="box">
-        <h2>1. Choose photos</h2>
-        <p class="help">Pick a <b>binder page</b> photo to cut it into separate cards, or pick photos of <b>single cards</b>. You can take a new photo or choose from your gallery.</p>
+      <div class="box scan-box">
+        <h2>1. Scan a card</h2>
+        <p class="help">Take a photo of the <b>front</b>. The scanner fills in the name, set number, rarity symbol and 1st Edition stamp. After that, add a photo of the <b>back</b> and pick the card’s <b>condition</b>.</p>
         <div class="btn-row">
-          <label class="btn primary file-btn">📒 Binder page photo
-            <input type="file" id="binderFile" accept="image/*">
-          </label>
-          <label class="btn file-btn">🃏 Single card photo(s)
+          <button class="btn primary big" id="scanFrontBtn" type="button">📷 Scan front of card</button>
+          <label class="btn file-btn">🖼 Choose photo(s)
             <input type="file" id="singleFiles" accept="image/*" multiple>
           </label>
         </div>
         <label class="check"><input type="checkbox" id="autoOcr" checked> Scan cards automatically (name, number, symbol, 1st Edition)</label>
+        <details class="more-options">
+          <summary>📒 Binder page photo (cut one photo into many cards)</summary>
+          <div class="btn-row" style="margin-top:8px">
+            <label class="btn file-btn">📒 Binder page photo
+              <input type="file" id="binderFile" accept="image/*">
+            </label>
+          </div>
+        </details>
       </div>
 
       <div class="box" id="splitBox" hidden>
@@ -71,8 +80,8 @@
       </div>
 
       <div class="box" id="queueBox" hidden>
-        <h2>3. Name your cards</h2>
-        <p class="help">Check each card’s details (fix anything the scanner got wrong — blank means it couldn’t read it), and remove empty pockets. Adding a back photo is optional — you can do it later from <b>Edit cards</b>.</p>
+        <h2>3. Check, add the back, choose the condition</h2>
+        <p class="help">Check each card’s details (fix anything the scanner got wrong — blank means it couldn’t read it). Tap <b>📷 Back</b> to photograph the back of the card, and pick its <b>condition</b> (Near Mint, Lightly Played, …). Remove empty pockets, then save.</p>
         <div class="queue" id="queue"></div>
         <div class="sticky-save">
           <button class="btn primary" id="saveQueue">💾 Save to my site</button>
@@ -130,6 +139,7 @@
   </main>
 
   <script src="js/common.js"></script>
+  <script src="js/native.js"></script>
   <script src="js/scanner.js"></script>
   <script src="js/admin.js"></script>
 </body>

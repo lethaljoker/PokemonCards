@@ -10,7 +10,7 @@ const SOURCE_MAX = 4000;  // photos bigger than this are scaled down when loaded
 // Settings
 // ====================================================================
 const SETTINGS_KEY = 'pkc-settings';
-const DEFAULT_SETTINGS = { owner: 'legaljoker', repo: 'Pokemoncards', branch: 'main', token: '' };
+const DEFAULT_SETTINGS = { ...PKC_DEFAULT_SETTINGS };
 
 function getSettings() {
   try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
@@ -157,6 +157,22 @@ function loadImageFile(file) {
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not open that photo.')); };
     img.src = url;
+  });
+}
+
+// Pick or take a photo. In the Android app this opens the native camera;
+// on the website it opens a normal camera/file chooser.
+async function pickImageFile({ cameraOnly = false } = {}) {
+  if (isNativeApp() && window.pickNativeImage) return window.pickNativeImage({ cameraOnly });
+  return new Promise(resolve => {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    if (cameraOnly) inp.capture = 'environment';
+    inp.style.display = 'none';
+    inp.addEventListener('change', () => { const f = inp.files[0] || null; inp.remove(); resolve(f); });
+    document.body.appendChild(inp);
+    inp.click();
   });
 }
 
@@ -318,6 +334,17 @@ function setGrid(cols, rows) {
   drawSplit();
 }
 
+$('scanFrontBtn').addEventListener('click', async () => {
+  try {
+    const file = await pickImageFile({ cameraOnly: true });
+    if (!file) return;
+    addToQueue(await loadImageFile(file));
+    $('queueBox').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    if (!/cancel/i.test(String(e.message || e))) alert(e.message || String(e));
+  }
+});
+
 $('binderFile').addEventListener('change', async e => {
   const file = e.target.files[0];
   e.target.value = '';
@@ -382,14 +409,19 @@ function itemFieldsHtml(item) {
         ${opt('', 'Symbol?')}${opt('common', '● Common')}${opt('uncommon', '◆ Uncommon')}${opt('rare', '★ Rare')}${opt('promo', '★ Promo')}
       </select>
     </div>
-    <label class="check small-check"><input type="checkbox" data-f="firstEdition" ${item.firstEdition ? 'checked' : ''}> 1st Edition</label>
+    <div class="row2">
+      <select data-f="condition" aria-label="Card condition">
+        ${conditionOptions(item.condition || 'NM')}
+      </select>
+      <label class="check small-check"><input type="checkbox" data-f="firstEdition" ${item.firstEdition ? 'checked' : ''}> 1st Edition</label>
+    </div>
     <input data-f="set" placeholder="Set (optional)" value="${escapeHtml(item.set)}">
-    <input data-f="notes" placeholder="Notes (optional)" value="${escapeHtml(item.notes)}">`;
+    <input data-f="notes" placeholder="Notes (optional, e.g. Holofoil)" value="${escapeHtml(item.notes)}">`;
 }
 
 function thumbsHtml(frontSrc, backSrc) {
   return `<img class="t-front" src="${escapeHtml(frontSrc)}" alt="Front">
-    ${backSrc ? `<img class="t-back" src="${escapeHtml(backSrc)}" alt="Back">` : '<div class="noback t-back">No back photo</div>'}`;
+    ${backSrc ? `<img class="t-back" src="${escapeHtml(backSrc)}" alt="Back">` : '<div class="noback t-back">No back yet</div>'}`;
 }
 
 function bindFields(el, item, onChange) {
@@ -405,12 +437,12 @@ function bindFields(el, item, onChange) {
 function setBackThumb(el, src) {
   const old = el.querySelector('.t-back');
   const tmp = document.createElement('div');
-  tmp.innerHTML = src ? `<img class="t-back" src="${escapeHtml(src)}" alt="Back">` : '<div class="noback t-back">No back photo</div>';
+  tmp.innerHTML = src ? `<img class="t-back" src="${escapeHtml(src)}" alt="Back">` : '<div class="noback t-back">No back yet</div>';
   old.replaceWith(tmp.firstElementChild);
 }
 
 function addToQueue(canvas) {
-  const item = { front: canvas, back: null, name: '', set: '', number: '', rarity: '', firstEdition: false, notes: '' };
+  const item = { front: canvas, back: null, name: '', set: '', number: '', rarity: '', firstEdition: false, notes: '', condition: 'NM' };
   queue.push(item);
   const el = document.createElement('div');
   el.className = 'qi';
@@ -419,9 +451,9 @@ function addToQueue(canvas) {
     <div class="fields">
       ${itemFieldsHtml(item)}
       <div class="btn-row">
+        <button class="btn small primary" data-a="back">📷 Back</button>
         <button class="btn small" data-a="ocr">🔍 Scan again</button>
-        <label class="btn small file-btn">Add back<input type="file" accept="image/*"></label>
-        <button class="btn small" data-a="rotate">⟳</button>
+        <button class="btn small" data-a="rotate" aria-label="Rotate photo">⟳</button>
         <button class="btn small danger" data-a="remove">Remove</button>
       </div>
     </div>`;
@@ -439,12 +471,15 @@ function addToQueue(canvas) {
     el.remove();
     updateQueueBox();
   });
-  el.querySelector('input[type=file]').addEventListener('change', async e => {
-    const f = e.target.files[0];
-    e.target.value = '';
-    if (!f) return;
-    item.back = await loadImageFile(f);
-    setBackThumb(el, previewUrl(item.back));
+  el.querySelector('[data-a=back]').addEventListener('click', async () => {
+    try {
+      const f = await pickImageFile({ cameraOnly: true });
+      if (!f) return;
+      item.back = await loadImageFile(f);
+      setBackThumb(el, previewUrl(item.back));
+    } catch (e) {
+      if (!/cancel/i.test(String(e.message || e))) alert(e.message || String(e));
+    }
   });
   $('queue').appendChild(el);
   updateQueueBox();
@@ -485,6 +520,7 @@ $('saveQueue').addEventListener('click', async () => {
         set: item.set.trim(),
         number: item.number.trim(),
         rarity: item.rarity,
+        condition: item.condition || 'NM',
         firstEdition: !!item.firstEdition,
         notes: item.notes.trim(),
         front: imagePath(id, 'front'),
@@ -506,7 +542,7 @@ $('saveQueue').addEventListener('click', async () => {
     $('queue').innerHTML = '';
     updateQueueBox();
     $('queueBox').hidden = false;
-    setStatus(st, '✔ Saved! Your site will show them in about a minute.', 'ok');
+    setStatus(st, '✔ Saved! Your gallery will show them in about a minute.', 'ok');
     manageLoaded = false;
   } catch (e) {
     setStatus(st, '✖ ' + e.message, 'err');
@@ -537,7 +573,7 @@ async function loadManage() {
   }
 }
 
-const EDIT_FIELDS = ['name', 'set', 'number', 'rarity', 'firstEdition', 'notes'];
+const EDIT_FIELDS = ['name', 'set', 'number', 'rarity', 'condition', 'firstEdition', 'notes'];
 
 function isDirty(m) {
   return m.deleted || m.newFront || m.newBack || m.removeBack ||
@@ -549,7 +585,7 @@ function manageItemEl(m) {
   el.className = 'qi';
   m.el = el;
   el.innerHTML = `
-    <div class="thumbs">${thumbsHtml(m.card.thumb || m.card.front, m.card.back)}</div>
+    <div class="thumbs">${thumbsHtml(assetUrl(m.card.thumb || m.card.front), assetUrl(m.card.back))}</div>
     <div class="fields">
       <div class="card-id-label">Card ${escapeHtml(cardId(m.card))}</div>
       ${itemFieldsHtml(m.edit)}
@@ -602,7 +638,7 @@ async function scanManaged(m) {
   const hint = m.el.querySelector('.ocr-hint');
   try {
     hint.textContent = 'Loading photo…';
-    const canvas = m.newFront || await loadUrlToCanvas(m.card.front);
+    const canvas = m.newFront || await loadUrlToCanvas(assetUrl(m.card.front));
     await applyScan(canvas, m.edit, m.el, { onlyBlank: true, onChange: m.mark });
   } catch (e) {
     hint.textContent = '✖ ' + e.message;
@@ -657,6 +693,7 @@ $('saveManage').addEventListener('click', async () => {
       }
       for (const f of ['name', 'set', 'number', 'notes']) c[f] = (m.edit[f] || '').trim();
       c.rarity = m.edit.rarity || '';
+      c.condition = m.edit.condition || 'NM';
       c.firstEdition = !!m.edit.firstEdition;
       if (m.newFront) {
         removeFile(c.front); removeFile(c.thumb);
@@ -676,7 +713,7 @@ $('saveManage').addEventListener('click', async () => {
     }
     files.push(cardsJsonFile(cards));
     await commitFiles(files, `Update ${changed.length} card(s)`, (n, total) => setStatus(st, `Uploading ${n} of ${total}…`));
-    setStatus(st, '✔ Saved! Your site will update in about a minute.', 'ok');
+    setStatus(st, '✔ Saved! Your gallery will update in about a minute.', 'ok');
     await loadManage();
   } catch (e) {
     setStatus(st, '✖ ' + e.message, 'err');

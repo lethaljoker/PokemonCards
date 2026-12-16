@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pokemon Cards Scanner</string>
+    <string name="title_activity_main">Pokemon Cards Scanner</string>
+    <string name="package_name">com.lethaljoker.pokemoncards</string>
+    <string name="custom_url_scheme">com.lethaljoker.pokemoncards</string>
+</resources>

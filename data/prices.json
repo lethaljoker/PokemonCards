@@ -1,0 +1,7380 @@
+{
+  "updatedAt": "2026-12-16T00:56:23.486Z",
+  "sources": {
+    "tcgplayer": "TCGplayer public catalog search (market price + listings by condition)",
+    "collectr": "Collectr public card page (raw market price)"
+  },
+  "note": "Prices are for the Near Mint printing shown. Condition prices on TCGplayer are the lowest current listings. Always check the source links before buying or selling.",
+  "cards": {
+    "togepi-w6t9a": {
+      "name": "Togepi",
+      "number": "51/111",
+      "tcgplayer": {
+        "productId": 89929,
+        "name": "Togepi",
+        "set": "Neo Genesis",
+        "url": "https://www.tcgplayer.com/product/89929",
+        "market": 35.61,
+        "low": 2.95,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 6.6,
+            "median": 6.6,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 3.4,
+            "median": 3.55,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "89929",
+        "name": "Togepi",
+        "set": "Neo Genesis",
+        "variant": "1st Edition",
+        "number": "51",
+        "url": "https://app.getcollectr.com/?query=Togepi%2051",
+        "market": 35.61,
+        "previous": 35.61,
+        "change": null,
+        "matched": {
+          "score": 210,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 2
+    },
+    "haunter-ru669": {
+      "name": "Gengar",
+      "number": "5/62",
+      "tcgplayer": {
+        "productId": 106521,
+        "name": "Gengar (5)",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/106521",
+        "market": 725,
+        "low": 44.58,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 44.58,
+            "median": 45,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "106521",
+        "name": "Gengar",
+        "set": "Fossil",
+        "variant": "Unlimited Holofoil",
+        "number": "5",
+        "url": "https://app.getcollectr.com/?query=Gengar%205",
+        "market": 202.08,
+        "previous": 194.06,
+        "change": 8.02,
+        "matched": {
+          "score": 204,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 3
+    },
+    "psyduck-ywzg5": {
+      "name": "Psyduck",
+      "number": "79/105",
+      "tcgplayer": {
+        "productId": 88433,
+        "name": "Psyduck",
+        "set": "Neo Destiny",
+        "url": "https://www.tcgplayer.com/product/88433",
+        "market": 84.53,
+        "low": 12,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 181.48,
+            "median": 181.48,
+            "listings": 1
+          },
+          "HP": {
+            "low": 12.75,
+            "median": 12.75,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 12.99,
+            "median": 12.99,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88433",
+        "name": "Psyduck",
+        "set": "Neo Destiny",
+        "variant": "Unlimited",
+        "number": "79",
+        "url": "https://app.getcollectr.com/?query=Psyduck%2079",
+        "market": 28.57,
+        "previous": 28.6,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 1
+    },
+    "wobbuffet-ez9fc": {
+      "name": "Wobbuffet",
+      "number": "16/75",
+      "tcgplayer": {
+        "productId": 90612,
+        "name": "Wobbuffet (16)",
+        "set": "Neo Discovery",
+        "url": "https://www.tcgplayer.com/product/90612",
+        "market": 248.67,
+        "low": 12,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 32.5,
+            "median": 32.5,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 12,
+            "median": 13.02,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "90612",
+        "name": "Wobbuffet (16)",
+        "set": "Neo Discovery",
+        "variant": "Unlimited Holofoil",
+        "number": "16",
+        "url": "https://app.getcollectr.com/?query=Wobbuffet%20(16)%2016",
+        "market": 51.23,
+        "previous": 50.87,
+        "change": 0.36,
+        "matched": {
+          "score": 204,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 4
+    },
+    "dark-gyarados-ussjn": {
+      "name": "Dark Gyarados",
+      "number": "8/82",
+      "tcgplayer": {
+        "productId": 118775,
+        "name": "Dark Gyarados (Prerelease)",
+        "set": "WoTC Promo",
+        "url": "https://www.tcgplayer.com/product/118775",
+        "market": 39.21,
+        "low": 24.37,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 34.75,
+            "median": 34.75,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 15.75,
+            "median": 15.75,
+            "listings": 1
+          },
+          "MP": {
+            "low": 23.76,
+            "median": 23.76,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84606",
+        "name": "Dark Gyarados",
+        "set": "Team Rocket",
+        "variant": "Unlimited Holofoil",
+        "number": "8",
+        "url": "https://app.getcollectr.com/?query=Dark%20Gyarados%208",
+        "market": 79.43,
+        "previous": 78.47,
+        "change": 0.96,
+        "matched": {
+          "score": 186,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 5
+    },
+    "groudon-ex-pfpvu": {
+      "name": "Groudon ex",
+      "number": "002",
+      "tcgplayer": {
+        "productId": 85928,
+        "name": "Groudon ex - 002 (Nintendo Power Magazine)",
+        "set": "Nintendo Promos",
+        "url": "https://www.tcgplayer.com/product/85928",
+        "market": 33.43,
+        "low": 8.06,
+        "median": 203.68,
+        "conditions": {
+          "DMG": {
+            "low": 8.06,
+            "median": 12.5,
+            "listings": 2
+          },
+          "MP": {
+            "low": 17.75,
+            "median": 17.75,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85928",
+        "name": "Groudon ex",
+        "set": "Nintendo Promos",
+        "variant": "Holofoil",
+        "number": "2",
+        "url": "https://app.getcollectr.com/?query=Groudon%20ex%202",
+        "market": 190.4,
+        "previous": 190.4,
+        "change": null,
+        "matched": {
+          "score": 197,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 6
+    },
+    "clefairy-20fpg": {
+      "name": "Clefairy",
+      "number": "6/130",
+      "tcgplayer": {
+        "productId": 42483,
+        "name": "Clefairy",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42483",
+        "market": 28.08,
+        "low": 5.49,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 16.25,
+            "median": 16.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 6.08,
+            "median": 6.43,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42483",
+        "name": "Clefairy",
+        "set": "Base Set 2",
+        "variant": "Holofoil",
+        "number": "6",
+        "url": "https://app.getcollectr.com/?query=Clefairy%206",
+        "market": 28.08,
+        "previous": 27.78,
+        "change": 0.3,
+        "matched": {
+          "score": 196,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 8
+    },
+    "sabrina-porygon-ody8k": {
+      "name": "Sabrina' Porygon",
+      "number": "98/132",
+      "tcgplayer": {
+        "productId": 88885,
+        "name": "Sabrina's Porygon",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/88885",
+        "market": 6.33,
+        "low": 0.2,
+        "median": null,
+        "conditions": {
+          "HP": {
+            "low": 0.43,
+            "median": 0.45,
+            "listings": 2
+          },
+          "DMG": {
+            "low": 0.47,
+            "median": 0.47,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 161,
+          "nameSim": 0.94,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88885",
+        "name": "Sabrina's Porygon",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "98",
+        "url": "https://app.getcollectr.com/?query=Sabrina's%20Porygon%2098",
+        "market": 2.42,
+        "previous": 2.6,
+        "change": null,
+        "matched": {
+          "score": 197,
+          "nameSim": 0.94,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 9
+    },
+    "marill-eyfyv": {
+      "name": "Marill",
+      "number": "68/100",
+      "tcgplayer": {
+        "productId": 87214,
+        "name": "Marill",
+        "set": "EX Sandstorm",
+        "url": "https://www.tcgplayer.com/product/87214",
+        "market": 1.86,
+        "low": 0.4,
+        "median": 2.15,
+        "conditions": {
+          "NM": {
+            "low": 1.77,
+            "median": 1.77,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.5,
+            "median": 0.54,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": null,
+      "cardNo": 7
+    },
+    "lt-surge-s-raichu-76ur2": {
+      "name": "Lt. Surge's Raichu",
+      "number": "11/132",
+      "tcgplayer": {
+        "productId": 86861,
+        "name": "Lt. Surge's Raichu",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86861",
+        "market": 251.99,
+        "low": 22.85,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 86.69,
+            "median": 86.69,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 18.95,
+            "median": 22.91,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86861",
+        "name": "Lt. Surge's Raichu",
+        "set": "Gym Challenge",
+        "variant": "Unlimited Holofoil",
+        "number": "11",
+        "url": "https://app.getcollectr.com/?query=Lt.%20Surge's%20Raichu%2011",
+        "market": 84.99,
+        "previous": 85.67,
+        "change": null,
+        "matched": {
+          "score": 202,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 11
+    },
+    "sealeo-9sxvx": {
+      "name": "Entei",
+      "number": "34",
+      "tcgplayer": null,
+      "collectr": {
+        "productId": "85270",
+        "name": "Entei",
+        "set": "WoTC Promo",
+        "variant": "Reverse Holofoil",
+        "number": "34/53",
+        "url": "https://app.getcollectr.com/?query=Entei%2034%2F53",
+        "market": 27.95,
+        "previous": 27.22,
+        "change": 0.73,
+        "matched": {
+          "score": 170,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 10
+    },
+    "sabrina-s-gastly-1ge4z": {
+      "name": "Sabrina's Gastly",
+      "number": "97/132",
+      "tcgplayer": {
+        "productId": 88872,
+        "name": "Sabrina's Gastly (97)",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/88872",
+        "market": 16.45,
+        "low": 1.1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 16,
+            "median": 16,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 1.16,
+            "median": 1.16,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88872",
+        "name": "Sabrina's Gastly (97)",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "97",
+        "url": "https://app.getcollectr.com/?query=Sabrina's%20Gastly%20(97)%2097",
+        "market": 4.82,
+        "previous": 4.76,
+        "change": 0.06,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 12
+    },
+    "brock-s-onix-y9bxa": {
+      "name": "Brock's Onix",
+      "number": "69/132",
+      "tcgplayer": {
+        "productId": 83975,
+        "name": "Brock's Onix (69)",
+        "set": "Gym Heroes",
+        "url": "https://www.tcgplayer.com/product/83975",
+        "market": 8.69,
+        "low": 0.15,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 0.25,
+            "median": 0.32,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "83975",
+        "name": "Brock's Onix (69)",
+        "set": "Gym Heroes",
+        "variant": "Unlimited",
+        "number": "69",
+        "url": "https://app.getcollectr.com/?query=Brock's%20Onix%20(69)%2069",
+        "market": 1.36,
+        "previous": 1.41,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 15
+    },
+    "misty-s-horsea-yyrhq": {
+      "name": "Misty's Horsea",
+      "number": "86/132",
+      "tcgplayer": {
+        "productId": 87532,
+        "name": "Misty's Horsea",
+        "set": "Gym Heroes",
+        "url": "https://www.tcgplayer.com/product/87532",
+        "market": 3.76,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 1.89,
+            "median": 1.89,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.34,
+            "median": 0.34,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.35,
+            "median": 0.35,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87532",
+        "name": "Misty's Horsea",
+        "set": "Gym Heroes",
+        "variant": "Unlimited",
+        "number": "86",
+        "url": "https://app.getcollectr.com/?query=Misty's%20Horsea%2086",
+        "market": 1.53,
+        "previous": 1.53,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 16
+    },
+    "articuno-dssla": {
+      "name": "Articuno",
+      "number": "22",
+      "tcgplayer": null,
+      "collectr": {
+        "productId": "83647",
+        "name": "Articuno (22)",
+        "set": "WoTC Promo",
+        "variant": "Normal",
+        "number": "22/53",
+        "url": "https://app.getcollectr.com/?query=Articuno%20(22)%2022%2F53",
+        "market": 16.8,
+        "previous": 16.46,
+        "change": 0.34,
+        "matched": {
+          "score": 175,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 13
+    },
+    "dragonite-0hqdb": {
+      "name": "Dragonite",
+      "number": "5",
+      "tcgplayer": null,
+      "collectr": {
+        "productId": "84909",
+        "name": "Dragonite (Movie Promo)",
+        "set": "WoTC Promo",
+        "variant": "Normal",
+        "number": "05/53",
+        "url": "https://app.getcollectr.com/?query=Dragonite%20(Movie%20Promo)%2005%2F53",
+        "market": 57.45,
+        "previous": 57.83,
+        "change": null,
+        "matched": {
+          "score": 175,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 14
+    },
+    "brock-s-rhyhorn-jr0le": {
+      "name": "Brock's Rhyhorn",
+      "number": "70/132",
+      "tcgplayer": {
+        "productId": 83980,
+        "name": "Brock's Rhyhorn (70)",
+        "set": "Gym Heroes",
+        "url": "https://www.tcgplayer.com/product/83980",
+        "market": 2.49,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 1.57,
+            "median": 1.57,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.26,
+            "median": 0.28,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "83980",
+        "name": "Brock's Rhyhorn (70)",
+        "set": "Gym Heroes",
+        "variant": "Unlimited",
+        "number": "70",
+        "url": "https://app.getcollectr.com/?query=Brock's%20Rhyhorn%20(70)%2070",
+        "market": 1.31,
+        "previous": 1.39,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 17
+    },
+    "misty-s-staryu-r1u4s": {
+      "name": "Misty's Staryu",
+      "number": "92/132",
+      "tcgplayer": {
+        "productId": 87548,
+        "name": "Misty's Staryu",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/87548",
+        "market": 4.26,
+        "low": 0.32,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2.03,
+            "median": 2.03,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.32,
+            "median": 0.45,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87548",
+        "name": "Misty's Staryu",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "92",
+        "url": "https://app.getcollectr.com/?query=Misty's%20Staryu%2092",
+        "market": 1.99,
+        "previous": 1.93,
+        "change": 0.06,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 18
+    },
+    "misty-s-shellder-rgeu7": {
+      "name": "Misty's Shellder",
+      "number": "89/132",
+      "tcgplayer": {
+        "productId": 87545,
+        "name": "Misty's Shellder",
+        "set": "Gym Heroes",
+        "url": "https://www.tcgplayer.com/product/87545",
+        "market": 4.06,
+        "low": 0.25,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 1.04,
+            "median": 1.04,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.38,
+            "median": 0.39,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87545",
+        "name": "Misty's Shellder",
+        "set": "Gym Heroes",
+        "variant": "Unlimited",
+        "number": "89",
+        "url": "https://app.getcollectr.com/?query=Misty's%20Shellder%2089",
+        "market": 1.21,
+        "previous": 1.17,
+        "change": 0.04,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 19
+    },
+    "koga-s-pidgey-h8i60": {
+      "name": "Koga's Pidgey",
+      "number": "49/132",
+      "tcgplayer": {
+        "productId": 86516,
+        "name": "Koga's Pidgey (49)",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86516",
+        "market": 6.6,
+        "low": 0.49,
+        "median": null,
+        "conditions": {
+          "HP": {
+            "low": 0.49,
+            "median": 0.49,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.6,
+            "median": 0.85,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86516",
+        "name": "Koga's Pidgey (49)",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "49",
+        "url": "https://app.getcollectr.com/?query=Koga's%20Pidgey%20(49)%2049",
+        "market": 2.57,
+        "previous": 2.54,
+        "change": 0.03,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 20
+    },
+    "blaine-s-doduo-m53q5": {
+      "name": "Blaine's Doduo",
+      "number": "61/132",
+      "tcgplayer": {
+        "productId": 83866,
+        "name": "Blaine's Doduo",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/83866",
+        "market": 2.29,
+        "low": 0.2,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 3.04,
+            "median": 3.04,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.34,
+            "median": 0.34,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "83866",
+        "name": "Blaine's Doduo",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "61",
+        "url": "https://app.getcollectr.com/?query=Blaine's%20Doduo%2061",
+        "market": 0.76,
+        "previous": 0.74,
+        "change": 0.02,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 21
+    },
+    "koga-s-kakuna-qgs41": {
+      "name": "Koga's Kakuna",
+      "number": "47/132",
+      "tcgplayer": {
+        "productId": 86510,
+        "name": "Koga's Kakuna",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86510",
+        "market": 6.3,
+        "low": 0.34,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 6.3,
+            "median": 6.3,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.34,
+            "median": 0.66,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86510",
+        "name": "Koga's Kakuna",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "47",
+        "url": "https://app.getcollectr.com/?query=Koga's%20Kakuna%2047",
+        "market": 3.02,
+        "previous": 3.17,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 22
+    },
+    "koga-s-kakuna-kro2q": {
+      "name": "Koga's Kakuna",
+      "number": "47/132",
+      "tcgplayer": {
+        "productId": 86510,
+        "name": "Koga's Kakuna",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86510",
+        "market": 6.3,
+        "low": 0.34,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 6.3,
+            "median": 6.3,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.34,
+            "median": 0.66,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86510",
+        "name": "Koga's Kakuna",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "47",
+        "url": "https://app.getcollectr.com/?query=Koga's%20Kakuna%2047",
+        "market": 3.02,
+        "previous": 3.17,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 44
+    },
+    "blaine-s-vulpix-4s0f1": {
+      "name": "Blaine's Vulpix",
+      "number": "66/132",
+      "tcgplayer": {
+        "productId": 83886,
+        "name": "Blaine's Vulpix",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/83886",
+        "market": 6.95,
+        "low": 0.25,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 0.73,
+            "median": 0.73,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.78,
+            "median": 0.78,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.83,
+            "median": 0.83,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "83886",
+        "name": "Blaine's Vulpix",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "66",
+        "url": "https://app.getcollectr.com/?query=Blaine's%20Vulpix%2066",
+        "market": 2.48,
+        "previous": 2.31,
+        "change": 0.17,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 23
+    },
+    "koga-s-zubat-t7z90": {
+      "name": "Koga's Zubat",
+      "number": "83/132",
+      "tcgplayer": {
+        "productId": 86521,
+        "name": "Koga's Zubat",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86521",
+        "market": 2.47,
+        "low": 0.28,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 3.73,
+            "median": 3.73,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.41,
+            "median": 0.42,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86521",
+        "name": "Koga's Zubat",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "83",
+        "url": "https://app.getcollectr.com/?query=Koga's%20Zubat%2083",
+        "market": 1.11,
+        "previous": 1.11,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 25
+    },
+    "koffing-japanese-i923m": {
+      "name": "Koffing - Japanese",
+      "number": "110",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 24
+    },
+    "xatu-japanese-3gezm": {
+      "name": "Xatu - Japanese",
+      "number": "178",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 27
+    },
+    "jolteon-japanese-6wnj9": {
+      "name": "Jolteon - Japanese",
+      "number": "135",
+      "tcgplayer": null,
+      "collectr": {
+        "productId": "10012058",
+        "name": "Jolteon (JP)",
+        "set": "Pokemon 151",
+        "variant": "Holofoil",
+        "number": "135/165",
+        "url": "https://app.getcollectr.com/?query=Jolteon%20(JP)%20135%2F165",
+        "market": 1.89,
+        "previous": 1.89,
+        "change": null,
+        "matched": {
+          "score": 172,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 26
+    },
+    "dark-machamp-7baac": {
+      "name": "Dark Machamp",
+      "number": "10/82",
+      "tcgplayer": {
+        "productId": 84619,
+        "name": "Dark Machamp (10)",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84619",
+        "market": 155.85,
+        "low": 14.07,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 65,
+            "median": 65,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 14.07,
+            "median": 15.44,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84619",
+        "name": "Dark Machamp (10)",
+        "set": "Team Rocket",
+        "variant": "Unlimited Holofoil",
+        "number": "10",
+        "url": "https://app.getcollectr.com/?query=Dark%20Machamp%20(10)%2010",
+        "market": 64.8,
+        "previous": 64.6,
+        "change": 0.2,
+        "matched": {
+          "score": 202,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 29
+    },
+    "gyarados-353v6": {
+      "name": "Gyarados",
+      "number": "6/102",
+      "tcgplayer": {
+        "productId": 42404,
+        "name": "Gyarados",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42404",
+        "market": 50.01,
+        "low": 5,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 6.16,
+            "median": 7.25,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42404",
+        "name": "Gyarados",
+        "set": "Base Set (Unlimited)",
+        "variant": "Holofoil",
+        "number": "6",
+        "url": "https://app.getcollectr.com/?query=Gyarados%206",
+        "market": 50.01,
+        "previous": 61.12,
+        "change": null,
+        "matched": {
+          "score": 194,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 30
+    },
+    "chansey-jc7qu": {
+      "name": "Chansey",
+      "number": "3/102",
+      "tcgplayer": {
+        "productId": 42371,
+        "name": "Chansey",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42371",
+        "market": 45.65,
+        "low": 5.95,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 6.1,
+            "median": 6.6,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42371",
+        "name": "Chansey",
+        "set": "Base Set (Unlimited)",
+        "variant": "Holofoil",
+        "number": "3",
+        "url": "https://app.getcollectr.com/?query=Chansey%203",
+        "market": 45.65,
+        "previous": 45.87,
+        "change": null,
+        "matched": {
+          "score": 194,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 31
+    },
+    "mewtwo-s37u2": {
+      "name": "Mewtwo",
+      "number": "14",
+      "tcgplayer": null,
+      "collectr": {
+        "productId": "87417",
+        "name": "Mewtwo (14)",
+        "set": "WoTC Promo",
+        "variant": "Normal",
+        "number": "14/53",
+        "url": "https://app.getcollectr.com/?query=Mewtwo%20(14)%2014%2F53",
+        "market": 35.03,
+        "previous": 35.73,
+        "change": null,
+        "matched": {
+          "score": 175,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 28
+    },
+    "venusaur-7eowl": {
+      "name": "Venusaur",
+      "number": "15/102",
+      "tcgplayer": {
+        "productId": 42355,
+        "name": "Venusaur",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42355",
+        "market": 137.69,
+        "low": 24.99,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 249.99,
+            "median": 249.99,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 24.99,
+            "median": 27.14,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42355",
+        "name": "Venusaur",
+        "set": "Base Set (Unlimited)",
+        "variant": "Holofoil",
+        "number": "15",
+        "url": "https://app.getcollectr.com/?query=Venusaur%2015",
+        "market": 137.69,
+        "previous": 136.49,
+        "change": 1.2,
+        "matched": {
+          "score": 194,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 32
+    },
+    "light-togetic-ka06n": {
+      "name": "Light Togetic",
+      "number": "15/105",
+      "tcgplayer": {
+        "productId": 86750,
+        "name": "Light Togetic",
+        "set": "Neo Destiny",
+        "url": "https://www.tcgplayer.com/product/86750",
+        "market": 350,
+        "low": 36.32,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 35.65,
+            "median": 36.32,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86750",
+        "name": "Light Togetic",
+        "set": "Neo Destiny",
+        "variant": "Unlimited Holofoil",
+        "number": "15",
+        "url": "https://app.getcollectr.com/?query=Light%20Togetic%2015",
+        "market": 80,
+        "previous": 80,
+        "change": null,
+        "matched": {
+          "score": 202,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 34
+    },
+    "hypno-zgmky": {
+      "name": "Hypno",
+      "number": "8/62",
+      "tcgplayer": {
+        "productId": 106524,
+        "name": "Hypno (8)",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/106524",
+        "market": 99.02,
+        "low": 6.67,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 37.75,
+            "median": 37.75,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 7.5,
+            "median": 7.55,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "106524",
+        "name": "Hypno",
+        "set": "Fossil",
+        "variant": "Unlimited Holofoil",
+        "number": "8",
+        "url": "https://app.getcollectr.com/?query=Hypno%208",
+        "market": 35.11,
+        "previous": 35.23,
+        "change": null,
+        "matched": {
+          "score": 202,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 33
+    },
+    "hitmonchan-uwok8": {
+      "name": "Hitmonchan",
+      "number": "7/102",
+      "tcgplayer": {
+        "productId": 42415,
+        "name": "Hitmonchan",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42415",
+        "market": 26.05,
+        "low": 3.51,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 26.53,
+            "median": 26.53,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 3.69,
+            "median": 4.24,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42415",
+        "name": "Hitmonchan",
+        "set": "Base Set (Unlimited)",
+        "variant": "Holofoil",
+        "number": "7",
+        "url": "https://app.getcollectr.com/?query=Hitmonchan%207",
+        "market": 25.99,
+        "previous": 23.13,
+        "change": 2.86,
+        "matched": {
+          "score": 194,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 35
+    },
+    "magmar-vlhv2": {
+      "name": "Magmar",
+      "number": "36/102",
+      "tcgplayer": {
+        "productId": 42378,
+        "name": "Magmar",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42378",
+        "market": 2.66,
+        "low": 0.2,
+        "median": 3,
+        "conditions": {
+          "LP": {
+            "low": 0.88,
+            "median": 0.88,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42378",
+        "name": "Magmar",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "36",
+        "url": "https://app.getcollectr.com/?query=Magmar%2036",
+        "market": 2.59,
+        "previous": 2.71,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 36
+    },
+    "magmar-qgsgt": {
+      "name": "Magmar",
+      "number": "36/102",
+      "tcgplayer": {
+        "productId": 42378,
+        "name": "Magmar",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42378",
+        "market": 2.66,
+        "low": 0.2,
+        "median": 3,
+        "conditions": {
+          "LP": {
+            "low": 0.88,
+            "median": 0.88,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42378",
+        "name": "Magmar",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "36",
+        "url": "https://app.getcollectr.com/?query=Magmar%2036",
+        "market": 2.59,
+        "previous": 2.71,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 87
+    },
+    "nidoqueen-5df2q": {
+      "name": "Nidoqueen",
+      "number": "12/130",
+      "tcgplayer": {
+        "productId": 42453,
+        "name": "Nidoqueen",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42453",
+        "market": 42.36,
+        "low": 6,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 21.24,
+            "median": 21.24,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 7.85,
+            "median": 8,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42453",
+        "name": "Nidoqueen",
+        "set": "Base Set 2",
+        "variant": "Holofoil",
+        "number": "12",
+        "url": "https://app.getcollectr.com/?query=Nidoqueen%2012",
+        "market": 41.98,
+        "previous": 41.98,
+        "change": null,
+        "matched": {
+          "score": 194,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 37
+    },
+    "murkrow-3p7re": {
+      "name": "Murkrow",
+      "number": "46/64",
+      "tcgplayer": {
+        "productId": 87647,
+        "name": "Murkrow",
+        "set": "Neo Revelation",
+        "url": "https://www.tcgplayer.com/product/87647",
+        "market": 5.04,
+        "low": 0.25,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 10.04,
+            "median": 10.04,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.39,
+            "median": 0.39,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.39,
+            "median": 0.39,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87647",
+        "name": "Murkrow",
+        "set": "Neo Revelation",
+        "variant": "Unlimited",
+        "number": "46",
+        "url": "https://app.getcollectr.com/?query=Murkrow%2046",
+        "market": 0.97,
+        "previous": 1.08,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 38
+    },
+    "ninetales-x0pww": {
+      "name": "Ninetales",
+      "number": "12/102",
+      "tcgplayer": {
+        "productId": 42352,
+        "name": "Ninetales",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42352",
+        "market": 35.42,
+        "low": 4.92,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 36.64,
+            "median": 36.64,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 5.99,
+            "median": 6.05,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42352",
+        "name": "Ninetales",
+        "set": "Base Set (Unlimited)",
+        "variant": "Holofoil",
+        "number": "12",
+        "url": "https://app.getcollectr.com/?query=Ninetales%2012",
+        "market": 35.92,
+        "previous": 39.92,
+        "change": null,
+        "matched": {
+          "score": 194,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 39
+    },
+    "charmander-mcxfr": {
+      "name": "Charmander",
+      "number": "50/82",
+      "tcgplayer": {
+        "productId": 84204,
+        "name": "Charmander",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84204",
+        "market": 11.81,
+        "low": 0.4,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 3.78,
+            "median": 3.78,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.55,
+            "median": 0.55,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84204",
+        "name": "Charmander",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "50",
+        "url": "https://app.getcollectr.com/?query=Charmander%2050",
+        "market": 4.66,
+        "previous": 5.14,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 40
+    },
+    "raichu-tgo28": {
+      "name": "Raichu",
+      "number": "14/102",
+      "tcgplayer": {
+        "productId": 42354,
+        "name": "Raichu",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42354",
+        "market": 69.66,
+        "low": 16.36,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 42,
+            "median": 42,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 16.36,
+            "median": 17.76,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42354",
+        "name": "Raichu",
+        "set": "Base Set (Unlimited)",
+        "variant": "Holofoil",
+        "number": "14",
+        "url": "https://app.getcollectr.com/?query=Raichu%2014",
+        "market": 69.66,
+        "previous": 70.91,
+        "change": null,
+        "matched": {
+          "score": 194,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 41
+    },
+    "dark-vaporeon-y06m7": {
+      "name": "Dark Vaporeon",
+      "number": "45/82",
+      "tcgplayer": {
+        "productId": 84665,
+        "name": "Dark Vaporeon",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84665",
+        "market": 27.36,
+        "low": 0.69,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 5.21,
+            "median": 5.21,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.69,
+            "median": 1.03,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84665",
+        "name": "Dark Vaporeon",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "45",
+        "url": "https://app.getcollectr.com/?query=Dark%20Vaporeon%2045",
+        "market": 8.51,
+        "previous": 8.46,
+        "change": 0.05,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 43
+    },
+    "kingdra-b76ai": {
+      "name": "Kingdra",
+      "number": "8/111",
+      "tcgplayer": {
+        "productId": 86440,
+        "name": "Kingdra",
+        "set": "Neo Genesis",
+        "url": "https://www.tcgplayer.com/product/86440",
+        "market": 143.66,
+        "low": 4.27,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 14.94,
+            "median": 14.94,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 4.27,
+            "median": 5.54,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86440",
+        "name": "Kingdra",
+        "set": "Neo Genesis",
+        "variant": "Unlimited Holofoil",
+        "number": "8",
+        "url": "https://app.getcollectr.com/?query=Kingdra%208",
+        "market": 21.1,
+        "previous": 20.76,
+        "change": 0.34,
+        "matched": {
+          "score": 202,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 42
+    },
+    "sabrina-s-kadabra-u3cn6": {
+      "name": "Sabrina's Kadabra",
+      "number": "58/132",
+      "tcgplayer": {
+        "productId": 88882,
+        "name": "Sabrina's Kadabra",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/88882",
+        "market": 16.59,
+        "low": 1.17,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 1.22,
+            "median": 1.23,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88882",
+        "name": "Sabrina's Kadabra",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "58",
+        "url": "https://app.getcollectr.com/?query=Sabrina's%20Kadabra%2058",
+        "market": 4.76,
+        "previous": 4.7,
+        "change": 0.06,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 45
+    },
+    "skitty-heax3": {
+      "name": "Skitty",
+      "number": "6/10",
+      "tcgplayer": {
+        "productId": 89263,
+        "name": "Skitty",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/89263",
+        "market": 0.99,
+        "low": 0.05,
+        "median": 1.06,
+        "conditions": {
+          "HP": {
+            "low": 0.21,
+            "median": 0.24,
+            "listings": 2
+          },
+          "DMG": {
+            "low": 0.24,
+            "median": 0.24,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "89263",
+        "name": "Skitty",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "6",
+        "url": "https://app.getcollectr.com/?query=Skitty%206",
+        "market": 0.99,
+        "previous": 1.12,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 46
+    },
+    "eevee-l5brg": {
+      "name": "Eevee",
+      "number": "55/82",
+      "tcgplayer": {
+        "productId": 85078,
+        "name": "Eevee",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/85078",
+        "market": 8.95,
+        "low": 0.19,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 4.31,
+            "median": 4.31,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.39,
+            "median": 0.39,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85078",
+        "name": "Eevee",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "55",
+        "url": "https://app.getcollectr.com/?query=Eevee%2055",
+        "market": 3.91,
+        "previous": 3.62,
+        "change": 0.29,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 47
+    },
+    "eevee-xzapd": {
+      "name": "Eevee",
+      "number": "55/82",
+      "tcgplayer": {
+        "productId": 85078,
+        "name": "Eevee",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/85078",
+        "market": 8.95,
+        "low": 0.19,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 4.31,
+            "median": 4.31,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.39,
+            "median": 0.39,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85078",
+        "name": "Eevee",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "55",
+        "url": "https://app.getcollectr.com/?query=Eevee%2055",
+        "market": 3.91,
+        "previous": 3.62,
+        "change": 0.29,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 52
+    },
+    "exeggcute-3n7g1": {
+      "name": "Exeggcute",
+      "number": "52/64",
+      "tcgplayer": {
+        "productId": 45155,
+        "name": "Exeggcute",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45155",
+        "market": 2.51,
+        "low": 0.03,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.09,
+            "median": 0.15,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45155",
+        "name": "Exeggcute",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "52",
+        "url": "https://app.getcollectr.com/?query=Exeggcute%2052",
+        "market": 0.37,
+        "previous": 0.43,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 48
+    },
+    "arcanine-8bz9y": {
+      "name": "Arcanine",
+      "number": "23/102",
+      "tcgplayer": {
+        "productId": 42364,
+        "name": "Arcanine",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42364",
+        "market": 6.96,
+        "low": 0.1,
+        "median": 4.98,
+        "conditions": {
+          "DMG": {
+            "low": 0.2,
+            "median": 0.25,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42364",
+        "name": "Arcanine",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "23",
+        "url": "https://app.getcollectr.com/?query=Arcanine%2023",
+        "market": 7.7,
+        "previous": 4.12,
+        "change": 3.58,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 50
+    },
+    "arcanine-9z1bw": {
+      "name": "Arcanine",
+      "number": "23/102",
+      "tcgplayer": {
+        "productId": 42364,
+        "name": "Arcanine",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42364",
+        "market": 6.96,
+        "low": 0.1,
+        "median": 4.98,
+        "conditions": {
+          "DMG": {
+            "low": 0.2,
+            "median": 0.25,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42364",
+        "name": "Arcanine",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "23",
+        "url": "https://app.getcollectr.com/?query=Arcanine%2023",
+        "market": 7.7,
+        "previous": 4.12,
+        "change": 3.58,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 102
+    },
+    "jolteon-obdyn": {
+      "name": "Jolteon",
+      "number": "20/64",
+      "tcgplayer": {
+        "productId": 106982,
+        "name": "Jolteon (20)",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/106982",
+        "market": 53.35,
+        "low": 3.25,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 26.05,
+            "median": 26.05,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 3,
+            "median": 3.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "106982",
+        "name": "Jolteon",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "20",
+        "url": "https://app.getcollectr.com/?query=Jolteon%2020",
+        "market": 25.54,
+        "previous": 25.84,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 51
+    },
+    "raticate-fva6a": {
+      "name": "Raticate",
+      "number": "58/130",
+      "tcgplayer": {
+        "productId": 42521,
+        "name": "Raticate",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42521",
+        "market": 1.02,
+        "low": 0.1,
+        "median": 1.24,
+        "conditions": {
+          "DMG": {
+            "low": 0.28,
+            "median": 0.29,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42521",
+        "name": "Raticate",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "58",
+        "url": "https://app.getcollectr.com/?query=Raticate%2058",
+        "market": 1.02,
+        "previous": 1.08,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 49
+    },
+    "growlithe-49z1s": {
+      "name": "Growlithe",
+      "number": "28/102",
+      "tcgplayer": {
+        "productId": 42369,
+        "name": "Growlithe",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42369",
+        "market": 1.2,
+        "low": 0.01,
+        "median": 1.33,
+        "conditions": {
+          "LP": {
+            "low": 0.68,
+            "median": 0.68,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.09,
+            "median": 0.19,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42369",
+        "name": "Growlithe",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "28",
+        "url": "https://app.getcollectr.com/?query=Growlithe%2028",
+        "market": 1.13,
+        "previous": 1.62,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 53
+    },
+    "sandslash-wm47o": {
+      "name": "Sandslash",
+      "number": "41/62",
+      "tcgplayer": {
+        "productId": 44443,
+        "name": "Sandslash",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/44443",
+        "market": 6.85,
+        "low": 0.15,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 9.33,
+            "median": 9.33,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "44443",
+        "name": "Sandslash",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "41",
+        "url": "https://app.getcollectr.com/?query=Sandslash%2041",
+        "market": 0.97,
+        "previous": 1.12,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 54
+    },
+    "pikachu-erqhr": {
+      "name": "Pikachu",
+      "number": "60/64",
+      "tcgplayer": {
+        "productId": 45163,
+        "name": "Pikachu",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45163",
+        "market": 31.62,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 6.02,
+            "median": 6.02,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.51,
+            "median": 0.54,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45163",
+        "name": "Pikachu",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "60",
+        "url": "https://app.getcollectr.com/?query=Pikachu%2060",
+        "market": 5.9,
+        "previous": 4.78,
+        "change": 1.12,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 55
+    },
+    "pikachu-uqhpu": {
+      "name": "Pikachu",
+      "number": "60/64",
+      "tcgplayer": {
+        "productId": 45163,
+        "name": "Pikachu",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45163",
+        "market": 31.62,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 6.02,
+            "median": 6.02,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.51,
+            "median": 0.54,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45163",
+        "name": "Pikachu",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "60",
+        "url": "https://app.getcollectr.com/?query=Pikachu%2060",
+        "market": 5.9,
+        "previous": 4.78,
+        "change": 1.12,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 64
+    },
+    "golbat-2t3op": {
+      "name": "Golbat",
+      "number": "34/62",
+      "tcgplayer": {
+        "productId": 44436,
+        "name": "Golbat",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/44436",
+        "market": 6.04,
+        "low": 0.12,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 16.49,
+            "median": 16.49,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.12,
+            "median": 0.12,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.12,
+            "median": 0.12,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "44436",
+        "name": "Golbat",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "34",
+        "url": "https://app.getcollectr.com/?query=Golbat%2034",
+        "market": 0.72,
+        "previous": 0.7,
+        "change": 0.02,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 56
+    },
+    "rapidash-7x78w": {
+      "name": "Rapidash",
+      "number": "44/64",
+      "tcgplayer": {
+        "productId": 45147,
+        "name": "Rapidash",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45147",
+        "market": 8.67,
+        "low": 0.2,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2.32,
+            "median": 2.32,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45147",
+        "name": "Rapidash",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "44",
+        "url": "https://app.getcollectr.com/?query=Rapidash%2044",
+        "market": 2.02,
+        "previous": 2.09,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 57
+    },
+    "rapidash-ptzo4": {
+      "name": "Rapidash",
+      "number": "44/64",
+      "tcgplayer": {
+        "productId": 45147,
+        "name": "Rapidash",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45147",
+        "market": 8.67,
+        "low": 0.2,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2.32,
+            "median": 2.32,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45147",
+        "name": "Rapidash",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "44",
+        "url": "https://app.getcollectr.com/?query=Rapidash%2044",
+        "market": 2.02,
+        "previous": 2.09,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 83
+    },
+    "sandshrew-6emif": {
+      "name": "Sandshrew",
+      "number": "62/102",
+      "tcgplayer": {
+        "productId": 42407,
+        "name": "Sandshrew",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42407",
+        "market": 1.23,
+        "low": 0.09,
+        "median": 1.14,
+        "conditions": {
+          "HP": {
+            "low": 0.12,
+            "median": 0.12,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.15,
+            "median": 0.2,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42407",
+        "name": "Sandshrew",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "62",
+        "url": "https://app.getcollectr.com/?query=Sandshrew%2062",
+        "market": 1.26,
+        "previous": 1.05,
+        "change": 0.21,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 58
+    },
+    "ponyta-r5nwf": {
+      "name": "Ponyta",
+      "number": "60/102",
+      "tcgplayer": {
+        "productId": 42405,
+        "name": "Ponyta",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42405",
+        "market": 1.04,
+        "low": 0.01,
+        "median": 1.04,
+        "conditions": {
+          "NM": {
+            "low": 2.92,
+            "median": 2.92,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42405",
+        "name": "Ponyta",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "60",
+        "url": "https://app.getcollectr.com/?query=Ponyta%2060",
+        "market": 1.04,
+        "previous": 0.99,
+        "change": 0.05,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 60
+    },
+    "zubat-s7gdt": {
+      "name": "Zubat",
+      "number": "59/64",
+      "tcgplayer": {
+        "productId": 90766,
+        "name": "Zubat",
+        "set": "Neo Revelation",
+        "url": "https://www.tcgplayer.com/product/90766",
+        "market": 2.68,
+        "low": 0.16,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 0.18,
+            "median": 0.25,
+            "listings": 2
+          },
+          "HP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "90766",
+        "name": "Zubat",
+        "set": "Neo Revelation",
+        "variant": "Unlimited",
+        "number": "59",
+        "url": "https://app.getcollectr.com/?query=Zubat%2059",
+        "market": 0.64,
+        "previous": 0.65,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 61
+    },
+    "pikachu-p9uy8": {
+      "name": "Pikachu",
+      "number": "6/10",
+      "tcgplayer": {
+        "productId": 88079,
+        "name": "Pikachu",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/88079",
+        "market": 6.8,
+        "low": 1,
+        "median": 7.59,
+        "conditions": {
+          "DMG": {
+            "low": 1.23,
+            "median": 1.26,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88079",
+        "name": "Pikachu",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "6",
+        "url": "https://app.getcollectr.com/?query=Pikachu%206",
+        "market": 6.8,
+        "previous": 6.75,
+        "change": 0.05,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 59
+    },
+    "pikachu-9hpyd": {
+      "name": "Pikachu",
+      "number": "6/10",
+      "tcgplayer": {
+        "productId": 88079,
+        "name": "Pikachu",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/88079",
+        "market": 6.8,
+        "low": 1,
+        "median": 7.59,
+        "conditions": {
+          "DMG": {
+            "low": 1.23,
+            "median": 1.26,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88079",
+        "name": "Pikachu",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "6",
+        "url": "https://app.getcollectr.com/?query=Pikachu%206",
+        "market": 6.8,
+        "previous": 6.75,
+        "change": 0.05,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 140
+    },
+    "paras-6k62i": {
+      "name": "Paras",
+      "number": "59/64",
+      "tcgplayer": {
+        "productId": 45162,
+        "name": "Paras",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45162",
+        "market": 1.83,
+        "low": 0.01,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 0.41,
+            "median": 0.41,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.08,
+            "median": 0.1,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45162",
+        "name": "Paras",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "59",
+        "url": "https://app.getcollectr.com/?query=Paras%2059",
+        "market": 0.43,
+        "previous": 0.51,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 65
+    },
+    "pikachu-im4j6": {
+      "name": "Pikachu",
+      "number": "58/102",
+      "tcgplayer": {
+        "productId": 42402,
+        "name": "Pikachu",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42402",
+        "market": 5.04,
+        "low": 0.04,
+        "median": 7.53,
+        "conditions": {
+          "DMG": {
+            "low": 0.4,
+            "median": 0.6,
+            "listings": 2
+          },
+          "HP": {
+            "low": 0.6,
+            "median": 0.6,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42402",
+        "name": "Pikachu",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "58",
+        "url": "https://app.getcollectr.com/?query=Pikachu%2058",
+        "market": 5.25,
+        "previous": 8.21,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 63
+    },
+    "pikachu-r6kqc": {
+      "name": "Pikachu",
+      "number": "27",
+      "tcgplayer": {
+        "productId": 500263,
+        "name": "Pikachu - 027",
+        "set": "SV: Scarlet & Violet Promo Cards",
+        "url": "https://www.tcgplayer.com/product/500263",
+        "market": 15.01,
+        "low": 10,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 13.99,
+            "median": 13.99,
+            "listings": 1
+          },
+          "NM": {
+            "low": 2.55,
+            "median": 2.55,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 9.99,
+            "median": 9.99,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "500263",
+        "name": "Pikachu",
+        "set": "Scarlet & Violet Promo",
+        "variant": "Holofoil",
+        "number": "027",
+        "url": "https://app.getcollectr.com/?query=Pikachu%20027",
+        "market": 15.09,
+        "previous": 15.18,
+        "change": null,
+        "matched": {
+          "score": 197,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 62
+    },
+    "maintenance-hgx67": {
+      "name": "Maintenance",
+      "number": "83/102",
+      "tcgplayer": {
+        "productId": 42429,
+        "name": "Maintenance",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42429",
+        "market": 2.74,
+        "low": 0.25,
+        "median": 3,
+        "conditions": {
+          "LP": {
+            "low": 0.83,
+            "median": 0.83,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.3,
+            "median": 0.32,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42429",
+        "name": "Maintenance",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "83",
+        "url": "https://app.getcollectr.com/?query=Maintenance%2083",
+        "market": 2.83,
+        "previous": 2.94,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 66
+    },
+    "charmeleon-ra2ke": {
+      "name": "Charmeleon",
+      "number": "24/102",
+      "tcgplayer": {
+        "productId": 42365,
+        "name": "Charmeleon",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42365",
+        "market": 3.74,
+        "low": 0.1,
+        "median": 3.71,
+        "conditions": {
+          "NM": {
+            "low": 3.41,
+            "median": 3.41,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.24,
+            "median": 0.24,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42365",
+        "name": "Charmeleon",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "24",
+        "url": "https://app.getcollectr.com/?query=Charmeleon%2024",
+        "market": 2.97,
+        "previous": 3.13,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 67
+    },
+    "charmeleon-yzxaz": {
+      "name": "Charmeleon",
+      "number": "24/102",
+      "tcgplayer": {
+        "productId": 42365,
+        "name": "Charmeleon",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42365",
+        "market": 3.74,
+        "low": 0.1,
+        "median": 3.71,
+        "conditions": {
+          "NM": {
+            "low": 3.41,
+            "median": 3.41,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.24,
+            "median": 0.24,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42365",
+        "name": "Charmeleon",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "24",
+        "url": "https://app.getcollectr.com/?query=Charmeleon%2024",
+        "market": 2.97,
+        "previous": 3.13,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 73
+    },
+    "charmeleon-pojxe": {
+      "name": "Charmeleon",
+      "number": "35/130",
+      "tcgplayer": {
+        "productId": 42474,
+        "name": "Charmeleon",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42474",
+        "market": 2.15,
+        "low": 0.22,
+        "median": 2.42,
+        "conditions": {
+          "DMG": {
+            "low": 0.39,
+            "median": 0.39,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.39,
+            "median": 0.39,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42474",
+        "name": "Charmeleon",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "35",
+        "url": "https://app.getcollectr.com/?query=Charmeleon%2035",
+        "market": 2.15,
+        "previous": 2.2,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 68
+    },
+    "ekans-th89z": {
+      "name": "Ekans",
+      "number": "56/82",
+      "tcgplayer": {
+        "productId": 85099,
+        "name": "Ekans",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/85099",
+        "market": 1.82,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.15,
+            "median": 0.4,
+            "listings": 2
+          },
+          "DMG": {
+            "low": 0.16,
+            "median": 0.16,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85099",
+        "name": "Ekans",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "56",
+        "url": "https://app.getcollectr.com/?query=Ekans%2056",
+        "market": 0.49,
+        "previous": 0.5,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 71
+    },
+    "exeggutor-ku78r": {
+      "name": "Exeggutor",
+      "number": "35/64",
+      "tcgplayer": {
+        "productId": 45138,
+        "name": "Exeggutor",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45138",
+        "market": 5.83,
+        "low": 0.17,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 0.19,
+            "median": 0.25,
+            "listings": 2
+          },
+          "HP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45138",
+        "name": "Exeggutor",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "35",
+        "url": "https://app.getcollectr.com/?query=Exeggutor%2035",
+        "market": 1.55,
+        "previous": 1.45,
+        "change": 0.1,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 69
+    },
+    "exeggutor-1vjkv": {
+      "name": "Exeggutor",
+      "number": "35/64",
+      "tcgplayer": {
+        "productId": 45138,
+        "name": "Exeggutor",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45138",
+        "market": 5.83,
+        "low": 0.17,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 0.19,
+            "median": 0.25,
+            "listings": 2
+          },
+          "HP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45138",
+        "name": "Exeggutor",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "35",
+        "url": "https://app.getcollectr.com/?query=Exeggutor%2035",
+        "market": 1.55,
+        "previous": 1.45,
+        "change": 0.1,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 70
+    },
+    "rhydon-i8zjv": {
+      "name": "Rhydon",
+      "number": "59/130",
+      "tcgplayer": {
+        "productId": 42522,
+        "name": "Rhydon",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42522",
+        "market": 1.56,
+        "low": 0.18,
+        "median": 1.64,
+        "conditions": {
+          "NM": {
+            "low": 3.26,
+            "median": 3.26,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42522",
+        "name": "Rhydon",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "59",
+        "url": "https://app.getcollectr.com/?query=Rhydon%2059",
+        "market": 1.56,
+        "previous": 1.56,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 72
+    },
+    "rhydon-l01rz": {
+      "name": "Rhydon",
+      "number": "59/130",
+      "tcgplayer": {
+        "productId": 42522,
+        "name": "Rhydon",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42522",
+        "market": 1.56,
+        "low": 0.18,
+        "median": 1.64,
+        "conditions": {
+          "NM": {
+            "low": 3.26,
+            "median": 3.26,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42522",
+        "name": "Rhydon",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "59",
+        "url": "https://app.getcollectr.com/?query=Rhydon%2059",
+        "market": 1.56,
+        "previous": 1.56,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 127
+    },
+    "kadabra-fvlwj": {
+      "name": "Kadabra",
+      "number": "32/102",
+      "tcgplayer": {
+        "productId": 42374,
+        "name": "Kadabra",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42374",
+        "market": 2.46,
+        "low": 0.05,
+        "median": 2.86,
+        "conditions": {
+          "DMG": {
+            "low": 0.17,
+            "median": 0.2,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42374",
+        "name": "Kadabra",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "32",
+        "url": "https://app.getcollectr.com/?query=Kadabra%2032",
+        "market": 2.57,
+        "previous": 2.95,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 75
+    },
+    "quagsire-pamzt": {
+      "name": "Quagsire",
+      "number": "48/64",
+      "tcgplayer": {
+        "productId": 88469,
+        "name": "Quagsire",
+        "set": "Neo Revelation",
+        "url": "https://www.tcgplayer.com/product/88469",
+        "market": 14.62,
+        "low": 1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 15.55,
+            "median": 15.55,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 1.46,
+            "median": 1.46,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88469",
+        "name": "Quagsire",
+        "set": "Neo Revelation",
+        "variant": "Unlimited",
+        "number": "48",
+        "url": "https://app.getcollectr.com/?query=Quagsire%2048",
+        "market": 6.45,
+        "previous": 6.61,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 74
+    },
+    "kabutops-8oj4e": {
+      "name": "Kabutops",
+      "number": "24/62",
+      "tcgplayer": {
+        "productId": 44432,
+        "name": "Kabutops (24)",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/44432",
+        "market": 23.17,
+        "low": 0.98,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 5.02,
+            "median": 5.02,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 1,
+            "median": 1.49,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "44432",
+        "name": "Kabutops (24)",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "24",
+        "url": "https://app.getcollectr.com/?query=Kabutops%20(24)%2024",
+        "market": 9.39,
+        "previous": 9.03,
+        "change": 0.36,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 76
+    },
+    "dark-dragonite-dx7tk": {
+      "name": "Dark Dragonite",
+      "number": "22/82",
+      "tcgplayer": {
+        "productId": 84586,
+        "name": "Dark Dragonite (22)",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84586",
+        "market": 71.9,
+        "low": 11.77,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 37.62,
+            "median": 37.62,
+            "listings": 1
+          },
+          "HP": {
+            "low": 14.93,
+            "median": 15.12,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84586",
+        "name": "Dark Dragonite (22)",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "22",
+        "url": "https://app.getcollectr.com/?query=Dark%20Dragonite%20(22)%2022",
+        "market": 36.88,
+        "previous": 36.66,
+        "change": 0.22,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 78
+    },
+    "golduck-rbqxt": {
+      "name": "Golduck",
+      "number": "35/62",
+      "tcgplayer": {
+        "productId": 44437,
+        "name": "Golduck",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/44437",
+        "market": 9,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 19.97,
+            "median": 19.97,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "44437",
+        "name": "Golduck",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "35",
+        "url": "https://app.getcollectr.com/?query=Golduck%2035",
+        "market": 1.23,
+        "previous": 1.38,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 77
+    },
+    "dark-vileplume-9xyb1": {
+      "name": "Dark Vileplume",
+      "number": "30/82",
+      "tcgplayer": {
+        "productId": 84668,
+        "name": "Dark Vileplume (30)",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84668",
+        "market": 15.06,
+        "low": 2.41,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 14.03,
+            "median": 14.03,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 2.41,
+            "median": 2.65,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84668",
+        "name": "Dark Vileplume (30)",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "30",
+        "url": "https://app.getcollectr.com/?query=Dark%20Vileplume%20(30)%2030",
+        "market": 9.18,
+        "previous": 9.18,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 79
+    },
+    "dark-machamp-g1kqn": {
+      "name": "Dark Machamp",
+      "number": "57/82",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 80
+    },
+    "pidgeotto-yd7rt": {
+      "name": "Pidgeotto",
+      "number": "22/102",
+      "tcgplayer": {
+        "productId": 42363,
+        "name": "Pidgeotto",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42363",
+        "market": 12.03,
+        "low": 0.45,
+        "median": 14.34,
+        "conditions": {
+          "DMG": {
+            "low": 0.45,
+            "median": 1.49,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42363",
+        "name": "Pidgeotto",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "22",
+        "url": "https://app.getcollectr.com/?query=Pidgeotto%2022",
+        "market": 12.03,
+        "previous": 16.28,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 81
+    },
+    "dark-muk-etkdm": {
+      "name": "Dark Muk",
+      "number": "41/82",
+      "tcgplayer": {
+        "productId": 84630,
+        "name": "Dark Muk",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84630",
+        "market": 5.19,
+        "low": 0.27,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2.08,
+            "median": 2.08,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.5,
+            "median": 0.5,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84630",
+        "name": "Dark Muk",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "41",
+        "url": "https://app.getcollectr.com/?query=Dark%20Muk%2041",
+        "market": 2.04,
+        "previous": 2.02,
+        "change": 0.02,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 82
+    },
+    "kadabra-tfjb6": {
+      "name": "Kadabra",
+      "number": "39/82",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 84
+    },
+    "farfetch-d-78kby": {
+      "name": "Farfetch'd",
+      "number": "40/130",
+      "tcgplayer": {
+        "productId": 42480,
+        "name": "Farfetch'd",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42480",
+        "market": 0.77,
+        "low": 0.1,
+        "median": 0.86,
+        "conditions": {
+          "MP": {
+            "low": 0.19,
+            "median": 0.19,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42480",
+        "name": "Farfetch'd",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "40",
+        "url": "https://app.getcollectr.com/?query=Farfetch'd%2040",
+        "market": 0.77,
+        "previous": 0.83,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 86
+    },
+    "wartortle-yqagv": {
+      "name": "Wartortle",
+      "number": "63/130",
+      "tcgplayer": {
+        "productId": 42526,
+        "name": "Wartortle",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42526",
+        "market": 1.68,
+        "low": 0.2,
+        "median": 1.95,
+        "conditions": {
+          "HP": {
+            "low": 0.35,
+            "median": 0.35,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.42,
+            "median": 0.45,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42526",
+        "name": "Wartortle",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "63",
+        "url": "https://app.getcollectr.com/?query=Wartortle%2063",
+        "market": 1.68,
+        "previous": 1.75,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 85
+    },
+    "staryu-2gmca": {
+      "name": "Staryu",
+      "number": "64/102",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 88
+    },
+    "vaporeon-rcepy": {
+      "name": "Vaporeon",
+      "number": "45/82",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 90
+    },
+    "marowak-x0m09": {
+      "name": "Marowak",
+      "number": "39/64",
+      "tcgplayer": {
+        "productId": 45142,
+        "name": "Marowak",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45142",
+        "market": 9.98,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 7.62,
+            "median": 7.62,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.23,
+            "median": 0.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45142",
+        "name": "Marowak",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "39",
+        "url": "https://app.getcollectr.com/?query=Marowak%2039",
+        "market": 1.73,
+        "previous": 1.79,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 89
+    },
+    "dark-machoke-4dses": {
+      "name": "Dark Machoke",
+      "number": "40/82",
+      "tcgplayer": {
+        "productId": 84621,
+        "name": "Dark Machoke",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84621",
+        "market": 8.68,
+        "low": 0.3,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 5,
+            "median": 5,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.44,
+            "median": 0.44,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84621",
+        "name": "Dark Machoke",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "40",
+        "url": "https://app.getcollectr.com/?query=Dark%20Machoke%2040",
+        "market": 4.36,
+        "previous": 2.43,
+        "change": 1.93,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 91
+    },
+    "corsola-glpiz": {
+      "name": "Corsola",
+      "number": "37/75",
+      "tcgplayer": {
+        "productId": 84437,
+        "name": "Corsola",
+        "set": "Neo Discovery",
+        "url": "https://www.tcgplayer.com/product/84437",
+        "market": 29.96,
+        "low": 2.19,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 1.25,
+            "median": 1.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 2.59,
+            "median": 2.59,
+            "listings": 1
+          },
+          "HP": {
+            "low": 3.15,
+            "median": 3.15,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84437",
+        "name": "Corsola",
+        "set": "Neo Discovery",
+        "variant": "Unlimited",
+        "number": "37",
+        "url": "https://app.getcollectr.com/?query=Corsola%2037",
+        "market": 7.67,
+        "previous": 8.2,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 92
+    },
+    "jigglypuff-opw12": {
+      "name": "Jigglypuff",
+      "number": "54/64",
+      "tcgplayer": {
+        "productId": 45157,
+        "name": "Jigglypuff",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45157",
+        "market": 6.74,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.7,
+            "median": 0.7,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.15,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45157",
+        "name": "Jigglypuff",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "54",
+        "url": "https://app.getcollectr.com/?query=Jigglypuff%2054",
+        "market": 0.98,
+        "previous": 1.11,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 93
+    },
+    "persian-k4pt6": {
+      "name": "Persian",
+      "number": "42/64",
+      "tcgplayer": {
+        "productId": 45145,
+        "name": "Persian",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45145",
+        "market": 8.22,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 1.07,
+            "median": 1.07,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.19,
+            "median": 0.19,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45145",
+        "name": "Persian",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "42",
+        "url": "https://app.getcollectr.com/?query=Persian%2042",
+        "market": 1.07,
+        "previous": 1.27,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 94
+    },
+    "weepinbell-t5cwj": {
+      "name": "Weepinbell",
+      "number": "48/64",
+      "tcgplayer": {
+        "productId": 45151,
+        "name": "Weepinbell",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45151",
+        "market": 4.34,
+        "low": 0.01,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 4.42,
+            "median": 4.42,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.09,
+            "median": 0.09,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.18,
+            "median": 0.18,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45151",
+        "name": "Weepinbell",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "48",
+        "url": "https://app.getcollectr.com/?query=Weepinbell%2048",
+        "market": 0.65,
+        "previous": 0.73,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 96
+    },
+    "psyduck-g8pbp": {
+      "name": "Psyduck",
+      "number": "37/82",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 95
+    },
+    "dark-electrode-eekv0": {
+      "name": "Dark Electrode",
+      "number": "34/82",
+      "tcgplayer": {
+        "productId": 84590,
+        "name": "Dark Electrode",
+        "set": "Team Rocket",
+        "url": "https://www.tcgplayer.com/product/84590",
+        "market": 5.42,
+        "low": 0.25,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 4.21,
+            "median": 4.21,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.34,
+            "median": 0.35,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84590",
+        "name": "Dark Electrode",
+        "set": "Team Rocket",
+        "variant": "Unlimited",
+        "number": "34",
+        "url": "https://app.getcollectr.com/?query=Dark%20Electrode%2034",
+        "market": 1.57,
+        "previous": 1.65,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 97
+    },
+    "seel-efhwo": {
+      "name": "Seel",
+      "number": "41/102",
+      "tcgplayer": {
+        "productId": 42384,
+        "name": "Seel",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42384",
+        "market": 1.14,
+        "low": 0.15,
+        "median": 1.27,
+        "conditions": {
+          "DMG": {
+            "low": 0.24,
+            "median": 0.24,
+            "listings": 2
+          },
+          "HP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42384",
+        "name": "Seel",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "41",
+        "url": "https://app.getcollectr.com/?query=Seel%2041",
+        "market": 1.14,
+        "previous": 1.13,
+        "change": 0.01,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 99
+    },
+    "meowth-quhfz": {
+      "name": "Meowth",
+      "number": "56/64",
+      "tcgplayer": {
+        "productId": 45159,
+        "name": "Meowth",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45159",
+        "market": 5.08,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45159",
+        "name": "Meowth",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "56",
+        "url": "https://app.getcollectr.com/?query=Meowth%2056",
+        "market": 0.92,
+        "previous": 0.96,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 98
+    },
+    "meowth-dnzco": {
+      "name": "Meowth",
+      "number": "56/64",
+      "tcgplayer": {
+        "productId": 45159,
+        "name": "Meowth",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45159",
+        "market": 5.08,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45159",
+        "name": "Meowth",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "56",
+        "url": "https://app.getcollectr.com/?query=Meowth%2056",
+        "market": 0.92,
+        "previous": 0.96,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 101
+    },
+    "meowth-n96w8": {
+      "name": "Meowth",
+      "number": "56/64",
+      "tcgplayer": {
+        "productId": 45159,
+        "name": "Meowth",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45159",
+        "market": 5.08,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45159",
+        "name": "Meowth",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "56",
+        "url": "https://app.getcollectr.com/?query=Meowth%2056",
+        "market": 0.92,
+        "previous": 0.96,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 103
+    },
+    "meowth-ygs8p": {
+      "name": "Meowth",
+      "number": "56/64",
+      "tcgplayer": {
+        "productId": 45159,
+        "name": "Meowth",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45159",
+        "market": 5.08,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45159",
+        "name": "Meowth",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "56",
+        "url": "https://app.getcollectr.com/?query=Meowth%2056",
+        "market": 0.92,
+        "previous": 0.96,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 104
+    },
+    "cyndaquil-e3gcy": {
+      "name": "Cyndaquil",
+      "number": "61/105",
+      "tcgplayer": {
+        "productId": 84546,
+        "name": "Cyndaquil",
+        "set": "Neo Destiny",
+        "url": "https://www.tcgplayer.com/product/84546",
+        "market": 25.6,
+        "low": 0.45,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 4,
+            "median": 4,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.71,
+            "median": 0.71,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 1,
+            "median": 1,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84546",
+        "name": "Cyndaquil",
+        "set": "Neo Destiny",
+        "variant": "Unlimited",
+        "number": "61",
+        "url": "https://app.getcollectr.com/?query=Cyndaquil%2061",
+        "market": 3.59,
+        "previous": 3.59,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 100
+    },
+    "dodrio-spejb": {
+      "name": "Dodrio",
+      "number": "34/64",
+      "tcgplayer": {
+        "productId": 45137,
+        "name": "Dodrio",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45137",
+        "market": 4.73,
+        "low": 0.1,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.85,
+            "median": 0.85,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.19,
+            "median": 0.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45137",
+        "name": "Dodrio",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "34",
+        "url": "https://app.getcollectr.com/?query=Dodrio%2034",
+        "market": 1.23,
+        "previous": 1.26,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 105
+    },
+    "caterpie-b0q9u": {
+      "name": "Caterpie",
+      "number": "45/102",
+      "tcgplayer": {
+        "productId": 42388,
+        "name": "Caterpie",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42388",
+        "market": 1.05,
+        "low": 0.1,
+        "median": 1.21,
+        "conditions": {
+          "HP": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.21,
+            "median": 0.22,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42388",
+        "name": "Caterpie",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "45",
+        "url": "https://app.getcollectr.com/?query=Caterpie%2045",
+        "market": 1.05,
+        "previous": 1.15,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 106
+    },
+    "cubone-bxx9u": {
+      "name": "Cubone",
+      "number": "50/64",
+      "tcgplayer": {
+        "productId": 45153,
+        "name": "Cubone",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45153",
+        "market": 9.51,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 39.99,
+            "median": 39.99,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.15,
+            "median": 0.15,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.17,
+            "median": 0.17,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45153",
+        "name": "Cubone",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "50",
+        "url": "https://app.getcollectr.com/?query=Cubone%2050",
+        "market": 1.56,
+        "previous": 1.37,
+        "change": 0.19,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 107
+    },
+    "parasect-r8tcj": {
+      "name": "Parasect",
+      "number": "41/64",
+      "tcgplayer": {
+        "productId": 45144,
+        "name": "Parasect",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45144",
+        "market": 3.12,
+        "low": 0.01,
+        "median": null,
+        "conditions": {
+          "HP": {
+            "low": 0.21,
+            "median": 0.21,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.23,
+            "median": 0.24,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45144",
+        "name": "Parasect",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "41",
+        "url": "https://app.getcollectr.com/?query=Parasect%2041",
+        "market": 0.95,
+        "previous": 0.96,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 108
+    },
+    "farfetch-d-v96gf": {
+      "name": "Farfetch'd",
+      "number": "27/102",
+      "tcgplayer": {
+        "productId": 42368,
+        "name": "Farfetch'd",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42368",
+        "market": 1.4,
+        "low": 0.1,
+        "median": 1.75,
+        "conditions": {
+          "DMG": {
+            "low": 0.19,
+            "median": 0.2,
+            "listings": 2
+          },
+          "HP": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42368",
+        "name": "Farfetch'd",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "27",
+        "url": "https://app.getcollectr.com/?query=Farfetch'd%2027",
+        "market": 1.39,
+        "previous": 1.93,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 109
+    },
+    "snorlax-go8pc": {
+      "name": "Snorlax",
+      "number": "27/64",
+      "tcgplayer": {
+        "productId": 106989,
+        "name": "Snorlax (27)",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/106989",
+        "market": 79.7,
+        "low": 2.99,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 28,
+            "median": 28,
+            "listings": 1
+          },
+          "HP": {
+            "low": 2,
+            "median": 2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 3,
+            "median": 3,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "106989",
+        "name": "Snorlax",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "27",
+        "url": "https://app.getcollectr.com/?query=Snorlax%2027",
+        "market": 26.06,
+        "previous": 25.01,
+        "change": 1.05,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 110
+    },
+    "team-aqua-s-chinchou-73x6r": {
+      "name": "Team Aqua's Chinchou",
+      "number": "49/95",
+      "tcgplayer": {
+        "productId": 89779,
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "url": "https://www.tcgplayer.com/product/89779",
+        "market": 0.45,
+        "low": 0.01,
+        "median": 0.49,
+        "conditions": {
+          "HP": {
+            "low": 0.18,
+            "median": 0.22,
+            "listings": 2
+          },
+          "MP": {
+            "low": 0.21,
+            "median": 0.21,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "89779",
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "variant": "Normal",
+        "number": "49",
+        "url": "https://app.getcollectr.com/?query=Team%20Aqua's%20Chinchou%2049",
+        "market": 0.45,
+        "previous": 0.45,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 111
+    },
+    "team-aqua-s-chinchou-g9pqa": {
+      "name": "Team Aqua's Chinchou",
+      "number": "49/95",
+      "tcgplayer": {
+        "productId": 89779,
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "url": "https://www.tcgplayer.com/product/89779",
+        "market": 0.45,
+        "low": 0.01,
+        "median": 0.49,
+        "conditions": {
+          "HP": {
+            "low": 0.18,
+            "median": 0.22,
+            "listings": 2
+          },
+          "MP": {
+            "low": 0.21,
+            "median": 0.21,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "89779",
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "variant": "Normal",
+        "number": "49",
+        "url": "https://app.getcollectr.com/?query=Team%20Aqua's%20Chinchou%2049",
+        "market": 0.45,
+        "previous": 0.45,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 113
+    },
+    "tentacruel-znknr": {
+      "name": "Tentacruel",
+      "number": "44/62",
+      "tcgplayer": {
+        "productId": 44446,
+        "name": "Tentacruel",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/44446",
+        "market": 4.03,
+        "low": 0.15,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 0.95,
+            "median": 0.95,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.2,
+            "median": 0.21,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "44446",
+        "name": "Tentacruel",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "44",
+        "url": "https://app.getcollectr.com/?query=Tentacruel%2044",
+        "market": 1.32,
+        "previous": 1.31,
+        "change": 0.01,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 112
+    },
+    "muk-wkdoy": {
+      "name": "Muk",
+      "number": "28/62",
+      "tcgplayer": {
+        "productId": 106530,
+        "name": "Muk (28)",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/106530",
+        "market": 16.79,
+        "low": 0.77,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 4.7,
+            "median": 4.7,
+            "listings": 1
+          },
+          "HP": {
+            "low": 1,
+            "median": 1,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 1.08,
+            "median": 1.08,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "106530",
+        "name": "Muk (28)",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "28",
+        "url": "https://app.getcollectr.com/?query=Muk%20(28)%2028",
+        "market": 4.61,
+        "previous": 4.75,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 114
+    },
+    "wooper-2zh7s": {
+      "name": "Wooper",
+      "number": "71/75",
+      "tcgplayer": {
+        "productId": 90631,
+        "name": "Wooper",
+        "set": "Neo Discovery",
+        "url": "https://www.tcgplayer.com/product/90631",
+        "market": 16.46,
+        "low": 0.2,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 1.63,
+            "median": 1.63,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.65,
+            "median": 0.69,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "90631",
+        "name": "Wooper",
+        "set": "Neo Discovery",
+        "variant": "Unlimited",
+        "number": "71",
+        "url": "https://app.getcollectr.com/?query=Wooper%2071",
+        "market": 2.82,
+        "previous": 2.8,
+        "change": 0.02,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 115
+    },
+    "charmander-t9ivk": {
+      "name": "Charmander",
+      "number": "46/102",
+      "tcgplayer": {
+        "productId": 42389,
+        "name": "Charmander",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42389",
+        "market": 2.75,
+        "low": 0.05,
+        "median": 3.02,
+        "conditions": {
+          "LP": {
+            "low": 2,
+            "median": 2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.19,
+            "median": 0.2,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42389",
+        "name": "Charmander",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "46",
+        "url": "https://app.getcollectr.com/?query=Charmander%2046",
+        "market": 2.52,
+        "previous": 2.72,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 116
+    },
+    "mankey-nxk7d": {
+      "name": "Mankey",
+      "number": "55/64",
+      "tcgplayer": {
+        "productId": 45158,
+        "name": "Mankey",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45158",
+        "market": 2.26,
+        "low": 0.06,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45158",
+        "name": "Mankey",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "55",
+        "url": "https://app.getcollectr.com/?query=Mankey%2055",
+        "market": 0.4,
+        "previous": 0.41,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 118
+    },
+    "electrike-euurx": {
+      "name": "Electrike",
+      "number": "1/10",
+      "tcgplayer": {
+        "productId": 85131,
+        "name": "Electrike",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/85131",
+        "market": 0.3,
+        "low": 0.01,
+        "median": 0.31,
+        "conditions": {
+          "MP": {
+            "low": 0.05,
+            "median": 0.08,
+            "listings": 2
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85131",
+        "name": "Electrike",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "1",
+        "url": "https://app.getcollectr.com/?query=Electrike%201",
+        "market": 0.3,
+        "previous": 0.28,
+        "change": 0.02,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 117
+    },
+    "electrike-er8nw": {
+      "name": "Electrike",
+      "number": "1/10",
+      "tcgplayer": {
+        "productId": 85131,
+        "name": "Electrike",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/85131",
+        "market": 0.3,
+        "low": 0.01,
+        "median": 0.31,
+        "conditions": {
+          "MP": {
+            "low": 0.05,
+            "median": 0.08,
+            "listings": 2
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85131",
+        "name": "Electrike",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "1",
+        "url": "https://app.getcollectr.com/?query=Electrike%201",
+        "market": 0.3,
+        "previous": 0.28,
+        "change": 0.02,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 148
+    },
+    "weedle-wej7m": {
+      "name": "Weedle",
+      "number": "69/102",
+      "tcgplayer": {
+        "productId": 42414,
+        "name": "Weedle",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42414",
+        "market": 0.67,
+        "low": 0.1,
+        "median": 0.7,
+        "conditions": {
+          "HP": {
+            "low": 0.11,
+            "median": 0.16,
+            "listings": 2
+          },
+          "DMG": {
+            "low": 0.15,
+            "median": 0.15,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42414",
+        "name": "Weedle",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "69",
+        "url": "https://app.getcollectr.com/?query=Weedle%2069",
+        "market": 0.7,
+        "previous": 0.57,
+        "change": 0.13,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 119
+    },
+    "koga-s-koffing-japanese-bvxsh": {
+      "name": "Koga's Koffing - Japanese",
+      "number": "",
+      "tcgplayer": {
+        "productId": 86511,
+        "name": "Koga's Koffing (48)",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86511",
+        "market": 8.01,
+        "low": 0.25,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2.11,
+            "median": 2.11,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.55,
+            "median": 0.56,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 65,
+          "nameSim": 1,
+          "numberMatch": false
+        }
+      },
+      "collectr": {
+        "productId": "10001778",
+        "name": "Koga's Koffing (JP)",
+        "set": "Gym Challenge (Japanese)",
+        "variant": "Normal",
+        "number": "109",
+        "url": "https://app.getcollectr.com/?query=Koga's%20Koffing%20(JP)%20109",
+        "market": 2.62,
+        "previous": 2.62,
+        "change": null,
+        "matched": {
+          "score": 96,
+          "nameSim": 1,
+          "numberMatch": false
+        }
+      },
+      "cardNo": 120
+    },
+    "taillow-fbkg9": {
+      "name": "Taillow",
+      "number": "80/107",
+      "tcgplayer": {
+        "productId": 89732,
+        "name": "Taillow",
+        "set": "EX Deoxys",
+        "url": "https://www.tcgplayer.com/product/89732",
+        "market": 0.37,
+        "low": 0.08,
+        "median": 0.37,
+        "conditions": {
+          "NM": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.15,
+            "median": 0.15,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "89732",
+        "name": "Taillow",
+        "set": "EX Deoxys",
+        "variant": "Normal",
+        "number": "80",
+        "url": "https://app.getcollectr.com/?query=Taillow%2080",
+        "market": 0.37,
+        "previous": 0.36,
+        "change": 0.01,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 123
+    },
+    "nidoran-french-2uyne": {
+      "name": "Nidoran♀ - French",
+      "number": "57/64",
+      "tcgplayer": {
+        "productId": 45160,
+        "name": "Nidoran F",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45160",
+        "market": 1.97,
+        "low": 0.01,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.05,
+            "median": 0.05,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45160",
+        "name": "Nidoran F",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "57",
+        "url": "https://app.getcollectr.com/?query=Nidoran%20F%2057",
+        "market": 0.34,
+        "previous": 0.4,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 121
+    },
+    "magnemite-0u64o": {
+      "name": "Magnemite",
+      "number": "4/10",
+      "tcgplayer": {
+        "productId": 87076,
+        "name": "Magnemite",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/87076",
+        "market": 0.54,
+        "low": 0.09,
+        "median": 0.6,
+        "conditions": {
+          "DMG": {
+            "low": 0.21,
+            "median": 0.25,
+            "listings": 2
+          },
+          "MP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87076",
+        "name": "Magnemite",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "4",
+        "url": "https://app.getcollectr.com/?query=Magnemite%204",
+        "market": 0.54,
+        "previous": 0.54,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 122
+    },
+    "magnemite-gtcff": {
+      "name": "Magnemite",
+      "number": "4/10",
+      "tcgplayer": {
+        "productId": 87076,
+        "name": "Magnemite",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/87076",
+        "market": 0.54,
+        "low": 0.09,
+        "median": 0.6,
+        "conditions": {
+          "DMG": {
+            "low": 0.21,
+            "median": 0.25,
+            "listings": 2
+          },
+          "MP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87076",
+        "name": "Magnemite",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "4",
+        "url": "https://app.getcollectr.com/?query=Magnemite%204",
+        "market": 0.54,
+        "previous": 0.54,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 147
+    },
+    "magnemite-gpmrc": {
+      "name": "Magnemite",
+      "number": "4/10",
+      "tcgplayer": {
+        "productId": 87076,
+        "name": "Magnemite",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/87076",
+        "market": 0.54,
+        "low": 0.09,
+        "median": 0.6,
+        "conditions": {
+          "DMG": {
+            "low": 0.21,
+            "median": 0.25,
+            "listings": 2
+          },
+          "MP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87076",
+        "name": "Magnemite",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "4",
+        "url": "https://app.getcollectr.com/?query=Magnemite%204",
+        "market": 0.54,
+        "previous": 0.54,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 150
+    },
+    "dragonite-cvxe7": {
+      "name": "Dragonite",
+      "number": "19/62",
+      "tcgplayer": {
+        "productId": 44427,
+        "name": "Dragonite (19)",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/44427",
+        "market": 113.44,
+        "low": 6,
+        "median": null,
+        "conditions": {
+          "DMG": {
+            "low": 6.96,
+            "median": 7.06,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "44427",
+        "name": "Dragonite (19)",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "19",
+        "url": "https://app.getcollectr.com/?query=Dragonite%20(19)%2019",
+        "market": 37.66,
+        "previous": 38.96,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 124
+    },
+    "wooper-yg7mr": {
+      "name": "Wooper",
+      "number": "82/111",
+      "tcgplayer": {
+        "productId": 90632,
+        "name": "Wooper",
+        "set": "Neo Genesis",
+        "url": "https://www.tcgplayer.com/product/90632",
+        "market": 8.33,
+        "low": 0.2,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 3.25,
+            "median": 3.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.58,
+            "median": 0.6,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "90632",
+        "name": "Wooper",
+        "set": "Neo Genesis",
+        "variant": "1st Edition",
+        "number": "82",
+        "url": "https://app.getcollectr.com/?query=Wooper%2082",
+        "market": 8.33,
+        "previous": 8.46,
+        "change": null,
+        "matched": {
+          "score": 210,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 125
+    },
+    "grumpig-7qxbd": {
+      "name": "Grumpig",
+      "number": "32/107",
+      "tcgplayer": {
+        "productId": 85965,
+        "name": "Grumpig",
+        "set": "EX Deoxys",
+        "url": "https://www.tcgplayer.com/product/85965",
+        "market": 0.48,
+        "low": 0.1,
+        "median": 0.48,
+        "conditions": {
+          "NM": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "MP": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.23,
+            "median": 0.23,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85965",
+        "name": "Grumpig",
+        "set": "EX Deoxys",
+        "variant": "Normal",
+        "number": "32",
+        "url": "https://app.getcollectr.com/?query=Grumpig%2032",
+        "market": 0.48,
+        "previous": 0.48,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 126
+    },
+    "brock-s-sandshrew-bew47": {
+      "name": "Brock's Sandshrew",
+      "number": "71/132",
+      "tcgplayer": {
+        "productId": 83981,
+        "name": "Brock's Sandshrew (71)",
+        "set": "Gym Heroes",
+        "url": "https://www.tcgplayer.com/product/83981",
+        "market": 5.01,
+        "low": 0.14,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 1.25,
+            "median": 1.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.33,
+            "median": 0.34,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "83981",
+        "name": "Brock's Sandshrew (71)",
+        "set": "Gym Heroes",
+        "variant": "Unlimited",
+        "number": "71",
+        "url": "https://app.getcollectr.com/?query=Brock's%20Sandshrew%20(71)%2071",
+        "market": 1.35,
+        "previous": 1.29,
+        "change": 0.06,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 129
+    },
+    "giovanni-s-nidoqueen-n45s7": {
+      "name": "Giovanni's Nidoqueen",
+      "number": "23/132",
+      "tcgplayer": {
+        "productId": 85719,
+        "name": "Giovanni's Nidoqueen",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/85719",
+        "market": 30.8,
+        "low": 3.51,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 15,
+            "median": 15,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 3.51,
+            "median": 4.46,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "85719",
+        "name": "Giovanni's Nidoqueen",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "23",
+        "url": "https://app.getcollectr.com/?query=Giovanni's%20Nidoqueen%2023",
+        "market": 15.71,
+        "previous": 14.91,
+        "change": 0.8,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 128
+    },
+    "cyndaquil-jhfi5": {
+      "name": "Cyndaquil",
+      "number": "56/111",
+      "tcgplayer": {
+        "productId": 84543,
+        "name": "Cyndaquil (56)",
+        "set": "Neo Genesis",
+        "url": "https://www.tcgplayer.com/product/84543",
+        "market": 19.04,
+        "low": 0.25,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 18.27,
+            "median": 18.27,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.27,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "84543",
+        "name": "Cyndaquil (56)",
+        "set": "Neo Genesis",
+        "variant": "Unlimited",
+        "number": "56",
+        "url": "https://app.getcollectr.com/?query=Cyndaquil%20(56)%2056",
+        "market": 1.63,
+        "previous": 1.66,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 130
+    },
+    "bulbasaur-avubh": {
+      "name": "Bulbasaur",
+      "number": "44/102",
+      "tcgplayer": {
+        "productId": 42387,
+        "name": "Bulbasaur",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42387",
+        "market": 4.68,
+        "low": 0.05,
+        "median": 4,
+        "conditions": {
+          "NM": {
+            "low": 5.66,
+            "median": 5.66,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.3,
+            "median": 0.3,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42387",
+        "name": "Bulbasaur",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "44",
+        "url": "https://app.getcollectr.com/?query=Bulbasaur%2044",
+        "market": 3.83,
+        "previous": 7.01,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 131
+    },
+    "brock-s-geodude-p157s": {
+      "name": "Brock's Geodude",
+      "number": "68/132",
+      "tcgplayer": {
+        "productId": 83965,
+        "name": "Brock's Geodude",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/83965",
+        "market": 3.09,
+        "low": 0.2,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 0.85,
+            "median": 0.85,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.32,
+            "median": 0.34,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "83965",
+        "name": "Brock's Geodude",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "68",
+        "url": "https://app.getcollectr.com/?query=Brock's%20Geodude%2068",
+        "market": 1.35,
+        "previous": 1.28,
+        "change": 0.07,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 133
+    },
+    "togepi-e5rtg": {
+      "name": "Togepi",
+      "number": "78/101",
+      "tcgplayer": {
+        "productId": 89932,
+        "name": "Togepi",
+        "set": "EX Hidden Legends",
+        "url": "https://www.tcgplayer.com/product/89932",
+        "market": 3.53,
+        "low": 0.98,
+        "median": 3.88,
+        "conditions": {
+          "DMG": {
+            "low": 1.23,
+            "median": 1.23,
+            "listings": 1
+          },
+          "HP": {
+            "low": 1.28,
+            "median": 1.28,
+            "listings": 1
+          },
+          "MP": {
+            "low": 1.6,
+            "median": 1.6,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": null,
+      "cardNo": 132
+    },
+    "koga-s-koffing-uv4zw": {
+      "name": "Koga's Koffing",
+      "number": "48/132",
+      "tcgplayer": {
+        "productId": 86511,
+        "name": "Koga's Koffing (48)",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86511",
+        "market": 8.01,
+        "low": 0.25,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2.11,
+            "median": 2.11,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.55,
+            "median": 0.56,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86511",
+        "name": "Koga's Koffing (48)",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "48",
+        "url": "https://app.getcollectr.com/?query=Koga's%20Koffing%20(48)%2048",
+        "market": 2.07,
+        "previous": 2.04,
+        "change": 0.03,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 134
+    },
+    "koga-s-tangela-ei83r": {
+      "name": "Koga's Tangela",
+      "number": "81/132",
+      "tcgplayer": {
+        "productId": 86518,
+        "name": "Koga's Tangela",
+        "set": "Gym Challenge",
+        "url": "https://www.tcgplayer.com/product/86518",
+        "market": 5.71,
+        "low": 0.15,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2,
+            "median": 2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.4,
+            "median": 0.45,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86518",
+        "name": "Koga's Tangela",
+        "set": "Gym Challenge",
+        "variant": "Unlimited",
+        "number": "81",
+        "url": "https://app.getcollectr.com/?query=Koga's%20Tangela%2081",
+        "market": 1.79,
+        "previous": 1.78,
+        "change": 0.01,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 135
+    },
+    "eevee-3k244": {
+      "name": "Eevee",
+      "number": "51/64",
+      "tcgplayer": {
+        "productId": 45154,
+        "name": "Eevee",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45154",
+        "market": 15.99,
+        "low": 0.14,
+        "median": null,
+        "conditions": {
+          "LP": {
+            "low": 9,
+            "median": 9,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.14,
+            "median": 0.2,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 1,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45154",
+        "name": "Eevee",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "51",
+        "url": "https://app.getcollectr.com/?query=Eevee%2051",
+        "market": 3.27,
+        "previous": 2.25,
+        "change": 1.02,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 138
+    },
+    "snow-cloud-castform-9pm28": {
+      "name": "Snow-cloud Castform",
+      "number": "25/101",
+      "tcgplayer": {
+        "productId": 89408,
+        "name": "Snow-cloud Castform",
+        "set": "EX Hidden Legends",
+        "url": "https://www.tcgplayer.com/product/89408",
+        "market": 11.08,
+        "low": 2.77,
+        "median": 13.72,
+        "conditions": {
+          "DMG": {
+            "low": 2.77,
+            "median": 2.77,
+            "listings": 1
+          },
+          "LP": {
+            "low": 5.12,
+            "median": 5.35,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": null,
+      "cardNo": 137
+    },
+    "spearow-m1zl3": {
+      "name": "Spearow",
+      "number": "62/64",
+      "tcgplayer": {
+        "productId": 45165,
+        "name": "Spearow",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45165",
+        "market": 1.85,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45165",
+        "name": "Spearow",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "62",
+        "url": "https://app.getcollectr.com/?query=Spearow%2062",
+        "market": 0.37,
+        "previous": 0.39,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 139
+    },
+    "pikachu-19bm9": {
+      "name": "Pikachu",
+      "number": "86/110",
+      "tcgplayer": {
+        "productId": 88075,
+        "name": "Pikachu",
+        "set": "Legendary Collection",
+        "url": "https://www.tcgplayer.com/product/88075",
+        "market": 7.29,
+        "low": 0.75,
+        "median": 13.15,
+        "conditions": {
+          "NM": {
+            "low": 94.23,
+            "median": 94.23,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.81,
+            "median": 0.82,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "88075",
+        "name": "Pikachu",
+        "set": "Legendary Collection",
+        "variant": "Normal",
+        "number": "86",
+        "url": "https://app.getcollectr.com/?query=Pikachu%2086",
+        "market": 7.29,
+        "previous": 7.29,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 136
+    },
+    "rhyhorn-french-61cwh": {
+      "name": "Rhyhorn - French",
+      "number": "61/64",
+      "tcgplayer": {
+        "productId": 45164,
+        "name": "Rhyhorn",
+        "set": "Jungle",
+        "url": "https://www.tcgplayer.com/product/45164",
+        "market": 2.52,
+        "low": 0.05,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "LP": {
+            "low": 0.07,
+            "median": 0.07,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "45164",
+        "name": "Rhyhorn",
+        "set": "Jungle",
+        "variant": "Unlimited",
+        "number": "61",
+        "url": "https://app.getcollectr.com/?query=Rhyhorn%2061",
+        "market": 0.41,
+        "previous": 0.46,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 141
+    },
+    "machoke-3xrdk": {
+      "name": "Machoke",
+      "number": "34/102",
+      "tcgplayer": {
+        "productId": 42376,
+        "name": "Machoke",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42376",
+        "market": 0.91,
+        "low": 0.05,
+        "median": 1.11,
+        "conditions": {
+          "DMG": {
+            "low": 0.1,
+            "median": 0.1,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42376",
+        "name": "Machoke",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "34",
+        "url": "https://app.getcollectr.com/?query=Machoke%2034",
+        "market": 0.91,
+        "previous": 1.26,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 142
+    },
+    "hoppip-q6alf": {
+      "name": "Hoppip",
+      "number": "55/75",
+      "tcgplayer": {
+        "productId": 86176,
+        "name": "Hoppip",
+        "set": "Neo Discovery",
+        "url": "https://www.tcgplayer.com/product/86176",
+        "market": 2.8,
+        "low": 0.15,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 0.55,
+            "median": 0.55,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.23,
+            "median": 0.23,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "86176",
+        "name": "Hoppip",
+        "set": "Neo Discovery",
+        "variant": "Unlimited",
+        "number": "55",
+        "url": "https://app.getcollectr.com/?query=Hoppip%2055",
+        "market": 0.58,
+        "previous": 0.56,
+        "change": 0.02,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 143
+    },
+    "grapploct-egjzl": {
+      "name": "Grapploct",
+      "number": "101/185",
+      "tcgplayer": {
+        "productId": 226553,
+        "name": "Grapploct",
+        "set": "SWSH04: Vivid Voltage",
+        "url": "https://www.tcgplayer.com/product/226553",
+        "market": 0.17,
+        "low": 0.01,
+        "median": 0.2,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "NM": {
+            "low": 0.05,
+            "median": 0.07,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "226553",
+        "name": "Grapploct",
+        "set": "Vivid Voltage",
+        "variant": "Normal",
+        "number": "101/185",
+        "url": "https://app.getcollectr.com/?query=Grapploct%20101%2F185",
+        "market": 0.17,
+        "previous": 0.16,
+        "change": 0.01,
+        "matched": {
+          "score": 196,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 144
+    },
+    "kabuto-fgt4t": {
+      "name": "Kabuto",
+      "number": "50/62",
+      "tcgplayer": {
+        "productId": 44452,
+        "name": "Kabuto",
+        "set": "Fossil",
+        "url": "https://www.tcgplayer.com/product/44452",
+        "market": 17.45,
+        "low": 0.08,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 1.01,
+            "median": 1.01,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.15,
+            "median": 0.15,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "44452",
+        "name": "Kabuto",
+        "set": "Fossil",
+        "variant": "Unlimited",
+        "number": "50",
+        "url": "https://app.getcollectr.com/?query=Kabuto%2050",
+        "market": 1.77,
+        "previous": 2.12,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 145
+    },
+    "lanturn-ia0k5": {
+      "name": "Lanturn",
+      "number": "28/95",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 146
+    },
+    "magneton-9q56x": {
+      "name": "Magneton",
+      "number": "5/10",
+      "tcgplayer": {
+        "productId": 87103,
+        "name": "Magneton",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/87103",
+        "market": 0.41,
+        "low": 0.1,
+        "median": 0.5,
+        "conditions": {
+          "MP": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.22,
+            "median": 0.22,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87103",
+        "name": "Magneton",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "5",
+        "url": "https://app.getcollectr.com/?query=Magneton%205",
+        "market": 0.41,
+        "previous": 0.4,
+        "change": 0.01,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 149
+    },
+    "electabuzz-myxrv": {
+      "name": "Electabuzz",
+      "number": "24/130",
+      "tcgplayer": {
+        "productId": 42469,
+        "name": "Electabuzz",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42469",
+        "market": 3.96,
+        "low": 0.5,
+        "median": 4.24,
+        "conditions": {
+          "DMG": {
+            "low": 0.61,
+            "median": 0.7,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42469",
+        "name": "Electabuzz",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "24",
+        "url": "https://app.getcollectr.com/?query=Electabuzz%2024",
+        "market": 3.99,
+        "previous": 3.92,
+        "change": 0.07,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 151
+    },
+    "team-aqua-a-chinchou-qmg6x": {
+      "name": "Team Aqua'a Chinchou",
+      "number": "49/95",
+      "tcgplayer": {
+        "productId": 89779,
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "url": "https://www.tcgplayer.com/product/89779",
+        "market": 0.45,
+        "low": 0.01,
+        "median": 0.49,
+        "conditions": {
+          "HP": {
+            "low": 0.18,
+            "median": 0.22,
+            "listings": 2
+          },
+          "MP": {
+            "low": 0.21,
+            "median": 0.21,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 162,
+          "nameSim": 0.95,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "89779",
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "variant": "Normal",
+        "number": "49",
+        "url": "https://app.getcollectr.com/?query=Team%20Aqua's%20Chinchou%2049",
+        "market": 0.45,
+        "previous": 0.45,
+        "change": null,
+        "matched": {
+          "score": 190,
+          "nameSim": 0.95,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 152
+    },
+    "team-aqua-a-chinchou-l7hes": {
+      "name": "Team Aqua'a Chinchou",
+      "number": "49/95",
+      "tcgplayer": {
+        "productId": 89779,
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "url": "https://www.tcgplayer.com/product/89779",
+        "market": 0.45,
+        "low": 0.01,
+        "median": 0.49,
+        "conditions": {
+          "HP": {
+            "low": 0.18,
+            "median": 0.22,
+            "listings": 2
+          },
+          "MP": {
+            "low": 0.21,
+            "median": 0.21,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 162,
+          "nameSim": 0.95,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "89779",
+        "name": "Team Aqua's Chinchou",
+        "set": "EX Team Magma vs Team Aqua",
+        "variant": "Normal",
+        "number": "49",
+        "url": "https://app.getcollectr.com/?query=Team%20Aqua's%20Chinchou%2049",
+        "market": 0.45,
+        "previous": 0.45,
+        "change": null,
+        "matched": {
+          "score": 190,
+          "nameSim": 0.95,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 153
+    },
+    "mareep-7d9o5": {
+      "name": "Mareep",
+      "number": "58/75",
+      "tcgplayer": {
+        "productId": 87192,
+        "name": "Mareep",
+        "set": "Neo Discovery",
+        "url": "https://www.tcgplayer.com/product/87192",
+        "market": 4.79,
+        "low": 0.18,
+        "median": null,
+        "conditions": {
+          "NM": {
+            "low": 2.84,
+            "median": 2.84,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.33,
+            "median": 0.35,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87192",
+        "name": "Mareep",
+        "set": "Neo Discovery",
+        "variant": "Unlimited",
+        "number": "58",
+        "url": "https://app.getcollectr.com/?query=Mareep%2058",
+        "market": 1.36,
+        "previous": 1.43,
+        "change": null,
+        "matched": {
+          "score": 201,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 154
+    },
+    "zigzagoon-f8p18": {
+      "name": "Zigzagoon",
+      "number": "7/10",
+      "tcgplayer": {
+        "productId": 90746,
+        "name": "Zigzagoon",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "url": "https://www.tcgplayer.com/product/90746",
+        "market": 0.45,
+        "low": 0.05,
+        "median": 0.47,
+        "conditions": {
+          "HP": {
+            "low": 0.11,
+            "median": 0.15,
+            "listings": 2
+          },
+          "DMG": {
+            "low": 0.14,
+            "median": 0.14,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "90746",
+        "name": "Zigzagoon",
+        "set": "EX Trainer Kit 1: Latias & Latios",
+        "variant": "Normal",
+        "number": "7",
+        "url": "https://app.getcollectr.com/?query=Zigzagoon%207",
+        "market": 0.45,
+        "previous": 0.45,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 156
+    },
+    "manectric-l7iiy": {
+      "name": "Manectric",
+      "number": "38/107",
+      "tcgplayer": {
+        "productId": 87155,
+        "name": "Manectric",
+        "set": "EX Deoxys",
+        "url": "https://www.tcgplayer.com/product/87155",
+        "market": 1.33,
+        "low": 0.2,
+        "median": 1.39,
+        "conditions": {
+          "LP": {
+            "low": 0.66,
+            "median": 0.66,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "87155",
+        "name": "Manectric",
+        "set": "EX Deoxys",
+        "variant": "Normal",
+        "number": "38",
+        "url": "https://app.getcollectr.com/?query=Manectric%2038",
+        "market": 1.33,
+        "previous": 1.36,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 155
+    },
+    "rattata-cqrae": {
+      "name": "Rattata",
+      "number": "89/130",
+      "tcgplayer": {
+        "productId": 42540,
+        "name": "Rattata",
+        "set": "Base Set 2",
+        "url": "https://www.tcgplayer.com/product/42540",
+        "market": 0.63,
+        "low": 0.05,
+        "median": 0.71,
+        "conditions": {
+          "NM": {
+            "low": 0.62,
+            "median": 0.62,
+            "listings": 1
+          },
+          "HP": {
+            "low": 0.2,
+            "median": 0.2,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.22,
+            "median": 0.22,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42540",
+        "name": "Rattata",
+        "set": "Base Set 2",
+        "variant": "Normal",
+        "number": "89",
+        "url": "https://app.getcollectr.com/?query=Rattata%2089",
+        "market": 0.62,
+        "previous": 0.69,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 157
+    },
+    "loudred-wud85": {
+      "name": "Loudred",
+      "number": "136/185",
+      "tcgplayer": {
+        "productId": 226592,
+        "name": "Loudred",
+        "set": "SWSH04: Vivid Voltage",
+        "url": "https://www.tcgplayer.com/product/226592",
+        "market": 0.12,
+        "low": 0.01,
+        "median": 0.19,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "NM": {
+            "low": 0.03,
+            "median": 0.03,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "226592",
+        "name": "Loudred",
+        "set": "Vivid Voltage",
+        "variant": "Normal",
+        "number": "136/185",
+        "url": "https://app.getcollectr.com/?query=Loudred%20136%2F185",
+        "market": 0.12,
+        "previous": 0.11,
+        "change": 0.01,
+        "matched": {
+          "score": 196,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 158
+    },
+    "rowlet-fa720": {
+      "name": "Rowlet",
+      "number": "020/189",
+      "tcgplayer": null,
+      "collectr": null,
+      "cardNo": 159
+    },
+    "wingull-9h0fy": {
+      "name": "Wingull",
+      "number": "77/109",
+      "tcgplayer": {
+        "productId": 90605,
+        "name": "Wingull",
+        "set": "EX Ruby and Sapphire",
+        "url": "https://www.tcgplayer.com/product/90605",
+        "market": 0.5,
+        "low": 0.12,
+        "median": 0.6,
+        "conditions": {
+          "HP": {
+            "low": 0.15,
+            "median": 0.15,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.19,
+            "median": 0.23,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "90605",
+        "name": "Wingull",
+        "set": "EX Ruby & Sapphire",
+        "variant": "Normal",
+        "number": "77",
+        "url": "https://app.getcollectr.com/?query=Wingull%2077",
+        "market": 0.5,
+        "previous": 0.51,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 160
+    },
+    "koffing-yq9f6": {
+      "name": "Koffing",
+      "number": "51/102",
+      "tcgplayer": {
+        "productId": 42395,
+        "name": "Koffing",
+        "set": "Base Set",
+        "url": "https://www.tcgplayer.com/product/42395",
+        "market": 0.61,
+        "low": 0.09,
+        "median": 0.82,
+        "conditions": {
+          "LP": {
+            "low": 0.4,
+            "median": 0.4,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.09,
+            "median": 0.14,
+            "listings": 2
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "42395",
+        "name": "Koffing",
+        "set": "Base Set (Unlimited)",
+        "variant": "Normal",
+        "number": "51",
+        "url": "https://app.getcollectr.com/?query=Koffing%2051",
+        "market": 0.61,
+        "previous": 0.86,
+        "change": null,
+        "matched": {
+          "score": 193,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 161
+    },
+    "mawile-5j0wf": {
+      "name": "Mawile",
+      "number": "032/088",
+      "tcgplayer": {
+        "productId": 684416,
+        "name": "Mawile",
+        "set": "ME03: Perfect Order",
+        "url": "https://www.tcgplayer.com/product/684416",
+        "market": 0.15,
+        "low": 0.01,
+        "median": 0.15,
+        "conditions": {
+          "NM": {
+            "low": 0.04,
+            "median": 0.04,
+            "listings": 3
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "684416",
+        "name": "Mawile",
+        "set": "Perfect Order",
+        "variant": "Normal",
+        "number": "032/088",
+        "url": "https://app.getcollectr.com/?query=Mawile%20032%2F088",
+        "market": 0.13,
+        "previous": 0.06,
+        "change": 0.07,
+        "matched": {
+          "score": 196,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 162
+    },
+    "fennekin-aw3is": {
+      "name": "Fennekin",
+      "number": "14/25",
+      "tcgplayer": {
+        "productId": 232329,
+        "name": "Fennekin - 14/25",
+        "set": "McDonald's 25th Anniversary Promos",
+        "url": "https://www.tcgplayer.com/product/232329",
+        "market": 0.36,
+        "low": 0.19,
+        "median": 0.4,
+        "conditions": {
+          "HP": {
+            "low": 0.23,
+            "median": 0.23,
+            "listings": 1
+          },
+          "NM": {
+            "low": 0.23,
+            "median": 0.23,
+            "listings": 1
+          },
+          "DMG": {
+            "low": 0.25,
+            "median": 0.25,
+            "listings": 1
+          }
+        },
+        "firstEditionListings": 0,
+        "matched": {
+          "score": 153,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "232329",
+        "name": "Fennekin",
+        "set": "McDonald's 25th Anniversary Promos",
+        "variant": "Normal",
+        "number": "14/25",
+        "url": "https://app.getcollectr.com/?query=Fennekin%2014%2F25",
+        "market": 0.36,
+        "previous": 0.33,
+        "change": 0.03,
+        "matched": {
+          "score": 184,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 163
+    }
+  }
+}
