@@ -47,6 +47,22 @@
       "added": "2026-12-16T05:53:35.211Z",
       "cardNo": 4,
       "back": "images/cards/lucario-3n9yd-back-mxppsyph.jpg"
+    },
+    {
+      "id": "pikachu-movie-promo-xijs4",
+      "name": "Pikachu (Movie Promo)",
+      "set": "WoTC Promo",
+      "number": "04/53",
+      "variant": "Normal",
+      "rarity": "promo",
+      "condition": "NM",
+      "firstEdition": false,
+      "notes": "",
+      "front": "images/cards/pikachu-movie-promo-xijs4-front-mxpq1iwr.jpg",
+      "thumb": "images/cards/pikachu-movie-promo-xijs4-thumb-mxpq1iwr.jpg",
+      "added": "2026-12-16T06:00:22.776Z",
+      "cardNo": 5,
+      "back": "images/cards/pikachu-movie-promo-xijs4-back-mxpq1p63.jpg"
     }
   ]
 }
