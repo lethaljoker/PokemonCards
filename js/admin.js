@@ -901,6 +901,7 @@ const liveScan = {
   step: 'number', numberMisses: 0, numberStable: 0, lastNumberSig: '',
   lastSig: '', matchedSig: '', stable: 0, lastMatchAt: 0,
   matching: false, numberPopTimer: null, focusTimer: null, statusTimer: null,
+  focusPoi: false,
 };
 
 function liveStopStream() {
@@ -927,6 +928,7 @@ function liveReset() {
 }
 function stopLiveScanner() {
   liveScan.open = false;
+  liveScan.focusPoi = false;
   liveReset();
   liveStopStream();
   $('liveScanner').hidden = true;
@@ -962,9 +964,10 @@ function liveRender() {
   const first = m.matched ? !!m.firstEdition : !!r.firstEdition;
   const stepCard = liveScan.step === 'card';
   $('liveScanner').classList.toggle('step-card', stepCard);
-  $('liveGuide').textContent = stepCard
-    ? 'Hold the whole card inside the frame · tap to focus'
-    : 'Point at the card number first · tap to focus';
+  const focusHint = liveScan.focusPoi ? 'tap to focus where you tap' : 'tap to refocus at center';
+  $('liveGuide').textContent = (stepCard
+    ? 'Hold the whole card inside the frame'
+    : 'Point at the card number first') + ' · ' + focusHint;
   $('liveValues').innerHTML = `<div class="live-grid">
     ${liveField('Name', name, !!(m.matched && name))}
     ${liveField('Number', number, !!number)}
@@ -1037,8 +1040,37 @@ async function liveConfigureFocus(track, mode) {
   } catch { return false; }
 }
 
-// Tap the camera preview to refocus. Android Chrome/WebView supports
-// single-shot refocus (focusMode); pointsOfInterest is used when supported.
+// What focus controls does this camera track offer?
+function liveFocusInfo(track) {
+  const caps = track && typeof track.getCapabilities === 'function' ? track.getCapabilities() : null;
+  const modes = caps && Array.isArray(caps.focusMode) ? caps.focusMode : [];
+  return {
+    canApply: !!(track && typeof track.applyConstraints === 'function'),
+    poi: !!(caps && 'pointsOfInterest' in caps),
+    single: !modes.length || modes.includes('single-shot'),
+    continuous: !modes.length || modes.includes('continuous'),
+  };
+}
+
+// Convert a tap on screen to the full video-frame point (the video is cropped
+// to fit the screen, and pointsOfInterest uses uncropped video coordinates).
+function liveFocusPoint(video, clientX, clientY) {
+  if (!video) return null;
+  const vr = video.getBoundingClientRect();
+  const vw = video.videoWidth, vh = video.videoHeight;
+  if (!vr.width || !vr.height || !vw || !vh) return null;
+  const scale = Math.max(vr.width / vw, vr.height / vh);
+  const viewW = vr.width / scale, viewH = vr.height / scale;
+  const offX = (vw - viewW) / 2, offY = (vh - viewH) / 2;
+  const x = (offX + (clientX - vr.left) / scale) / vw;
+  const y = (offY + (clientY - vr.top) / scale) / vh;
+  return { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
+}
+
+// Tap the camera preview to refocus. On iPhone/Safari (pointsOfInterest
+// supported) the focus point is the tap spot. Android Chrome/WebView does not
+// support pointsOfInterest, so the camera only refocuses on its center area:
+// the marker is shown at the center and the message says so.
 async function liveTapFocus(e) {
   const track = liveScan.stream && liveScan.stream.getVideoTracks
     ? liveScan.stream.getVideoTracks()[0]
@@ -1046,31 +1078,40 @@ async function liveTapFocus(e) {
   if (!track) return;
   const stage = $('liveStage'), ring = $('liveFocusRing');
   const sr = stage.getBoundingClientRect();
-  const left = Math.max(18, Math.min(sr.width - 18, e.clientX - sr.left));
-  const top = Math.max(18, Math.min(sr.height - 18, e.clientY - sr.top));
+  const focus = liveFocusInfo(track);
+  const atTap = focus.poi;
+  const left = atTap
+    ? Math.max(18, Math.min(sr.width - 18, e.clientX - sr.left))
+    : sr.width / 2;
+  const top = atTap
+    ? Math.max(18, Math.min(sr.height - 18, e.clientY - sr.top))
+    : sr.height / 2;
   ring.style.left = left + 'px';
   ring.style.top = top + 'px';
   ring.hidden = false;
+  clearTimeout(liveScan.focusTimer);
   clearTimeout(liveScan.statusTimer);
-  liveScan.statusTimer = setTimeout(() => { ring.hidden = true; }, 750);
+  liveScan.statusTimer = setTimeout(() => { ring.hidden = true; }, 900);
 
-  const caps = typeof track.getCapabilities === 'function' ? track.getCapabilities() : {};
-  const modes = caps && Array.isArray(caps.focusMode) ? caps.focusMode : [];
-  const canSingle = !modes.length || modes.includes('single-shot');
-  const canContinuous = !modes.length || modes.includes('continuous');
-  if (!canSingle && !canContinuous) return;
-  if (!liveScan.paused) liveSetStatus('Focusing…');
+  const canRefocus = focus.canApply && (focus.single || focus.continuous);
+  if (!canRefocus) {
+    if (!liveScan.paused) liveSetStatus('This camera does not support refocusing');
+    liveScan.statusTimer = setTimeout(() => {
+      ring.hidden = true;
+      liveIdleStatus();
+    }, 1400);
+    return;
+  }
+  if (!liveScan.paused) liveSetStatus(atTap ? 'Focusing here…' : 'Refocusing at the center…');
   try {
-    if (canSingle) {
+    if (focus.single) {
       const constraint = { focusMode: 'single-shot' };
-      if (caps && ('pointsOfInterest' in caps)) {
-        const vr = $('liveVideo').getBoundingClientRect();
-        const nx = Math.max(0, Math.min(1, (e.clientX - vr.left) / vr.width));
-        const ny = Math.max(0, Math.min(1, (e.clientY - vr.top) / vr.height));
-        constraint.pointsOfInterest = [{ x: nx, y: ny }];
+      if (atTap) {
+        const pt = liveFocusPoint($('liveVideo'), e.clientX, e.clientY);
+        if (pt) constraint.pointsOfInterest = [pt];
       }
       await track.applyConstraints({ advanced: [constraint] });
-      if (canContinuous) {
+      if (focus.continuous) {
         clearTimeout(liveScan.focusTimer);
         liveScan.focusTimer = setTimeout(() => {
           if (liveScan.stream && liveScan.stream.getVideoTracks
@@ -1079,11 +1120,11 @@ async function liveTapFocus(e) {
           }
         }, 1200);
       }
-    } else if (canContinuous) {
+    } else if (focus.continuous) {
       await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
     }
   } catch {
-    if (canContinuous) {
+    if (focus.continuous) {
       try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch { /* ignore */ }
     }
   }
@@ -1092,7 +1133,7 @@ async function liveTapFocus(e) {
     liveScan.statusTimer = setTimeout(() => {
       ring.hidden = true;
       liveIdleStatus();
-    }, 1000);
+    }, 1100);
   }
 }
 
@@ -1273,6 +1314,7 @@ async function openLiveScanner() {
     if (!liveScan.open) { stream.getTracks().forEach(t => t.stop()); return; }
     liveScan.stream = stream;
     const track = stream.getVideoTracks && stream.getVideoTracks()[0];
+    liveScan.focusPoi = liveFocusInfo(track).poi;
     liveConfigureFocus(track, 'continuous');
     const video = $('liveVideo');
     video.srcObject = stream;

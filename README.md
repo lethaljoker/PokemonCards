@@ -14,7 +14,7 @@ A phone-friendly website for browsing my Pokémon card collection, with card val
 - **Prices from TCGplayer and Collectr** on every card: market price, TCGplayer lowest listings by condition, links to both sites, and collection value totals. Sort the gallery by value.
 - **Card condition** (Near Mint, Lightly Played, Moderately Played, Heavily Played, Damaged) is saved with each card and shown in the gallery and viewer.
 - **Add cards from a phone or PC:**
-  - **🎯 Point & scan** → opens the live rear camera with a card frame. It reads the **card number first** from the bottom corners, pops the number on screen quickly, then reads the whole card. **Auto-match** uses that number to fill in the **number**, **variant** (Holofoil, Reverse Holofoil, 1st Edition Holofoil, …), **set**, **rarity symbol** and **1st Edition** automatically. Tap the camera preview to refocus. From the name alone, Auto-match only picks a number or variant when the match is unique; otherwise it asks you to enter the number or pick a variant. It freezes on a match and offers **Use this card**.
+  - **🎯 Point & scan** → opens the live rear camera with a card frame. It reads the **card number first** from the bottom corners, pops the number on screen quickly, then reads the whole card. **Auto-match** uses that number to fill in the **number**, **variant** (Holofoil, Reverse Holofoil, 1st Edition Holofoil, …), **set**, **rarity symbol** and **1st Edition** automatically. Tap the camera preview to refocus: on iPhone/Safari it focuses at the tapped spot; on Android Chrome/WebView it refocuses at the center of the frame and the marker shows that center. From the name alone, Auto-match only picks a number or variant when the match is unique; otherwise it asks you to enter the number or pick a variant. It freezes on a match and offers **Use this card**.
   - **📷 Take a photo** → photo fallback when live camera is not available.
   - **Card numbers** always use a slash where it belongs: `051/111`, `TG01/TG30`, `B/RGB`. Letters (`SH5`), single numbers (`5`), and letters with numbers (`SWSH262`) all work. Typing spaces or dashes (`51 111`, `4-102`) becomes a slash; a single number like `5` gets its set total from Auto-match (`5/127`). Typing a number runs Auto-match and the number leads the match, even if the name is wrong or blank.
   - **✨ Auto-match** can be run again after editing the name, number, set or variant. The variant dropdown lists the printings that exist for that card and set.
@@ -41,7 +41,7 @@ A phone-friendly website for browsing my Pokémon card collection, with card val
 3. Open the app → **Settings** → paste the GitHub token → **Save & test**.
 4. Future updates happen inside the app: **Settings → App update → Check for update → Update app**. The app downloads `apk/PokemonCardsScanner.apk` from this repo, checks `apk/version.json`, and opens Android's installer. Allow **Install unknown apps** for the app once if Android asks. The first build with this updater is version `1.1.0` (build 2), so install that APK once; after that, updates are in-app.
 5. **Add cards** tab:
-   - **🎯 Point & scan** → hold the card inside the frame. The card number pops up first, then the whole card is read and **Auto-match** fills the details. Tap the preview to refocus. Check the name, number, variant, set, symbol and 1st Edition, then tap **Use this card**.
+   - **🎯 Point & scan** → hold the card inside the frame. The card number pops up first, then the whole card is read and **Auto-match** fills the details. Tap the preview to refocus (at the center on Android; the marker shows the center). Check the name, number, variant, set, symbol and 1st Edition, then tap **Use this card**.
    - **📷 Take a photo** → photo fallback if you prefer not to use the live camera.
    - **📷 Back** → take a photo of the card back.
    - Choose the **condition**.
@@ -52,15 +52,15 @@ A phone-friendly website for browsing my Pokémon card collection, with card val
 The app is a [Capacitor](https://capacitorjs.com/) wrapper around the website in this repo.
 ```bash
 npm install          # once
-npm run sync:android # copy website files into the app
-npm run apk          # builds android/app/build/outputs/apk/debug/app-debug.apk
+npm run apk          # bump version, sync web files, build APK, copy APK and update apk/version.json
 ```
-Needs JDK 21 and Android SDK platform 36. You can also run the **Build Android APK** workflow on GitHub and download the artifact.
+`npm run apk` does the full release step for in-app updates:
+1. `scripts/bump-apk-version.mjs` raises `versionCode` by 1 and the patch `versionName` (for example `1.1.0` → `1.1.1`) in `android/app/build.gradle` and `package.json`.
+2. `npm run sync:android` copies the website files into the app.
+3. Gradle builds `android/app/build/outputs/apk/debug/app-debug.apk`.
+4. `scripts/sync-apk.mjs` copies the APK to `apk/PokemonCardsScanner.apk` and rewrites `apk/version.json` with the same `versionCode`, `versionName`, `size`, `sha256` and time. It stops if `versionCode` did not go up, so the app always sees the update.
 
-When you publish a new app build for in-app updates:
-1. Raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
-2. Copy the built APK to `apk/PokemonCardsScanner.apk`.
-3. Update `apk/version.json` with the same `versionCode`, `versionName`, `size` (bytes) and `sha256` of the APK. The app uses these values to check the update and verify the download.
+Needs JDK 21 and Android SDK platform 36. Commit the changed `build.gradle`, `package.json`, `apk/PokemonCardsScanner.apk` and `apk/version.json` after the build. You can also run the **Build Android APK** workflow on GitHub and download the artifact.
 
 ## How prices work
 - `scripts/update-prices.mjs` looks up every card by name and number:
