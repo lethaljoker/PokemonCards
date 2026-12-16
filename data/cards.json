@@ -46,6 +46,22 @@
       "added": "2026-12-16T05:49:02.351Z",
       "cardNo": 3,
       "back": "images/cards/absol-jtmdm-back-mxppnb49.jpg"
+    },
+    {
+      "id": "lucario-3n9yd",
+      "name": "Lucario",
+      "set": "McDonald's Promos 2026",
+      "number": "006/015",
+      "variant": "Holofoil",
+      "rarity": "promo",
+      "condition": "NM",
+      "firstEdition": false,
+      "notes": "",
+      "front": "images/cards/lucario-3n9yd-front-mxppssfh.jpg",
+      "thumb": "images/cards/lucario-3n9yd-thumb-mxppssfh.jpg",
+      "added": "2026-12-16T05:53:35.211Z",
+      "cardNo": 4,
+      "back": "images/cards/lucario-3n9yd-back-mxppsyph.jpg"
     }
   ]
 }
