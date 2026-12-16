@@ -14,6 +14,22 @@
       "added": "2026-12-16T01:40:46.606Z",
       "cardNo": 1,
       "back": "images/cards/pikachu-ldbyp-back-mxpgrujj.jpg"
+    },
+    {
+      "id": "tyranitar-md6lk",
+      "name": "Tyranitar",
+      "set": "McDonald's Promos 2026",
+      "number": "008/015",
+      "variant": "Holofoil",
+      "rarity": "promo",
+      "condition": "NM",
+      "firstEdition": false,
+      "notes": "",
+      "front": "images/cards/tyranitar-md6lk-front-mxppjf6k.jpg",
+      "thumb": "images/cards/tyranitar-md6lk-thumb-mxppjf6k.jpg",
+      "added": "2026-12-16T05:46:18.135Z",
+      "cardNo": 2,
+      "back": "images/cards/tyranitar-md6lk-back-mxppjlg6.jpg"
     }
   ]
 }
