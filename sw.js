@@ -1,7 +1,7 @@
 // Service worker: makes the site installable on phones and keeps the last
 // loaded data available when the connection is weak. Data and pages use
 // network-first so new cards and prices show up as soon as they are saved.
-const CACHE = 'pkc-v2';
+const CACHE = 'pkc-v3';
 const SHELL = [
   './', 'index.html', 'admin.html', 'css/style.css', 'manifest.webmanifest',
   'js/common.js', 'js/gallery.js', 'js/admin.js', 'js/scanner.js', 'js/native.js',

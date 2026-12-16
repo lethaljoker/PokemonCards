@@ -102,17 +102,44 @@ function formatMoney(n) {
   return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-// Lowest price for a condition from our pre-computed price snapshot, or an
-// estimate when the source has no listings for that condition.
+// Price for a condition for the printing matched to the card, or an estimate
+// when the source has no price for that condition.
 function conditionPrice(entry, cond) {
-  if (!entry) return null;
-  const c = entry.tcgplayer?.conditions?.[cond];
-  if (c && c.low != null) return { price: c.low, listings: c.listings || 0, exact: true };
-  const market = entry.tcgplayer?.market;
-  if (market != null && cond !== 'NM') {
-    return { price: Math.round(market * (CONDITIONS[cond]?.factor || 1) * 100) / 100, listings: 0, exact: false };
+  const t = entry?.tcgplayer;
+  if (!t) return null;
+  const c = t.conditions?.[cond];
+  if (c) {
+    const market = c.market != null ? Number(c.market) : null;
+    const low = c.low != null ? Number(c.low) : null;
+    if (market != null) return { price: market, listings: c.listings || 0, exact: true, kind: 'market' };
+    if (low != null) return { price: low, listings: c.listings || 0, exact: true, kind: 'lowest' };
+  }
+  const base = t.market ?? c?.low ?? null;
+  if (base != null && cond !== 'NM') {
+    return { price: Math.round(Number(base) * (CONDITIONS[cond]?.factor || 1) * 100) / 100, listings: 0, exact: false, kind: 'estimate' };
   }
   return null;
+}
+
+// Which printing a price label belongs to, when older data has no edition field.
+function variantEditionFromLabel(label) {
+  const s = String(label || '');
+  if (/1st edition|first edition/i.test(s)) return '1st Edition';
+  if (/\bunlimited\b/i.test(s)) return 'Unlimited';
+  if (/\bshadowless\b/i.test(s)) return 'Shadowless';
+  return '';
+}
+
+// Warn when the matched price printing does not fit the card's 1st Edition flag.
+function pricePrintingWarning(card, label, edition) {
+  if (!card || !edition || !label) return '';
+  if (card.firstEdition && edition !== '1st Edition') {
+    return `Card is marked 1st Edition, but this price is for ${label}.`;
+  }
+  if (!card.firstEdition && edition === '1st Edition') {
+    return `This price is for ${label}. The card is not marked 1st Edition.`;
+  }
+  return '';
 }
 
 // Register the service worker on the website (not needed inside the app).

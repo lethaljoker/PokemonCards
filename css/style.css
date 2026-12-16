@@ -112,6 +112,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 12px 16px 40px; padding-botto
 .card-tile .name { font-weight: 600; font-size: .95rem; margin: 6px 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-tile .sub { color: var(--muted); font-size: .8rem; margin: 0 2px 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-tile .tile-price { color: var(--ok); font-weight: 700; font-size: .85rem; margin: 0 2px 2px; font-variant-numeric: tabular-nums; }
+.card-tile .tile-print { color: var(--muted); font-weight: 500; font-size: .68rem; margin-left: 2px; }
 .badge-left { right: auto; left: 6px; background: #1b1d29; }
 .badge {
   position: absolute; top: 10px; right: 10px;
@@ -216,9 +217,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 12px 16px 40px; padding-botto
 .price-src { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: #ffd45a; font-weight: 700; }
 .price-src.collectr { color: #8fd3ff; }
 .price-main { font-size: 1.25rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.price-sub { font-size: .72rem; color: #c9cde0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.price-sub { font-size: .74rem; color: #c9cde0; line-height: 1.25; }
 .price-line { font-size: .74rem; color: #e6e8f2; }
-.price-link { margin-top: 4px; font-size: .78rem; color: #ffcb05; text-decoration: none; font-weight: 600; display: inline-block; padding: 4px 0; }
+.price-warn { font-size: .72rem; color: #ffd45a; font-weight: 600; line-height: 1.25; }
+.price-others { color: #b8bdd0; }
+.price-link { margin-top: auto; padding-top: 4px; font-size: .78rem; color: #ffcb05; text-decoration: none; font-weight: 600; display: inline-block; }
 .price-none { font-size: .85rem; color: #c9cde0; padding: 4px 0; }
 .price-updated { font-size: .68rem; color: #9aa0b8; margin: 8px 0 0; text-align: center; line-height: 1.35; }
 

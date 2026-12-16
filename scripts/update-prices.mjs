@@ -3,10 +3,15 @@
 // data/cards.json and write data/prices.json. Runs from a GitHub Action (or by
 // hand with `node scripts/update-prices.mjs`).
 //
-// TCGplayer: its public catalog search endpoint (the same one the website
-// uses) returns the market price and individual listings by condition.
-// Collectr: the public search page embeds the catalog results with the
-// current market price for each printing.
+// TCGplayer: public catalog endpoints. Product details list every printing
+// (1st Edition, Unlimited, Holofoil, Reverse Holofoil, ...) and condition SKU.
+// Per-SKU market prices come from TCGplayer's pricepoint gateway; when a SKU
+// has no market price, the lowest live listing for that exact printing and
+// condition is used instead. The printing that matches the card is chosen and
+// all printings are kept in the output.
+// Collectr: the public search page embeds catalog results with the current
+// market price for each printing (1st Edition Holofoil, Unlimited Holofoil,
+// ...). The printing that matches the card is chosen.
 //
 // Both sites are read from the server side only. The frontend reads the
 // generated data/prices.json, so the static site needs no server or keys.
@@ -27,6 +32,12 @@ const DRY = args.includes('--dry');
 const CONCURRENCY = Math.max(1, parseInt(argValue('--concurrency') || '3', 10) || 3);
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
+const TCG_HEADERS = {
+  'Accept': 'application/json',
+  'User-Agent': UA,
+  'Origin': 'https://www.tcgplayer.com',
+  'Referer': 'https://www.tcgplayer.com/',
+};
 const CONDITION_KEYS = {
   'Near Mint': 'NM',
   'Lightly Played': 'LP',
@@ -71,7 +82,59 @@ function numberScore(want, cand, { allowMissingTotal = true } = {}) {
   return 0;
 }
 function wantsFirstEdition(card) { return !!card.firstEdition; }
-function variantPenalty(name) { return /shadowless/i.test(name) ? 30 : 0; }
+
+// ---------- printing (edition) helpers ----------
+const VINTAGE_SET_RE = /^(base set|jungle|fossil|team rocket|gym heroes|gym challenge|neo genesis|neo discovery|neo revelation|neo destiny|legendary collection|expedition|aquapolis|skyridge|wizards|southern islands)\b/i;
+function isVintageSetName(name) { return VINTAGE_SET_RE.test(String(name || '').trim()); }
+function isVintageYear(releaseDate) {
+  const y = parseInt(String(releaseDate || '').slice(0, 4), 10);
+  return Number.isFinite(y) && y > 0 && y <= 2003;
+}
+// Which edition a printing name belongs to. Vintage "Holofoil"/"Normal"
+// printings without an edition word are the unlimited printing.
+function editionFromVariant(variant, vintage) {
+  const v = String(variant || '');
+  if (/1st edition|first edition/i.test(v)) return '1st Edition';
+  if (/\bunlimited\b/i.test(v)) return 'Unlimited';
+  if (/\bshadowless\b/i.test(v)) return 'Shadowless';
+  if (vintage) return 'Unlimited';
+  return '';
+}
+function labelFromVariant(variant, vintage, setName = '') {
+  let v = String(variant || '').trim();
+  if (!v) v = vintage ? 'Unlimited' : 'Standard';
+  const edition = editionFromVariant(v, vintage);
+  if (vintage && edition === 'Unlimited' && !/1st edition|unlimited|shadowless/i.test(v)) {
+    v = `Unlimited ${v}`;
+  }
+  if (/shadowless/i.test(setName || '') && !/shadowless/i.test(v)) {
+    v += ' (Shadowless)';
+  }
+  return v;
+}
+// Score a TCGplayer printing against the card's saved 1st Edition flag, notes
+// and rarity. Higher is better.
+function tcgVariantScore(variant, card, { vintage = false, setName = '' } = {}) {
+  const v = String(variant || '');
+  const notes = String(card.notes || '');
+  const wantFirst = wantsFirstEdition(card);
+  const edition = editionFromVariant(v, vintage);
+  let score = 0;
+  if (wantFirst) {
+    score += edition === '1st Edition' ? 60 : (edition === 'Unlimited' ? -25 : 0);
+  } else {
+    score += edition === '1st Edition' ? -60 : (edition === 'Unlimited' ? 25 : 12);
+  }
+  if (/reverse/i.test(notes)) score += /reverse/i.test(v) ? 30 : -15;
+  if (/stamped/i.test(notes)) score += /stamped/i.test(v) ? 15 : 0;
+  else if (/stamped/i.test(v)) score -= 15;
+  if (/shadowless/i.test(notes) && !/shadowless/i.test(setName || '')) score -= 20;
+  if (/\bholo\b/i.test(notes)) score += /holo/i.test(v) ? 6 : 0;
+  else if (/holofoil/i.test(v) && /rare|promo/i.test(card.rarity || '')) score += 4;
+  else if (/^normal$/i.test(v) && !/rare/i.test(card.rarity || '')) score += 4;
+  return score;
+}
+
 function cleanSetName(s) {
   return String(s || '')
     .replace(/\s*\([^)]*\)/g, ' ')
@@ -154,7 +217,104 @@ async function fetchWithRetry(url, opts = {}, tries = 3) {
 }
 
 // ---------- TCGplayer ----------
-async function lookupTcgplayer(card) {
+const tcgDetailsCache = new Map();
+
+async function fetchTcgDetails(productId) {
+  const key = String(productId);
+  if (tcgDetailsCache.has(key)) return tcgDetailsCache.get(key);
+  const res = await fetchWithRetry(`https://mp-search-api.tcgplayer.com/v2/product/${encodeURIComponent(key)}/details`, { headers: TCG_HEADERS });
+  const json = await res.json();
+  tcgDetailsCache.set(key, json);
+  await sleep(100);
+  return json;
+}
+
+async function fetchSkuMarketPrices(skuIds) {
+  const map = {};
+  if (!skuIds.length) return map;
+  for (let i = 0; i < skuIds.length; i += 100) {
+    const batch = skuIds.slice(i, i + 100);
+    const res = await fetchWithRetry('https://mpgateway.tcgplayer.com/v1/pricepoints/marketprice/skus/search', {
+      method: 'POST',
+      headers: { ...TCG_HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ skuIds: batch }),
+    });
+    const arr = await res.json();
+    if (Array.isArray(arr)) {
+      for (const p of arr) {
+        if (p && p.skuId != null) map[Number(p.skuId)] = p;
+      }
+    }
+    if (i + 100 < skuIds.length) await sleep(120);
+  }
+  return map;
+}
+
+// Lowest live listing for one exact printing + condition. Used when TCGplayer's
+// pricepoint gateway has no market price for that SKU.
+async function fetchLowestListing(productId, variant, condition) {
+  const term = { sellerStatus: 'Live', channelId: 0, condition: [condition], language: ['English'] };
+  if (variant) term.printing = [variant];
+  const body = {
+    filters: {
+      term,
+      range: { quantity: { gte: 1 } },
+      exclude: { channelExclusion: 0 },
+    },
+    context: { cart: {}, shippingCountry: 'US', userProfile: { productLineAffinity: '' } },
+    from: 0,
+    size: 20,
+    sort: { field: 'price', order: 'asc' },
+    aggregations: ['condition', 'printing', 'language'],
+  };
+  const res = await fetchWithRetry(`https://mp-search-api.tcgplayer.com/v1/product/${encodeURIComponent(productId)}/listings`, {
+    method: 'POST',
+    headers: { ...TCG_HEADERS, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json();
+  const r = json?.results?.[0] || {};
+  const items = Array.isArray(r.results) ? r.results : [];
+  let low = null;
+  for (const l of items) {
+    if (l.language && !/^english/i.test(l.language)) continue;
+    if (condition && l.condition && l.condition !== condition) continue;
+    if (variant && l.printing && l.printing !== variant) continue;
+    const p = Number(l.price ?? l.sellerPrice);
+    if (!Number.isFinite(p) || p <= 0) continue;
+    low = low == null ? p : Math.min(low, p);
+  }
+  return {
+    low: low == null ? null : round2(low),
+    listings: Number.isFinite(Number(r.totalResults)) ? Number(r.totalResults) : items.length,
+  };
+}
+
+function productSkus(details) {
+  const skus = Array.isArray(details?.skus) ? details.skus : [];
+  let list = skus.filter(s => s && (!s.language || /^english/i.test(s.language)));
+  if (!list.length) list = skus.filter(Boolean);
+  return list;
+}
+
+function productPrintings(details) {
+  const byVariant = new Map();
+  for (const s of productSkus(details)) {
+    const variant = String(s.variant || 'Normal');
+    const cond = CONDITION_KEYS[s.condition];
+    if (!cond) continue;
+    if (!byVariant.has(variant)) byVariant.set(variant, {});
+    byVariant.get(variant)[cond] = { sku: Number(s.sku), condition: s.condition };
+  }
+  return byVariant;
+}
+
+function productVintage(details) {
+  const release = details?.customAttributes?.releaseDate || details?.formattedAttributes?.releaseDate || '';
+  return isVintageYear(release) || isVintageSetName(details?.setName);
+}
+
+async function searchTcgCandidates(card) {
   const name = stripLanguage(card.name);
   const wantName = normName(name);
   const wantNum = numberParts(card.number || '');
@@ -163,17 +323,11 @@ async function lookupTcgplayer(card) {
   // set number like "6/102"), then page through the results for the number.
   const all = [];
   const pageSize = 50;
-  for (let from = 0; from < 200; from += pageSize) {
+  for (let from = 0; from < 300; from += pageSize) {
     const res = await fetchWithRetry('https://mp-search-api.tcgplayer.com/v1/search/request?q=' +
       encodeURIComponent(name) + '&isProductList=true', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'User-Agent': UA,
-        'Origin': 'https://www.tcgplayer.com',
-        'Referer': 'https://www.tcgplayer.com/',
-      },
+      headers: { ...TCG_HEADERS, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         algorithm: 'sales_synonym_v2', from, size: pageSize,
         filters: { term: { productLineName: ['pokemon'] } }, sort: {},
@@ -201,48 +355,146 @@ async function lookupTcgplayer(card) {
     if (sim < 0.66) continue;
     if (wantNum.full && ns === 0) continue;
     const extraNote = /stamped|\(#/i.test(String(it.productName));
-    const score = ns * 100 + sim * 60 + (it.marketPrice ? 5 : 0) - setPenalty(it.setName, card) - (extraNote && !/stamped/i.test(card.notes || '') ? 12 : 0);
+    const shadowBonus = /shadowless/i.test(card.notes || '') && /shadowless/i.test(it.setName || '') ? 35 : 0;
+    const score = ns * 100 + sim * 60 + (it.marketPrice ? 5 : 0) + shadowBonus
+      - setPenalty(it.setName, card)
+      - (extraNote && !/stamped/i.test(card.notes || '') ? 12 : 0);
     candidates.push({ it, score, sim, numScore: ns });
   }
   candidates.sort((a, b) => b.score - a.score);
-  const best = candidates[0];
-  if (!best) return null;
-  const it = best.it;
-  const listings = Array.isArray(it.listings) ? it.listings : [];
-  const conditions = {};
-  let firstEdListings = 0, unlimitedListings = 0;
-  for (const l of listings) {
-    const key = CONDITION_KEYS[l.condition];
-    const price = Number(l.price ?? l.sellerPrice);
-    if (!key || !Number.isFinite(price) || price <= 0) continue;
-    if (l.language && !/^english/i.test(l.language)) continue;
-    const isFirst = /1st edition/i.test(l.printing || '');
-    if (isFirst) firstEdListings++; else unlimitedListings++;
-    const cur = conditions[key] || { low: null, prices: [] };
-    cur.prices.push(price);
-    cur.low = cur.low == null ? price : Math.min(cur.low, price);
-    conditions[key] = cur;
+  return candidates;
+}
+
+async function lookupTcgplayer(card) {
+  const candidates = await searchTcgCandidates(card);
+  if (!candidates.length) return null;
+
+  // Fetch details for the best candidates. Usually the first one has a
+  // printing that fits the card. If it does not (for example a 1st Edition
+  // Base Set card, where the 1st Edition printing lives on the separate
+  // "Base Set (Shadowless)" product), check the next candidates too.
+  let chosen = null; // { cand, details, vintage, byVariant, fit, variant }
+  const wantFirst = wantsFirstEdition(card);
+  for (const cand of candidates.slice(0, 5)) {
+    let details;
+    try {
+      details = await fetchTcgDetails(Math.trunc(Number(cand.it.productId)));
+    } catch (e) {
+      continue;
+    }
+    const byVariant = productPrintings(details);
+    const variants = [...byVariant.keys()];
+    if (!variants.length) continue;
+    const vintage = productVintage(details);
+    let fit = -Infinity, variant = null, exact = false;
+    for (const v of variants) {
+      const sc = tcgVariantScore(v, card, { vintage, setName: details.setName });
+      if (sc > fit) { fit = sc; variant = v; }
+      const edition = editionFromVariant(v, vintage);
+      if (wantFirst ? edition === '1st Edition' : edition !== '1st Edition') exact = true;
+    }
+    const total = cand.score + fit;
+    if (!chosen || total > chosen.total) chosen = { cand, details, vintage, byVariant, fit, variant, total };
+    if (exact) break;
   }
-  for (const key of Object.keys(conditions)) {
-    const c = conditions[key];
-    const sorted = c.prices.sort((a, b) => a - b);
-    conditions[key] = {
-      low: round2(sorted[0]),
-      median: round2(sorted[Math.floor(sorted.length / 2)]),
-      listings: sorted.length,
+  if (!chosen) return null;
+
+  const productId = Math.trunc(Number(chosen.cand.it.productId));
+  const { details, vintage, byVariant } = chosen;
+
+  // Prices for every SKU of every printing (all conditions, English).
+  const allSkus = [];
+  for (const conds of byVariant.values()) {
+    for (const s of Object.values(conds)) allSkus.push(s.sku);
+  }
+  let skuPrices = {};
+  try {
+    skuPrices = await fetchSkuMarketPrices(allSkus);
+  } catch (e) {
+    console.warn(`  TCGplayer pricepoint lookup failed for ${card.name}: ${e.message}`);
+  }
+
+  // Pick the printing: best match for the card's edition/notes; when tied,
+  // prefer a printing that has a Near Mint price.
+  let bestVariant = null, bestScore = -Infinity, bestHasPrice = false;
+  for (const v of byVariant.keys()) {
+    const conds = byVariant.get(v);
+    const nm = conds.NM;
+    const p = nm ? skuPrices[nm.sku] : null;
+    const hasPrice = !!(p && (p.marketPrice != null || p.lowestPrice != null));
+    const sc = tcgVariantScore(v, card, { vintage, setName: details.setName });
+    if (sc > bestScore || (sc === bestScore && hasPrice && !bestHasPrice)) {
+      bestVariant = v; bestScore = sc; bestHasPrice = hasPrice;
+    }
+  }
+  if (!bestVariant) bestVariant = chosen.variant;
+
+  // Build per-condition prices for every printing. The chosen printing gets
+  // listings fallback for all conditions; other printings only need NM.
+  const printings = {};
+  for (const v of byVariant.keys()) {
+    const conds = byVariant.get(v);
+    const outConds = {};
+    for (const [condKey, skuInfo] of Object.entries(conds)) {
+      const p = skuPrices[skuInfo.sku] || {};
+      let market = numOrNull(p.marketPrice);
+      let low = numOrNull(p.lowestPrice);
+      let high = numOrNull(p.highestPrice);
+      let listings = Number.isFinite(Number(p.priceCount)) ? Number(p.priceCount) : null;
+      let source = market != null ? 'market' : (low != null ? 'lowest' : null);
+
+      const needsFallback = market == null && low == null && (v === bestVariant || condKey === 'NM');
+      if (needsFallback) {
+        try {
+          const got = await fetchLowestListing(productId, v, skuInfo.condition);
+          if (got.low != null) {
+            low = got.low;
+            source = 'lowest';
+            listings = got.listings;
+            await sleep(100);
+          }
+        } catch (e) {
+          console.warn(`  TCGplayer listings failed for ${card.name} ${v} ${skuInfo.condition}: ${e.message}`);
+        }
+      }
+
+      const c = {};
+      if (market != null) c.market = market;
+      if (low != null) c.low = low;
+      if (high != null) c.high = high;
+      if (listings != null) c.listings = listings;
+      c.source = source || 'none';
+      outConds[condKey] = c;
+    }
+    printings[v] = {
+      label: labelFromVariant(v, vintage, details.setName),
+      edition: editionFromVariant(v, vintage),
+      conditions: outConds,
     };
   }
-  const productId = Number(it.productId);
+
+  // Keep "Holofoil" and similar fallback variants meaningful even if a
+  // printing disappeared between details and price lookup.
+  const chosenPrinting = printings[bestVariant] || Object.values(printings)[0];
+  const nm = chosenPrinting.conditions?.NM || {};
+  const market = nm.market ?? nm.low ?? null;
+  const priceType = nm.market != null ? 'market' : (nm.low != null ? 'lowest' : null);
+  const best = chosen.cand;
+
   return {
     productId,
-    name: it.productName || '',
-    set: it.setName || '',
+    name: details.productName || best.it.productName || '',
+    set: details.setName || best.it.setName || '',
     url: `https://www.tcgplayer.com/product/${productId}`,
-    market: numOrNull(it.marketPrice),
-    low: numOrNull(it.lowestPrice),
-    median: numOrNull(it.medianPrice),
-    conditions,
-    firstEditionListings: firstEdListings,
+    releaseDate: details.customAttributes?.releaseDate || details.formattedAttributes?.releaseDate || '',
+    vintage,
+    variant: bestVariant,
+    variantLabel: chosenPrinting.label,
+    edition: chosenPrinting.edition,
+    market,
+    priceType,
+    conditions: chosenPrinting.conditions,
+    printings,
     matched: { score: Math.round(best.score), nameSim: round2(best.sim), numberMatch: best.numScore >= 0.9 },
   };
 }
@@ -347,13 +599,16 @@ function pickCollectr(products, card, tcgSet) {
     else if (/holofoil/i.test(variant) && /rare|promo/i.test(card.rarity || '')) vScore += 4;
     else if (/normal|unlimited/i.test(variant)) vScore += 3;
     if (/reverse/i.test(notes) && /reverse/i.test(variant)) vScore += 8;
+    if (/shadowless/i.test(notes)) vScore += /shadowless/i.test(String(p.catalog_group || '')) ? 35 : -15;
     const setBonus = tcgSet && setMatches(p.catalog_group, tcgSet) ? 18 : 0;
     const score = ns * 100 + sim * 60 + (market ? 5 : 0) + vScore + setBonus - setPenalty(p.catalog_group, card);
     candidates.push({ p, score, sim, numScore: ns, market });
   }
   candidates.sort((a, b) => b.score - a.score);
   if (process.env.DEBUG_COLLECTR) console.error('COL candidates', card.name, card.number, 'first', card.firstEdition, candidates.slice(0, 4).map(c => [c.p.product_name.trim(), c.p.catalog_group, c.p.product_sub_type, c.p.latest_price, c.score]));
-  return candidates[0] || null;
+  if (!candidates.length) return null;
+  candidates[0].allCandidates = candidates;
+  return candidates[0];
 }
 async function lookupCollectr(card, tcgResult) {
   const name = stripLanguage(card.name);
@@ -373,16 +628,39 @@ async function lookupCollectr(card, tcgResult) {
   }
   if (!best) return null;
   const p = best.p;
+  const vintage = !!(tcgResult?.vintage || isVintageSetName(p.catalog_group) || isVintageSetName(card.set));
+  const variant = String(p.product_sub_type || '');
+  const variantLabel = labelFromVariant(variant, vintage, p.catalog_group);
+  const edition = editionFromVariant(variant, vintage);
+
+  // Same-card printings from the search results (for example 1st Edition and
+  // Unlimited Holofoil) so the UI can show what the other printings cost.
+  const group = String(p.catalog_group || '').trim().toLowerCase();
+  const printings = {};
+  for (const c of best.allCandidates || []) {
+    const q = c.p;
+    if (String(q.catalog_group || '').trim().toLowerCase() !== group) continue;
+    if (c.numScore < 0.9 || c.sim < 0.85) continue;
+    const price = numOrNull(q.latest_price);
+    if (price == null) continue;
+    const label = labelFromVariant(q.product_sub_type || '', vintage, q.catalog_group);
+    if (printings[label] == null) printings[label] = price;
+  }
+  if (best.market != null) printings[variantLabel] = best.market;
+
   return {
     productId: String(p.product_id),
     name: String(p.product_name || '').trim(),
     set: p.catalog_group || '',
-    variant: p.product_sub_type || '',
+    variant,
+    variantLabel,
+    edition,
     number: p.card_number || '',
     url: 'https://app.getcollectr.com/?query=' + encodeURIComponent([p.product_name.trim(), p.card_number].filter(Boolean).join(' ')),
     market: best.market,
     previous: numOrNull(p.older_market_price),
     change: numOrNull(p.market_price_diff),
+    printings,
     matched: { score: Math.round(best.score), nameSim: round2(best.sim), numberMatch: best.numScore >= 0.9 },
   };
 }
@@ -442,8 +720,8 @@ async function main() {
       }
       for (const c of job.cards) results[c.id] = { ...entry, cardNo: c.cardNo };
       done++;
-      const t = entry.tcgplayer?.market ? `$${entry.tcgplayer.market}` : '—';
-      const k = entry.collectr?.market ? `$${entry.collectr.market}` : '—';
+      const t = entry.tcgplayer?.market != null ? `$${entry.tcgplayer.market} (${entry.tcgplayer.variantLabel || '?'})` : '—';
+      const k = entry.collectr?.market != null ? `$${entry.collectr.market} (${entry.collectr.variantLabel || '?'})` : '—';
       console.log(`[${done}/${done + jobs.length}] #${job.cards[0].cardNo || '?'} ${job.name} ${job.number} → TCG ${t} · Collectr ${k}`);
       await sleep(120);
     }
@@ -454,10 +732,10 @@ async function main() {
   const out = {
     updatedAt: new Date().toISOString(),
     sources: {
-      tcgplayer: 'TCGplayer public catalog search (market price + listings by condition)',
-      collectr: 'Collectr public card page (raw market price)',
+      tcgplayer: 'TCGplayer product details + per-SKU market prices (lowest listing fallback), matched printing',
+      collectr: 'Collectr public card page (market price for the matched printing)',
     },
-    note: 'Prices are for the Near Mint printing shown. Condition prices on TCGplayer are the lowest current listings. Always check the source links before buying or selling.',
+    note: 'Prices are Near Mint values for the printing shown on each price (1st Edition, Unlimited, Holofoil, etc.). Condition prices on TCGplayer use the same printing. Always check the source links before buying or selling.',
     cards: ONLY.length || LIMIT ? { ...(old.cards || {}), ...results } : results,
   };
   console.log(`Matched TCGplayer: ${tcgOk}/${done} · Collectr: ${colOk}/${done}`);

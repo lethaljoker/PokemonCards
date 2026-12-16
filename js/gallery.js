@@ -32,7 +32,21 @@ function priceEntry(card) {
 }
 function marketValue(card) {
   const e = priceEntry(card);
-  return e?.tcgplayer?.market ?? e?.collectr?.market ?? null;
+  if (e?.tcgplayer?.market != null) return e.tcgplayer.market;
+  if (e?.collectr?.market != null) return e.collectr.market;
+  return null;
+}
+function marketPrintLabel(card) {
+  const e = priceEntry(card);
+  if (e?.tcgplayer?.market != null) {
+    const t = e.tcgplayer;
+    return t.edition || t.variantLabel || t.variant || '';
+  }
+  if (e?.collectr?.market != null) {
+    const k = e.collectr;
+    return k.edition || k.variantLabel || k.variant || '';
+  }
+  return '';
 }
 
 async function load() {
@@ -66,7 +80,7 @@ function updateValueSummary() {
   if (colN) bits.push(`Collectr ${formatMoney(col)}`);
   els.valueSummary.hidden = !bits.length;
   els.valueSummary.textContent = bits.length ? `Collection value: ${bits.join(' · ')}` : '';
-  if (bits.length) els.valueSummary.title = `${tcgN} cards priced on TCGplayer, ${colN} on Collectr. Prices are Near Mint market values.`;
+  if (bits.length) els.valueSummary.title = `${tcgN} cards priced on TCGplayer, ${colN} on Collectr. Prices are Near Mint values for the matched printing.`;
 }
 
 function render() {
@@ -91,6 +105,7 @@ function render() {
 
   els.grid.innerHTML = shown.map((c, i) => {
     const v = marketValue(c);
+    const vl = marketPrintLabel(c);
     const cond = c.condition && c.condition !== 'NM' ? `<span class="badge badge-cond">${escapeHtml(c.condition)}</span>` : '';
     return `
     <button class="card-tile" data-i="${i}">
@@ -99,7 +114,7 @@ function render() {
       ${c.firstEdition ? '<span class="badge badge-left">1st Ed.</span>' : ''}
       <div class="name">${escapeHtml(c.name || 'Unnamed card')}</div>
       <div class="sub">${escapeHtml(cardSubtitle(c)) || '&nbsp;'}</div>
-      ${v != null ? `<div class="tile-price">${formatMoney(v)}</div>` : ''}
+      ${v != null ? `<div class="tile-price">${formatMoney(v)}${vl ? ` <span class="tile-print">${escapeHtml(vl)}</span>` : ''}</div>` : ''}
     </button>`;
   }).join('');
 
@@ -157,6 +172,28 @@ function searchLinks(c) {
   };
 }
 
+function tcgOtherPrintings(t) {
+  const out = [];
+  if (!t?.printings) return out;
+  for (const [raw, p] of Object.entries(t.printings)) {
+    if (raw === t.variant) continue;
+    const nm = p?.conditions?.NM;
+    const price = nm?.market ?? nm?.low;
+    if (price != null) out.push(`${p.label || raw} ${formatMoney(price)}`);
+  }
+  return out;
+}
+
+function collectrOtherPrintings(k) {
+  const out = [];
+  if (!k?.printings) return out;
+  const own = k.variantLabel || k.variant || '';
+  for (const [label, price] of Object.entries(k.printings)) {
+    if (label !== own && price != null) out.push(`${label} ${formatMoney(price)}`);
+  }
+  return out;
+}
+
 function renderPrices(c, cond) {
   const entry = priceEntry(c);
   const links = searchLinks(c);
@@ -193,40 +230,56 @@ function renderPrices(c, cond) {
   const k = entry.collectr || null;
   const condName = conditionLabel(cond);
 
-  let tcgLine = '';
+  let tLabel = '', tMain = null, tcgLine = '', tWarn = '', tOthers = [];
   if (t) {
+    tLabel = t.variantLabel || t.variant || 'Standard';
+    const tEdition = t.edition || variantEditionFromLabel(tLabel);
+    tMain = t.market ?? t.conditions?.NM?.low ?? null;
+    tWarn = pricePrintingWarning(c, tLabel, tEdition);
     if (cond === 'NM') {
-      tcgLine = t.conditions?.NM?.low != null
-        ? `Lowest NM listing: ${formatMoney(t.conditions.NM.low)} (${t.conditions.NM.listings})`
-        : 'Near Mint market price';
+      const nm = t.conditions?.NM;
+      if (nm?.low != null) {
+        tcgLine = `Lowest NM listing: ${formatMoney(nm.low)}${nm.listings ? ` (${nm.listings})` : ''}`;
+      } else {
+        tcgLine = t.priceType === 'lowest' ? 'Near Mint lowest listing' : 'Near Mint market price';
+      }
     } else {
       const cp = conditionPrice(entry, cond);
-      if (cp && cp.exact) tcgLine = `${condName} lowest listing: ${formatMoney(cp.price)} (${cp.listings})`;
+      if (cp && cp.kind === 'market') tcgLine = `${condName} market: ${formatMoney(cp.price)}`;
+      else if (cp && (cp.kind === 'lowest' || cp.exact)) tcgLine = `${condName} lowest listing: ${formatMoney(cp.price)}${cp.listings ? ` (${cp.listings})` : ''}`;
       else if (cp) tcgLine = `${condName} estimate: ~${formatMoney(cp.price)}`;
       else tcgLine = `${condName} price not listed`;
     }
+    tOthers = tcgOtherPrintings(t);
   }
 
-  let colLine = '';
+  let kLabel = '', kWarn = '', kOthers = [];
   if (k) {
-    colLine = `${k.variant || 'Raw'} · Near Mint${cond !== 'NM' ? ' (Collectr shows Near Mint)' : ''}`;
+    kLabel = k.variantLabel || k.variant || 'Standard';
+    const kEdition = k.edition || variantEditionFromLabel(kLabel);
+    kWarn = pricePrintingWarning(c, kLabel, kEdition);
+    kOthers = collectrOtherPrintings(k);
   }
 
   els.prices.innerHTML = `${condSel}
     <div class="price-grid">
       <div class="price-card">
         <div class="price-src">TCGplayer</div>
-        ${t ? `<div class="price-main">${formatMoney(t.market) || '—'}</div>
-        <div class="price-sub">Market · Near Mint</div>
+        ${t ? `<div class="price-main">${formatMoney(tMain) || '—'}</div>
+        <div class="price-sub">${escapeHtml(tLabel)} · Near Mint${t.priceType === 'lowest' ? ' · lowest listing' : ''}</div>
         <div class="price-line">${escapeHtml(tcgLine)}</div>
+        ${tWarn ? `<div class="price-warn">${escapeHtml(tWarn)}</div>` : ''}
+        ${tOthers.length ? `<div class="price-line price-others">Other printings: ${escapeHtml(tOthers.join(' · '))}</div>` : ''}
         <a class="price-link" href="${escapeHtml(t.url || links.tcg)}" target="_blank" rel="noopener">View on TCGplayer ↗</a>`
       : `<div class="price-none">No match found</div><a class="price-link" href="${links.tcg}" target="_blank" rel="noopener">Search TCGplayer ↗</a>`}
       </div>
       <div class="price-card">
         <div class="price-src collectr">Collectr</div>
         ${k ? `<div class="price-main">${formatMoney(k.market) || '—'}</div>
-        <div class="price-sub">${escapeHtml(k.set || 'Market')}</div>
-        <div class="price-line">${escapeHtml(colLine)}</div>
+        <div class="price-sub">${escapeHtml(kLabel)} · Near Mint${cond !== 'NM' ? ' (Near Mint only)' : ''}</div>
+        <div class="price-line">${escapeHtml(k.set || 'Market')}</div>
+        ${kWarn ? `<div class="price-warn">${escapeHtml(kWarn)}</div>` : ''}
+        ${kOthers.length ? `<div class="price-line price-others">Other printings: ${escapeHtml(kOthers.join(' · '))}</div>` : ''}
         <a class="price-link" href="${escapeHtml(k.url || links.col)}" target="_blank" rel="noopener">View on Collectr ↗</a>`
       : `<div class="price-none">No match found</div><a class="price-link" href="${links.col}" target="_blank" rel="noopener">Search Collectr ↗</a>`}
       </div>

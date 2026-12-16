@@ -54,11 +54,13 @@ Needs JDK 21 and Android SDK platform 36. You can also run the **Build Android A
 
 ## How prices work
 - `scripts/update-prices.mjs` looks up every card by name and number:
-  - **TCGplayer** public catalog search: market price plus current lowest listings by condition.
-  - **Collectr** public card page: raw Near Mint market price, picking the Unlimited or 1st Edition variant that matches the card.
+  - **TCGplayer** product details list every printing (1st Edition, Unlimited, Holofoil, Reverse Holofoil, …) and condition SKU. The script gets TCGplayer's market price for each SKU and falls back to the lowest live listing for that exact printing and condition when no market price exists.
+  - **Collectr** public card page: Near Mint market price for each printing. The script picks the 1st Edition, Unlimited or other printing that matches the card.
+- Each price shows the printing it is for (for example `Unlimited Holofoil` or `1st Edition Holofoil`). Other printings' Near Mint prices are listed under the matched price. If a card is marked 1st Edition but only a non-1st price was found (or the other way round), the price card shows a warning.
+- Old vintage sets where TCGplayer calls the standard printing `Holofoil` (for example Base Set) are labelled `Unlimited Holofoil`.
 - Results are saved in `data/prices.json`, keyed by each card's id. The website and app only read that file, so no server or API keys are needed.
 - Cards whose name/number is missing or does not match show **No price yet** with links to search TCGplayer/Collectr.
-- TCGplayer's market price is TCGplayer's own product market price. Collectr's price is the raw Near Mint value it shows. Condition prices for other conditions are the lowest TCGplayer listing when available; otherwise the app shows an estimate marked `estimate`. Always check the source links before buying or selling.
+- Condition prices for other conditions use the same matched printing; if TCGplayer has no price for that condition, the app shows an estimate marked `estimate`. Always check the source links before buying or selling.
 
 ## How it's stored
 - `data/cards.json` — the list of cards (name, set, number, rarity, condition, firstEdition, notes, image paths, card number).
