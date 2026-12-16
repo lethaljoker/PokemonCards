@@ -30,6 +30,22 @@
       "added": "2026-12-16T05:46:18.135Z",
       "cardNo": 2,
       "back": "images/cards/tyranitar-md6lk-back-mxppjlg6.jpg"
+    },
+    {
+      "id": "absol-jtmdm",
+      "name": "Absol",
+      "set": "McDonald's Promos 2026",
+      "number": "009/015",
+      "variant": "Normal",
+      "rarity": "promo",
+      "condition": "NM",
+      "firstEdition": false,
+      "notes": "",
+      "front": "images/cards/absol-jtmdm-front-mxppmxw0.jpg",
+      "thumb": "images/cards/absol-jtmdm-thumb-mxppmxw0.jpg",
+      "added": "2026-12-16T05:49:02.351Z",
+      "cardNo": 3,
+      "back": "images/cards/absol-jtmdm-back-mxppnb49.jpg"
     }
   ]
 }
