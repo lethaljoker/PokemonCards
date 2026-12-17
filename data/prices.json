@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:13:32.768Z",
+  "updatedAt": "2026-12-17T13:01:38.661Z",
   "sources": {
     "tcgplayer": "TCGplayer product details + per-SKU market prices (lowest listing fallback), matched printing",
     "collectr": "Collectr public card page (market price for the matched printing)"
@@ -19,13 +19,13 @@
         "variant": "Holofoil",
         "variantLabel": "Holofoil",
         "edition": "",
-        "market": 0.8,
+        "market": 0.84,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 0.8,
-            "low": 0.4,
-            "high": 1.99,
+            "market": 0.84,
+            "low": 0.25,
+            "high": 3.89,
             "listings": 25,
             "source": "market"
           },
@@ -64,9 +64,9 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 0.8,
-                "low": 0.4,
-                "high": 1.99,
+                "market": 0.84,
+                "low": 0.25,
+                "high": 3.89,
                 "listings": 25,
                 "source": "market"
               },
@@ -116,11 +116,11 @@
         "edition": "",
         "number": "006/015",
         "url": "https://app.getcollectr.com/?query=Lucario%20006%2F015",
-        "market": 0.61,
-        "previous": 0.83,
+        "market": 0.82,
+        "previous": 0.85,
         "change": null,
         "printings": {
-          "Holofoil": 0.61
+          "Holofoil": 0.82
         },
         "matched": {
           "score": 197,
@@ -143,19 +143,19 @@
         "variant": "Holofoil",
         "variantLabel": "Holofoil",
         "edition": "",
-        "market": 1.21,
+        "market": 1.12,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 1.21,
-            "low": 0.52,
+            "market": 1.12,
+            "low": 0.5,
             "high": 2.84,
             "listings": 25,
             "source": "market"
           },
           "LP": {
-            "market": 1.03,
-            "low": 0.75,
+            "market": 1,
+            "low": 0.7,
             "high": 1.35,
             "listings": 25,
             "source": "market"
@@ -186,15 +186,15 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 1.21,
-                "low": 0.52,
+                "market": 1.12,
+                "low": 0.5,
                 "high": 2.84,
                 "listings": 25,
                 "source": "market"
               },
               "LP": {
-                "market": 1.03,
-                "low": 0.75,
+                "market": 1,
+                "low": 0.7,
                 "high": 1.35,
                 "listings": 25,
                 "source": "market"
@@ -236,11 +236,11 @@
         "edition": "",
         "number": "008/015",
         "url": "https://app.getcollectr.com/?query=Tyranitar%20008%2F015",
-        "market": 0.97,
-        "previous": 1.31,
+        "market": 1.05,
+        "previous": 1.34,
         "change": null,
         "printings": {
-          "Holofoil": 0.97
+          "Holofoil": 1.05
         },
         "matched": {
           "score": 197,
@@ -263,18 +263,18 @@
         "variant": "Normal",
         "variantLabel": "Normal",
         "edition": "",
-        "market": 0.85,
+        "market": 0.8,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 0.85,
+            "market": 0.8,
             "low": 0.2,
-            "high": 1.78,
+            "high": 1.39,
             "listings": 25,
             "source": "market"
           },
           "LP": {
-            "market": 0.55,
+            "market": 0.54,
             "low": 0.3,
             "high": 1,
             "listings": 25,
@@ -304,14 +304,14 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 0.85,
+                "market": 0.8,
                 "low": 0.2,
-                "high": 1.78,
+                "high": 1.39,
                 "listings": 25,
                 "source": "market"
               },
               "LP": {
-                "market": 0.55,
+                "market": 0.54,
                 "low": 0.3,
                 "high": 1,
                 "listings": 25,
@@ -352,11 +352,11 @@
         "edition": "",
         "number": "009/015",
         "url": "https://app.getcollectr.com/?query=Absol%20009%2F015",
-        "market": 0.82,
-        "previous": 0.81,
-        "change": 0.01,
+        "market": 0.91,
+        "previous": 0.76,
+        "change": 0.15,
         "printings": {
-          "Normal": 0.82
+          "Normal": 0.91
         },
         "matched": {
           "score": 196,
@@ -367,10 +367,127 @@
       "cardNo": 3
     },
     "pikachu-movie-promo-xijs4": {
-      "name": "Pikachu (Movie Promo)",
-      "number": "04/53",
-      "tcgplayer": null,
-      "collectr": null,
+      "name": "Pikachu",
+      "number": "004/015",
+      "tcgplayer": {
+        "productId": 730419,
+        "name": "Pikachu",
+        "set": "McDonald's Promos 2026",
+        "url": "https://www.tcgplayer.com/product/730419",
+        "releaseDate": "2026-11-06T00:00:00Z",
+        "vintage": false,
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "market": 3.61,
+        "priceType": "market",
+        "conditions": {
+          "NM": {
+            "market": 3.61,
+            "low": 3,
+            "high": 6.99,
+            "listings": 25,
+            "source": "market"
+          },
+          "LP": {
+            "market": 3.28,
+            "low": 2.5,
+            "high": 4.45,
+            "listings": 25,
+            "source": "market"
+          },
+          "MP": {
+            "market": 3.48,
+            "low": 3,
+            "high": 3.8,
+            "listings": 6,
+            "source": "market"
+          },
+          "HP": {
+            "market": 1.13,
+            "low": 1.13,
+            "high": 1.13,
+            "listings": 1,
+            "source": "market"
+          },
+          "DMG": {
+            "market": 0.75,
+            "low": 0.5,
+            "high": 0.99,
+            "listings": 3,
+            "source": "market"
+          }
+        },
+        "printings": {
+          "Holofoil": {
+            "label": "Holofoil",
+            "edition": "",
+            "conditions": {
+              "NM": {
+                "market": 3.61,
+                "low": 3,
+                "high": 6.99,
+                "listings": 25,
+                "source": "market"
+              },
+              "LP": {
+                "market": 3.28,
+                "low": 2.5,
+                "high": 4.45,
+                "listings": 25,
+                "source": "market"
+              },
+              "MP": {
+                "market": 3.48,
+                "low": 3,
+                "high": 3.8,
+                "listings": 6,
+                "source": "market"
+              },
+              "HP": {
+                "market": 1.13,
+                "low": 1.13,
+                "high": 1.13,
+                "listings": 1,
+                "source": "market"
+              },
+              "DMG": {
+                "market": 0.75,
+                "low": 0.5,
+                "high": 0.99,
+                "listings": 3,
+                "source": "market"
+              }
+            }
+          }
+        },
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "730419",
+        "name": "Pikachu",
+        "set": "McDonald's Promos 2026",
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "number": "004/015",
+        "url": "https://app.getcollectr.com/?query=Pikachu%20004%2F015",
+        "market": 3.53,
+        "previous": 3.51,
+        "change": 0.02,
+        "printings": {
+          "Holofoil": 3.53
+        },
+        "matched": {
+          "score": 197,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
       "cardNo": 5
     }
   }
