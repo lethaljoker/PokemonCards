@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:51:29.412Z",
+  "updatedAt": "2026-12-25T13:44:49.792Z",
   "sources": {
     "tcgplayer": "TCGplayer product details + per-SKU market prices (lowest listing fallback), matched printing",
     "collectr": "Collectr public card page (market price for the matched printing)"
@@ -24,7 +24,7 @@
         "conditions": {
           "NM": {
             "market": 0.84,
-            "low": 0.36,
+            "low": 0.39,
             "high": 1.19,
             "listings": 25,
             "source": "market"
@@ -65,7 +65,7 @@
             "conditions": {
               "NM": {
                 "market": 0.84,
-                "low": 0.36,
+                "low": 0.39,
                 "high": 1.19,
                 "listings": 25,
                 "source": "market"
@@ -116,11 +116,11 @@
         "edition": "",
         "number": "006/015",
         "url": "https://app.getcollectr.com/?query=Lucario%20006%2F015",
-        "market": 0.81,
-        "previous": 0.82,
+        "market": 0.83,
+        "previous": 0.89,
         "change": null,
         "printings": {
-          "Holofoil": 0.81
+          "Holofoil": 0.83
         },
         "matched": {
           "score": 197,
@@ -143,18 +143,18 @@
         "variant": "Holofoil",
         "variantLabel": "Holofoil",
         "edition": "",
-        "market": 0.9,
+        "market": 0.95,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 0.9,
-            "low": 0.19,
+            "market": 0.95,
+            "low": 0.36,
             "high": 1.75,
             "listings": 25,
             "source": "market"
           },
           "LP": {
-            "market": 0.98,
+            "market": 0.97,
             "low": 0.5,
             "high": 1.35,
             "listings": 25,
@@ -186,14 +186,14 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 0.9,
-                "low": 0.19,
+                "market": 0.95,
+                "low": 0.36,
                 "high": 1.75,
                 "listings": 25,
                 "source": "market"
               },
               "LP": {
-                "market": 0.98,
+                "market": 0.97,
                 "low": 0.5,
                 "high": 1.35,
                 "listings": 25,
@@ -236,11 +236,11 @@
         "edition": "",
         "number": "008/015",
         "url": "https://app.getcollectr.com/?query=Tyranitar%20008%2F015",
-        "market": 0.79,
-        "previous": 1.05,
+        "market": 0.87,
+        "previous": 1.16,
         "change": null,
         "printings": {
-          "Holofoil": 0.79
+          "Holofoil": 0.87
         },
         "matched": {
           "score": 197,
@@ -263,12 +263,12 @@
         "variant": "Normal",
         "variantLabel": "Normal",
         "edition": "",
-        "market": 0.64,
+        "market": 0.65,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 0.64,
-            "low": 0.29,
+            "market": 0.65,
+            "low": 0.39,
             "high": 0.98,
             "listings": 25,
             "source": "market"
@@ -304,8 +304,8 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 0.64,
-                "low": 0.29,
+                "market": 0.65,
+                "low": 0.39,
                 "high": 0.98,
                 "listings": 25,
                 "source": "market"
@@ -352,11 +352,11 @@
         "edition": "",
         "number": "009/015",
         "url": "https://app.getcollectr.com/?query=Absol%20009%2F015",
-        "market": 0.74,
-        "previous": 0.91,
+        "market": 0.67,
+        "previous": 0.82,
         "change": null,
         "printings": {
-          "Normal": 0.74
+          "Normal": 0.67
         },
         "matched": {
           "score": 196,
@@ -379,18 +379,18 @@
         "variant": "Holofoil",
         "variantLabel": "Holofoil",
         "edition": "",
-        "market": 3.61,
+        "market": 3.65,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 3.61,
+            "market": 3.65,
             "low": 2.99,
             "high": 5,
             "listings": 25,
             "source": "market"
           },
           "LP": {
-            "market": 3.13,
+            "market": 3.12,
             "low": 2.45,
             "high": 4.09,
             "listings": 25,
@@ -407,7 +407,7 @@
             "market": 1.13,
             "low": 1.13,
             "high": 1.13,
-            "listings": 1,
+            "listings": 2,
             "source": "market"
           },
           "DMG": {
@@ -424,14 +424,14 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 3.61,
+                "market": 3.65,
                 "low": 2.99,
                 "high": 5,
                 "listings": 25,
                 "source": "market"
               },
               "LP": {
-                "market": 3.13,
+                "market": 3.12,
                 "low": 2.45,
                 "high": 4.09,
                 "listings": 25,
@@ -448,7 +448,7 @@
                 "market": 1.13,
                 "low": 1.13,
                 "high": 1.13,
-                "listings": 1,
+                "listings": 2,
                 "source": "market"
               },
               "DMG": {
@@ -476,11 +476,11 @@
         "edition": "",
         "number": "004/015",
         "url": "https://app.getcollectr.com/?query=Pikachu%20004%2F015",
-        "market": 3.53,
-        "previous": 3.53,
+        "market": 3.5,
+        "previous": 3.57,
         "change": null,
         "printings": {
-          "Holofoil": 3.53
+          "Holofoil": 3.5
         },
         "matched": {
           "score": 197,
