@@ -1,11 +1,131 @@
 {
-  "updatedAt": "2026-12-29T14:59:24.394Z",
+  "updatedAt": "2026-12-30T14:18:01.110Z",
   "sources": {
     "tcgplayer": "TCGplayer product details + per-SKU market prices (lowest listing fallback), matched printing",
     "collectr": "Collectr public card page (market price for the matched printing)"
   },
   "note": "Prices are Near Mint values for the printing shown on each price (1st Edition, Unlimited, Holofoil, etc.). Condition prices on TCGplayer use the same printing. Always check the source links before buying or selling.",
   "cards": {
+    "tyranitar-md6lk": {
+      "name": "Tyranitar",
+      "number": "008/015",
+      "tcgplayer": {
+        "productId": 730423,
+        "name": "Tyranitar",
+        "set": "McDonald's Promos 2026",
+        "url": "https://www.tcgplayer.com/product/730423",
+        "releaseDate": "2026-11-06T00:00:00Z",
+        "vintage": false,
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "market": 0.72,
+        "priceType": "market",
+        "conditions": {
+          "NM": {
+            "market": 0.72,
+            "low": 0.29,
+            "high": 1.19,
+            "listings": 25,
+            "source": "market"
+          },
+          "LP": {
+            "market": 1,
+            "low": 0.5,
+            "high": 1.73,
+            "listings": 25,
+            "source": "market"
+          },
+          "MP": {
+            "market": 0.63,
+            "low": 0.39,
+            "high": 1,
+            "listings": 6,
+            "source": "market"
+          },
+          "HP": {
+            "low": 0.5,
+            "listings": 1,
+            "source": "lowest"
+          },
+          "DMG": {
+            "market": 0.44,
+            "low": 0.2,
+            "high": 0.99,
+            "listings": 7,
+            "source": "market"
+          }
+        },
+        "printings": {
+          "Holofoil": {
+            "label": "Holofoil",
+            "edition": "",
+            "conditions": {
+              "NM": {
+                "market": 0.72,
+                "low": 0.29,
+                "high": 1.19,
+                "listings": 25,
+                "source": "market"
+              },
+              "LP": {
+                "market": 1,
+                "low": 0.5,
+                "high": 1.73,
+                "listings": 25,
+                "source": "market"
+              },
+              "MP": {
+                "market": 0.63,
+                "low": 0.39,
+                "high": 1,
+                "listings": 6,
+                "source": "market"
+              },
+              "HP": {
+                "low": 0.5,
+                "listings": 1,
+                "source": "lowest"
+              },
+              "DMG": {
+                "market": 0.44,
+                "low": 0.2,
+                "high": 0.99,
+                "listings": 7,
+                "source": "market"
+              }
+            }
+          }
+        },
+        "matched": {
+          "score": 165,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "collectr": {
+        "productId": "730423",
+        "name": "Tyranitar",
+        "set": "McDonald's Promos 2026",
+        "variant": "Holofoil",
+        "variantLabel": "Holofoil",
+        "edition": "",
+        "number": "008/015",
+        "url": "https://app.getcollectr.com/?query=Tyranitar%20008%2F015",
+        "market": 0.75,
+        "previous": 0.8,
+        "change": null,
+        "printings": {
+          "Holofoil": 0.75
+        },
+        "matched": {
+          "score": 197,
+          "nameSim": 1,
+          "numberMatch": true
+        }
+      },
+      "cardNo": 2
+    },
     "lucario-3n9yd": {
       "name": "Lucario",
       "number": "006/015",
@@ -19,13 +139,13 @@
         "variant": "Holofoil",
         "variantLabel": "Holofoil",
         "edition": "",
-        "market": 0.65,
+        "market": 0.66,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 0.65,
+            "market": 0.66,
             "low": 0.3,
-            "high": 1,
+            "high": 1.25,
             "listings": 25,
             "source": "market"
           },
@@ -64,9 +184,9 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 0.65,
+                "market": 0.66,
                 "low": 0.3,
-                "high": 1,
+                "high": 1.25,
                 "listings": 25,
                 "source": "market"
               },
@@ -116,11 +236,11 @@
         "edition": "",
         "number": "006/015",
         "url": "https://app.getcollectr.com/?query=Lucario%20006%2F015",
-        "market": 0.76,
-        "previous": 0.9,
+        "market": 0.69,
+        "previous": 0.89,
         "change": null,
         "printings": {
-          "Holofoil": 0.76
+          "Holofoil": 0.69
         },
         "matched": {
           "score": 197,
@@ -129,126 +249,6 @@
         }
       },
       "cardNo": 4
-    },
-    "tyranitar-md6lk": {
-      "name": "Tyranitar",
-      "number": "008/015",
-      "tcgplayer": {
-        "productId": 730423,
-        "name": "Tyranitar",
-        "set": "McDonald's Promos 2026",
-        "url": "https://www.tcgplayer.com/product/730423",
-        "releaseDate": "2026-11-06T00:00:00Z",
-        "vintage": false,
-        "variant": "Holofoil",
-        "variantLabel": "Holofoil",
-        "edition": "",
-        "market": 0.75,
-        "priceType": "market",
-        "conditions": {
-          "NM": {
-            "market": 0.75,
-            "low": 0.25,
-            "high": 1.19,
-            "listings": 25,
-            "source": "market"
-          },
-          "LP": {
-            "market": 1,
-            "low": 0.5,
-            "high": 1.73,
-            "listings": 25,
-            "source": "market"
-          },
-          "MP": {
-            "market": 0.63,
-            "low": 0.39,
-            "high": 1,
-            "listings": 6,
-            "source": "market"
-          },
-          "HP": {
-            "low": 0.5,
-            "listings": 2,
-            "source": "lowest"
-          },
-          "DMG": {
-            "market": 0.45,
-            "low": 0.2,
-            "high": 0.99,
-            "listings": 5,
-            "source": "market"
-          }
-        },
-        "printings": {
-          "Holofoil": {
-            "label": "Holofoil",
-            "edition": "",
-            "conditions": {
-              "NM": {
-                "market": 0.75,
-                "low": 0.25,
-                "high": 1.19,
-                "listings": 25,
-                "source": "market"
-              },
-              "LP": {
-                "market": 1,
-                "low": 0.5,
-                "high": 1.73,
-                "listings": 25,
-                "source": "market"
-              },
-              "MP": {
-                "market": 0.63,
-                "low": 0.39,
-                "high": 1,
-                "listings": 6,
-                "source": "market"
-              },
-              "HP": {
-                "low": 0.5,
-                "listings": 2,
-                "source": "lowest"
-              },
-              "DMG": {
-                "market": 0.45,
-                "low": 0.2,
-                "high": 0.99,
-                "listings": 5,
-                "source": "market"
-              }
-            }
-          }
-        },
-        "matched": {
-          "score": 165,
-          "nameSim": 1,
-          "numberMatch": true
-        }
-      },
-      "collectr": {
-        "productId": "730423",
-        "name": "Tyranitar",
-        "set": "McDonald's Promos 2026",
-        "variant": "Holofoil",
-        "variantLabel": "Holofoil",
-        "edition": "",
-        "number": "008/015",
-        "url": "https://app.getcollectr.com/?query=Tyranitar%20008%2F015",
-        "market": 0.84,
-        "previous": 0.81,
-        "change": 0.03,
-        "printings": {
-          "Holofoil": 0.84
-        },
-        "matched": {
-          "score": 197,
-          "nameSim": 1,
-          "numberMatch": true
-        }
-      },
-      "cardNo": 2
     },
     "absol-jtmdm": {
       "name": "Absol",
@@ -268,7 +268,7 @@
         "conditions": {
           "NM": {
             "market": 0.63,
-            "low": 0.3,
+            "low": 0.35,
             "high": 1.25,
             "listings": 25,
             "source": "market"
@@ -305,7 +305,7 @@
             "conditions": {
               "NM": {
                 "market": 0.63,
-                "low": 0.3,
+                "low": 0.35,
                 "high": 1.25,
                 "listings": 25,
                 "source": "market"
@@ -352,11 +352,11 @@
         "edition": "",
         "number": "009/015",
         "url": "https://app.getcollectr.com/?query=Absol%20009%2F015",
-        "market": 0.64,
-        "previous": 0.82,
+        "market": 0.59,
+        "previous": 0.76,
         "change": null,
         "printings": {
-          "Normal": 0.64
+          "Normal": 0.59
         },
         "matched": {
           "score": 196,
@@ -379,27 +379,27 @@
         "variant": "Holofoil",
         "variantLabel": "Holofoil",
         "edition": "",
-        "market": 3.37,
+        "market": 3.41,
         "priceType": "market",
         "conditions": {
           "NM": {
-            "market": 3.37,
-            "low": 2.5,
-            "high": 4.5,
+            "market": 3.41,
+            "low": 2.91,
+            "high": 4,
             "listings": 25,
             "source": "market"
           },
           "LP": {
-            "market": 3.13,
+            "market": 3.12,
             "low": 2.45,
             "high": 4.09,
             "listings": 25,
             "source": "market"
           },
           "MP": {
-            "market": 3.41,
+            "market": 3.36,
             "low": 2.98,
-            "high": 3.83,
+            "high": 3.8,
             "listings": 9,
             "source": "market"
           },
@@ -424,23 +424,23 @@
             "edition": "",
             "conditions": {
               "NM": {
-                "market": 3.37,
-                "low": 2.5,
-                "high": 4.5,
+                "market": 3.41,
+                "low": 2.91,
+                "high": 4,
                 "listings": 25,
                 "source": "market"
               },
               "LP": {
-                "market": 3.13,
+                "market": 3.12,
                 "low": 2.45,
                 "high": 4.09,
                 "listings": 25,
                 "source": "market"
               },
               "MP": {
-                "market": 3.41,
+                "market": 3.36,
                 "low": 2.98,
-                "high": 3.83,
+                "high": 3.8,
                 "listings": 9,
                 "source": "market"
               },
@@ -476,11 +476,11 @@
         "edition": "",
         "number": "004/015",
         "url": "https://app.getcollectr.com/?query=Pikachu%20004%2F015",
-        "market": 3.66,
-        "previous": 3.55,
-        "change": 0.11,
+        "market": 3.37,
+        "previous": 3.75,
+        "change": null,
         "printings": {
-          "Holofoil": 3.66
+          "Holofoil": 3.37
         },
         "matched": {
           "score": 197,
